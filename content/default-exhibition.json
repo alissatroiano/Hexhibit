@@ -1,22 +1,22 @@
 {
   "title": "The Corridor Remembers",
   "messages": {
-    "enterEscape": "The lights will dim and the doors will seal behind you. Everything you studied in the gallery will help you find your way out. Step inside?",
-    "doorLocked": "The lock is cold and patient. Solve each painting's puzzle to uncover the digits of the code.",
-    "doorUnlocked": "The door stands open. The corridor remembers you fondly.",
-    "exitClosed": "The exit stays closed during gallery hours. Study the paintings. You will need what they teach you.",
-    "escaped": "The door swings wide and the evening air feels wonderful. The corridor will remember what you learned.",
-    "doorNudge": "The lock does not stir. Check the digits and their order.",
-    "digitsFound": "You have found {found} of {total} digits."
+    "enterEscape": "Closing time, dear guest. The lamps will dim and the doors will seal behind you, but the paintings have not forgotten what they showed you. Trust what you studied and it will lead you out. Shall we begin?",
+    "doorLocked": "The old lock waits, cold and patient. Each painting keeps one digit of the code. Solve their puzzles and they will give them up.",
+    "doorUnlocked": "Listen. The bolt has slipped free and the door stands open. The corridor remembers you fondly.",
+    "exitClosed": "Not yet, dear guest. The exit stays closed while the gallery is open. Linger with the paintings. What they teach you now, you will need after dark.",
+    "escaped": "The door swings wide and the cool evening air greets you. You looked closely, and the paintings rewarded you. The corridor will remember you.",
+    "doorNudge": "The lock does not stir. Look again at each digit and the order you placed them in.",
+    "digitsFound": "The corridor has surrendered {found} of its {total} digits."
   },
   "ui": {
     "escapeCta": "Enter After-Hours Escape →",
-    "afterHoursHint": "Move your pointer to steer the lantern beam, or use Tab and the arrow keys to move between paintings. Press Enter or Space to inspect.",
+    "afterHoursHint": "The lantern is yours. Move your pointer to steer its beam, or use Tab and the arrow keys to drift between paintings. Press Enter or Space to look closer.",
     "solvedMarker": "SOLVED",
     "viewedMarker": "VIEWED",
     "lockedLabel": "LOCKED",
     "unlockedLabel": "UNLOCKED",
-    "modeAnnouncement": "After-Hours has begun. The doors are locked.",
+    "modeAnnouncement": "After-Hours has begun. The doors are locked, and the paintings are waiting.",
     "sessionResumed": "Your escape room session was resumed."
   },
   "artworks": [
