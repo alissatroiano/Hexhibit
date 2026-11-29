@@ -1,5 +1,7 @@
 // Corridor geometry and helpers. Import-safe in Node: nothing here touches the DOM at import time.
 // Values are taken from the prototype in main.js so the N=6 render stays identical.
+import { applyArtworkFill } from "./image.js";
+import { applyHauntTreatment } from "./haunt.js";
 
 // z distance between neighbouring paintings along the walking line.
 export const STOP_SPACING = 450;
@@ -207,7 +209,10 @@ export function buildCorridor(exhibition, hooks = {}, opts = {}) {
     f.style.cssText = `--x:${side * WALL_X}px;--z:${-STOP_SPACING * (i + 1)}px;--ry:${-side * 90}deg`;
     const art = document.createElement("div");
     art.className = "art";
-    art.style.background = artGradient(p.colors);
+    // The corridor is only shown in After-Hours, so it draws the night image (hauntedImage, then image,
+    // then the gradient) and adds the runtime haunted treatment on top.
+    const img = applyArtworkFill(art, p, { haunted: true }, artGradient);
+    applyHauntTreatment(art, i, img);
     const cap = document.createElement("figcaption");
     cap.textContent = p.title;
     f.append(art, cap);

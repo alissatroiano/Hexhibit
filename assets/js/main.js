@@ -5,6 +5,7 @@ import { registry, getHandler } from "./puzzles/index.js";
 import { buildCorridor } from "./corridor.js";
 import { buildGallery } from "./gallery.js";
 import { initFlashlight } from "./flashlight.js";
+import { initHauntLighting } from "./haunt.js";
 import { createState, themeFor, enterEscape, markSolved, submitCode, returnToGallery, markViewed, revealHint, revealedDigit } from "./state.js";
 import { DEFAULT_EXHIBITION_PATH, resolveExhibitionPath, resolveModeParameter, loadExhibition, applyUiDefaults, fillTemplate, wallFor } from "./content.js";
 import { readSavedGame, restoreGameState, writeSavedGame, clearSavedGame } from "./session.js";
@@ -25,7 +26,7 @@ const BACK_SEALED_TEXT = "The gallery doors are sealed. Solve the exit code to l
 // if crypto is missing, enterEscape throws and the player stays in the gallery.
 const byteSource = () => { const b = new Uint8Array(1); window.crypto.getRandomValues(b); return b[0] };
 // Corridor camera, paintings and door live in assets/js/corridor.js; main.js owns state and dialogs.
-let EX = null, P = [], corridor = null, gallery = null, flashlight = null;
+let EX = null, P = [], corridor = null, gallery = null, flashlight = null, hauntLight = null;
 const $ = id => document.getElementById(id);
 // S is the single source of truth for phase, viewed and solved. Only render() writes the DOM that mirrors it.
 let S = null, busy = false, mode = null, cur = 0;
@@ -88,6 +89,8 @@ async function boot() {
         S = createState(P.map(a => a.id));
         const entered = applySavedOrDirectEntry();
         flashlight = initFlashlight(document.querySelector(".vig"), { reducedMotion: prefersReducedMotion });
+        // Paintings brighten as the flashlight beam (the --mx/--my written above) passes over them.
+        hauntLight = initHauntLighting($("stage"), document.querySelector(".vig"));
         corridor = buildCorridor(EX, { onArtwork: pick, onDoor: openDoorDialog, onFocusElement: rect => flashlight.centerOn(rect) }, { isBlocked: isOpen });
         makeGallery();
         render();
@@ -140,7 +143,7 @@ function render() {
     const inGallery = ph === "gallery", stage = $("stage");
     gallery.setVisible(inGallery);
     stage.hidden = inGallery; stage.inert = inGallery;
-    flashlight.setActive(dk);
+    flashlight.setActive(dk); hauntLight.setActive(dk);
     syncHint(inGallery); announceModeChange(inGallery); backGuard.arm();
     // Hiding the gallery drops keyboard focus to <body>; hand it to Next so keyboard users keep their place.
     if (!inGallery && $("daylight-gallery").contains(document.activeElement)) $("next").focus();
