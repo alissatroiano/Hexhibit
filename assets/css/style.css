@@ -1014,3 +1014,108 @@ dl.plaque {
 body:has(#daylight-gallery:not([hidden])) .bar {
     display: none
 }
+
+/* ---- After-Hours painting treatments (classes set by assets/js/haunt.js) ----
+   Each corridor painting shows its real image under a runtime treatment chosen by its corridor index,
+   so any artwork added to an exhibition is haunted with no edited image file. --lit (0..1) is written
+   by haunt.js from the flashlight beam: unlit paintings sit in shadow, the beam brings them out.
+   Only the image is filtered; the caption and SOLVED label keep their full contrast. */
+[data-theme=dark] .art.haunted {
+    --lit: 0;
+    position: relative;
+    overflow: hidden;
+    filter: none;
+    background-color: var(--bg)
+}
+[data-theme=dark] .art.haunted > .art-img {
+    position: relative
+}
+/* Breathing shadow: a soft vignette whose depth rises and falls. Opacity only, so it stays cheap. */
+[data-theme=dark] .art.haunted::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 45%, transparent 30%, rgba(6, 6, 7, .7) 100%);
+    animation: haunt-breathe 6.5s ease-in-out infinite;
+    animation-delay: var(--breath-delay, 0s)
+}
+/* Darkness that the flashlight lifts. Never fully black, so the painting reads as present but unlit. */
+[data-theme=dark] .art.haunted::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: var(--bg);
+    opacity: calc(.78 * (1 - var(--lit)));
+    transition: opacity .45s ease-out
+}
+/* Spectral inversion: a negative with its hues turned back, so faces glow pale against dark grounds. */
+[data-theme=dark] .haunt-spectral > .art-img {
+    filter: invert(1) hue-rotate(180deg) saturate(.55) contrast(1.15) brightness(.85)
+}
+/* Charcoal: desaturated, hard contrast, like a drawing left in a fire. */
+[data-theme=dark] .haunt-charcoal > .art-img {
+    filter: grayscale(1) contrast(1.65) brightness(.78)
+}
+/* Crimson: a blood-warm wash, plus an offset red copy that fringes the edges like chromatic aberration. */
+[data-theme=dark] .haunt-crimson > .art-img {
+    filter: sepia(.55) saturate(1.7) hue-rotate(-28deg) contrast(1.15) brightness(.78)
+}
+[data-theme=dark] .haunt-crimson > .art-ghost {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    opacity: .4;
+    filter: grayscale(1) sepia(1) saturate(7) hue-rotate(-48deg) brightness(.6);
+    transform: translate(3px, -1px);
+    animation: haunt-drift 7s ease-in-out infinite alternate;
+    animation-delay: var(--breath-delay, 0s)
+}
+/* Umbra: a drowned, cold tint, as if seen through dark water. */
+[data-theme=dark] .haunt-umbra > .art-img {
+    filter: sepia(.5) hue-rotate(150deg) saturate(.7) contrast(1.25) brightness(.72)
+}
+/* A solved painting has given up its secret: it keeps a little light and stops breathing.
+   The SOLVED text label stays the state cue; this is extra, not color alone. */
+[data-theme=dark] .artwork.done .art.haunted::after {
+    opacity: calc(.4 * (1 - var(--lit)))
+}
+[data-theme=dark] .artwork.done .art.haunted::before {
+    animation: none;
+    opacity: .5
+}
+/* Slow, shallow breathing with one soft dip, like a candle catching a draught. No sharp flashes. */
+@keyframes haunt-breathe {
+    0%, 100% { opacity: .55 }
+    45% { opacity: .9 }
+    50% { opacity: .78 }
+    54% { opacity: .9 }
+}
+/* The red fringe wanders a few pixels and back. */
+@keyframes haunt-drift {
+    0% { transform: translate(3px, -1px) }
+    50% { transform: translate(-2px, 1px) }
+    100% { transform: translate(4px, 0) }
+}
+/* Reduced motion: no breathing, no drift, and the beam lights paintings instantly. The fixed shadow stays. */
+@media(prefers-reduced-motion:reduce) {
+    [data-theme=dark] .art.haunted::before,
+    [data-theme=dark] .haunt-crimson > .art-ghost {
+        animation: none !important
+    }
+    [data-theme=dark] .art.haunted::before {
+        opacity: .7
+    }
+    [data-theme=dark] .art.haunted::after {
+        transition: none !important
+    }
+}

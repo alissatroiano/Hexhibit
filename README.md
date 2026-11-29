@@ -164,6 +164,7 @@ An artwork can carry these optional fields. `colors` stays required, so existing
 }
 ```
 
+In After-Hours mode the corridor draws `hauntedImage` when set, else `image`, and applies its haunted look at runtime: each frame gets one of four CSS treatments (spectral inversion, charcoal, crimson fringe, drowned umbra), a slow breathing shadow, and stays dim until the flashlight beam passes over it. A new artwork needs only its day image; no edited copy is required. Reduced motion turns off the breathing and drift.
 If an exhibition fails validation, Hexhibit shows a friendly message and falls back to the built-in lesson.
 
 ### Testing a different exhibition: `?exhibition=`
