@@ -15,12 +15,23 @@
   <script>
     // An active After-Hours session must not be abandoned by Back: send the player straight back to play.html.
     (function () {
+      function isIdList(list) {
+        return Array.isArray(list) && list.every(function (id) { return typeof id === "string" });
+      }
+      // Mirrors the shape check in assets/js/session.js. A saved game exists only during the escape and
+      // solved phases (it is cleared when the door code is accepted), so a valid record means an active session.
+      function isActiveSession(d) {
+        return !!d && typeof d === "object" && d.v === 1 &&
+          isIdList(d.artworkIds) && d.artworkIds.length > 0 &&
+          typeof d.doorCode === "string" && d.doorCode.length === d.artworkIds.length && /^\d+$/.test(d.doorCode) &&
+          isIdList(d.solved) && isIdList(d.hintsUsed);
+      }
       function resume() {
         try {
           var raw = sessionStorage.getItem("hexhibit.session.v1");
           if (!raw) return;
           var d = JSON.parse(raw);
-          if (d && d.v === 1 && typeof d.doorCode === "string" && Array.isArray(d.artworkIds)) location.replace("play.html");
+          if (isActiveSession(d)) location.replace("play.html");
         } catch (e) { /* storage unavailable or malformed: stay on the landing page */ }
       }
       resume();
@@ -69,7 +80,7 @@
       <h2 class="subtitle">Art Gallery Escape Room</h2>
     </div>
     <div class="row">
-      <a href="play.html" target="_blank" rel="noopener" class="cta-btn">Enter Hexhibit ></a>
+      <a href="play.html" class="cta-btn">Enter Hexhibit ></a>
     </div>
   </section>
 
