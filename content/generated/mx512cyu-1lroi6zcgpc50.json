@@ -1,0 +1,183 @@
+{
+  "title": "Portraits and self-portraits",
+  "messages": {
+    "enterEscape": "Closing time, dear guest. Every face on this wall has been watching you all day. Five portraits and self-portraits wait in the dim, and each one remembers what its plaque told you. Look back at them kindly and they will show you the way out. Shall we begin?",
+    "doorLocked": "The old lock waits, cold and patient. Each portrait keeps one digit of the code behind its gaze. Answer their puzzles and they will give them up.",
+    "doorUnlocked": "Listen. The bolt has slipped free and the door stands open. The faces on the wall smile you out.",
+    "exitClosed": "Not yet, dear guest. The exit stays closed while the gallery is open. Linger with the faces and read their plaques. After dark, they will ask what you noticed.",
+    "escaped": "The door swings wide and the cool evening air greets you. You looked closely, and the portraits looked back with gratitude. The corridor will remember you.",
+    "doorNudge": "The lock does not stir. Look again at each digit and the order you placed them in.",
+    "digitsFound": "The corridor has surrendered {found} of its {total} digits."
+  },
+  "ui": {
+    "escapeCta": "Enter After-Hours Escape →",
+    "afterHoursHint": "The lantern is yours. Move your pointer to steer its beam, or use Tab and the arrow keys to drift between portraits. Press Enter or Space to look closer.",
+    "solvedMarker": "SOLVED",
+    "viewedMarker": "VIEWED",
+    "lockedLabel": "LOCKED",
+    "unlockedLabel": "UNLOCKED",
+    "modeAnnouncement": "After-Hours has begun. The doors are locked, and the portraits are watching.",
+    "sessionResumed": "Your escape room session was resumed."
+  },
+  "artworks": [
+    {
+      "id": "monalisa",
+      "title": "Mona Lisa",
+      "artist": "Leonardo da Vinci",
+      "year": "c. fifteen oh three to fifteen nineteen",
+      "medium": "Oil on poplar panel",
+      "size": "Not recorded in this exhibition",
+      "curatorNote": "She has been watched for centuries and still seems to watch back. This portrait by Leonardo da Vinci was not painted on canvas. Its support is a thin panel of poplar wood, and the paint is oil.",
+      "lesson": "Leonardo da Vinci worked on this portrait over many years, from about fifteen oh three to about fifteen nineteen, and it belongs to the Renaissance. The plaque names the medium: oil on poplar panel. A panel is a board of wood, a different support from stretched canvas.",
+      "colors": ["#6b5a3a", "#14100a"],
+      "alt": "A portrait of a woman with a calm expression, painted in oil on a poplar wood panel.",
+      "puzzle": {
+        "type": "choice",
+        "prompt": "What did Leonardo paint this portrait on?",
+        "options": [
+          "Stretched canvas",
+          "A panel of poplar wood",
+          "Paper",
+          "Copper plate"
+        ],
+        "correctIndex": 1,
+        "hint": "The plaque says it was not canvas. Think of a tree.",
+        "nudge": "Not that support. Return to the curator note: a thin board cut from a tree.",
+        "explanation": "The medium line reads oil on poplar panel, so the support is a board of poplar wood."
+      },
+      "image": "assets/images/art/monalisa-day.jpg",
+      "hauntedImage": "assets/images/art/monalisa-escape.jpg",
+      "credit": "Leonardo da Vinci, Mona Lisa, c. fifteen oh three to fifteen nineteen, oil on poplar panel. The rest of the credit (collection and source) is not recorded."
+    },
+    {
+      "id": "vangoghselfportrait",
+      "title": "Van Gogh Self Portrait",
+      "artist": "Not recorded",
+      "year": "Not recorded",
+      "medium": "Not recorded",
+      "size": "Not recorded in this exhibition",
+      "curatorNote": "The title says it plainly: this is a self-portrait. The museum has not recorded the painter's name, the date or the medium, so we will not guess. What the title does tell us is who sits for the picture. The painter turned the mirror on himself.",
+      "lesson": "In a self-portrait the artist and the sitter are the same person. That is the one fact this plaque stands behind. The artist, the date and the medium are not recorded here, and an honest curator leaves a gap rather than filling it with a guess.",
+      "colors": ["#3d4f5c", "#0c1114"],
+      "alt": "A self-portrait titled Van Gogh Self Portrait.",
+      "puzzle": {
+        "type": "riddle",
+        "prompt": "In any self-portrait, who is the sitter?",
+        "answers": [
+          "the artist",
+          "artist",
+          "the painter",
+          "painter",
+          "himself",
+          "the artist himself",
+          "the artist themselves",
+          "the artist themself",
+          "the artist herself",
+          "the same person as the artist",
+          "the same person",
+          "the artist and the sitter are the same person"
+        ],
+        "hint": "The lesson says the artist and the sitter are one and the same.",
+        "nudge": "Close. Reread the lesson's first sentence: who paints, and who sits?",
+        "explanation": "A self-portrait is a picture an artist makes of themselves, so the sitter is the artist."
+      },
+      "image": "assets/images/art/vangoghselfportrait-day.jpg",
+      "hauntedImage": "assets/images/art/vangoghselfportrait-night.jpg",
+      "credit": "Van Gogh Self Portrait. Artist, date, medium and credit line are not recorded."
+    },
+    {
+      "id": "portraitofgirl",
+      "title": "Portrait of Girl",
+      "artist": "Not recorded",
+      "year": "Not recorded",
+      "medium": "Not recorded",
+      "size": "Not recorded in this exhibition",
+      "curatorNote": "A girl waits in this portrait, and her story waits with her. The artist, the date and the medium are not recorded, so the archive keeps them to itself. The title does tell us this: the sitter is a girl, and the picture is a portrait.",
+      "lesson": "A portrait is a picture centered on a particular person. The title names this one's sitter: a girl. Where the record is silent about who made it and when, trust only what the title and your own eyes can confirm.",
+      "colors": ["#5c4a52", "#130d10"],
+      "alt": "A portrait titled Portrait of Girl.",
+      "puzzle": {
+        "type": "choice",
+        "prompt": "According to its title, who is the sitter in this portrait?",
+        "options": [
+          "A sailor",
+          "A girl",
+          "A king",
+          "A postman"
+        ],
+        "correctIndex": 1,
+        "hint": "Reread the title on the plaque. It names the sitter in one word.",
+        "nudge": "Not that sitter. The title of this portrait names a young person.",
+        "explanation": "The title, Portrait of Girl, names the sitter as a girl."
+      },
+      "image": "assets/images/art/portraitofgirl-day.jpg",
+      "hauntedImage": "assets/images/art/portraitofgirl-escape.jpg",
+      "credit": "Portrait of Girl. Artist, date, medium and credit line are not recorded."
+    },
+    {
+      "id": "portraitofpostman",
+      "title": "Portrait of Postman",
+      "artist": "Not recorded",
+      "year": "Not recorded",
+      "medium": "Not recorded",
+      "size": "Not recorded in this exhibition",
+      "curatorNote": "Here is a portrait of a postman, a carrier of letters. Who painted him, when, and with what, the record does not say. The title is the one sure thing we hold, so hold it tightly.",
+      "lesson": "A portrait can honor someone by their work as well as their face. The title tells us this sitter is a postman. The artist, the date and the medium are not recorded, so this plaque does not guess at them.",
+      "colors": ["#4a5240", "#0e100c"],
+      "alt": "A portrait titled Portrait of Postman.",
+      "puzzle": {
+        "type": "riddle",
+        "prompt": "The title names this sitter by his job. What is his job?",
+        "answers": [
+          "postman",
+          "a postman",
+          "the postman",
+          "mailman",
+          "a mailman",
+          "mail carrier",
+          "letter carrier",
+          "postal worker"
+        ],
+        "hint": "He delivers letters, and the word is in the title.",
+        "nudge": "Not quite. Look at the title again: it names a person who carries the post.",
+        "explanation": "The title, Portrait of Postman, names the sitter by his job as a postman."
+      },
+      "image": "assets/images/art/portraitofpostman-day.png",
+      "hauntedImage": "assets/images/art/portraitofpostman-escape.png",
+      "credit": "Portrait of Postman. Artist, date, medium and credit line are not recorded."
+    },
+    {
+      "id": "self-portrait",
+      "title": "Self-Portrait",
+      "artist": "Walter Shirlaw",
+      "year": "eighteen seventy-eight",
+      "medium": "Oil on canvas",
+      "size": "Size is recorded by the museum and not repeated here",
+      "curatorNote": "The American painter Walter Shirlaw meets your eye in his own likeness. He left his mark at the lower right of the canvas: his name and the year. The museum records no story of the sitting, so the portrait keeps its own counsel.",
+      "lesson": "In a self-portrait the artist and the sitter are the same person. Shirlaw painted this one in oil on canvas in eighteen seventy-eight, and signed it in the lower right corner. It came to the museum as a gift of Joseph M. Rogers.",
+      "colors": ["#5a2a24", "#150a09"],
+      "alt": "A self-portrait of the painter Walter Shirlaw, signed at the lower right.",
+      "puzzle": {
+        "type": "riddle",
+        "prompt": "Walter Shirlaw signed his name and the year on this canvas. In which corner?",
+        "answers": [
+          "lower right",
+          "the lower right",
+          "lower right corner",
+          "the lower right corner",
+          "bottom right",
+          "the bottom right",
+          "bottom right corner",
+          "the bottom right corner",
+          "lower-right",
+          "bottom-right"
+        ],
+        "hint": "The curator note says where he left his mark, and it is not at the top.",
+        "nudge": "Not that corner. Return to the curator note's line about his name and the year.",
+        "explanation": "Shirlaw signed the lower right corner with his name and the year."
+      },
+      "image": "assets/images/art/self-portrait.jpg",
+      "credit": "Walter Shirlaw, Self-Portrait, eighteen seventy-eight. Gift of Joseph M. Rogers. Art Institute of Chicago, CC0 public domain."
+    }
+  ]
+}
