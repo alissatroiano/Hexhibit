@@ -84,6 +84,7 @@ advanced/landing.html         # separate advanced landing page
 content/
   default-exhibition.json     # the built-in lesson
   exhibition.schema.json      # documented exhibition schema
+  catalog/collection.json     # every work in assets/images/art/ (facts, haunted pairs, tags, example themes)
   ui/teacher-ui.json          # UI strings for the Teacher Page
   generated/                  # rooms published by the Generation_Workflow (<Job_Id>.json)
 teacher.html                  # Teacher Page (prompt form and job progress)

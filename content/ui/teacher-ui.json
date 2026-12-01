@@ -47,28 +47,6 @@
     "themesHeading": "Example themes",
     "themesHint": "Select a theme to use it in the form.",
     "unmatchedNote": "A theme built around a movement with no works here, such as pop art, cannot be matched.",
-    "works": [
-      { "title": "A Sunday on La Grande Jatte 1884", "image": "assets/images/art/a-sunday-on-la-grande-jatte-1884.jpg" },
-      { "title": "Approaching Storm", "artist": "Eugène Louis Boudin", "year": "1864", "image": "assets/images/art/approaching-storm.jpg" },
-      { "title": "Fishing Boats with Hucksters Bargaining for Fish", "artist": "Joseph Mallord William Turner", "year": "1837–38", "image": "assets/images/art/fishing-boats-with-hucksters-bargaining-for-fish.jpg" },
-      { "title": "Juanlegua", "image": "assets/images/art/juanlegua-day.jpg" },
-      { "title": "Mona Lisa", "image": "assets/images/art/monalisa-day.jpg" },
-      { "title": "Moonrise", "image": "assets/images/art/moonrise.jpg" },
-      { "title": "Pardon in Brittany", "artist": "Gaston La Touche", "year": "1896", "image": "assets/images/art/pardon-in-brittany.jpg" },
-      { "title": "Portrait of Girl", "image": "assets/images/art/portraitofgirl-day.jpg" },
-      { "title": "Portrait of Postman", "image": "assets/images/art/portraitofpostman-day.png" },
-      { "title": "Seduction Scene on a Terrace by Moonlight", "artist": "Mughal", "year": "18th century", "image": "assets/images/art/seduction-scene-on-a-terrace-by-moonlight.jpg" },
-      { "title": "Self-Portrait", "artist": "Walter Shirlaw", "year": "1878", "image": "assets/images/art/self-portrait.jpg" },
-      { "title": "Starry Night", "image": "assets/images/art/starrynight-day.jpg" },
-      { "title": "The Girl by the Window", "artist": "Edvard Munch", "year": "1893", "image": "assets/images/art/the-girl-by-the-window.jpg" },
-      { "title": "Van Gogh Self Portrait", "image": "assets/images/art/vangoghselfportrait-day.jpg" }
-    ],
-    "exampleThemes": [
-      "Portraits and self-portraits",
-      "Night and moonlight scenes",
-      "Skies, storms and the sea",
-      "Light and atmosphere",
-      "Nineteenth-century painting"
-    ]
+    "detailsPending": "Details coming"
   }
 }

@@ -5,6 +5,7 @@ export const PROMPT_MAX_LENGTH = 500;
 export const POLL_INTERVAL_MS = 5000;
 export const POLL_TIMEOUT_MS = 15 * 60 * 1000;
 export const UI_STRINGS_PATH = "content/ui/teacher-ui.json";
+export const CATALOG_PATH = "content/catalog/collection.json";
 
 export const JOB_PARAM = "job";
 
@@ -218,6 +219,21 @@ export async function loadUiStrings(fetchFn, path = UI_STRINGS_PATH) {
   }
 }
 
+/**
+ * Loads the collection catalog (works and example themes). Any fetch, parse or
+ * shape problem returns null, which hides the collection section.
+ */
+export async function loadCatalog(fetchFn, path = CATALOG_PATH) {
+  try {
+    const response = await fetchFn(path);
+    if (!response || !response.ok) return null;
+    const data = await response.json();
+    return data && typeof data === "object" && Array.isArray(data.works) ? data : null;
+  } catch {
+    return null;
+  }
+}
+
 // --- DOM wiring -----------------------------------------------------------
 
 export const CREATE_ENDPOINT = "/.netlify/functions/generate-create";
@@ -273,6 +289,7 @@ export function initTeacherPage(doc = document, win = window) {
   }
 
   let strings = FALLBACK_STRINGS;
+  let catalog = null;
   let poller = null;
   let inFlight = false;
   let publishDeadline = null;
@@ -502,8 +519,8 @@ export function initTeacherPage(doc = document, win = window) {
     const box = $("t-collection");
     const c = strings.collection;
     box.replaceChildren();
-    const works = Array.isArray(c?.works) ? c.works.filter((w) => typeof w?.title === "string") : [];
-    const themes = Array.isArray(c?.exampleThemes) ? c.exampleThemes.filter((t) => typeof t === "string" && t) : [];
+    const works = Array.isArray(catalog?.works) ? catalog.works.filter((w) => typeof w?.title === "string") : [];
+    const themes = Array.isArray(catalog?.exampleThemes) ? catalog.exampleThemes.filter((t) => typeof t === "string" && t) : [];
     if (!c || typeof c.summary !== "string" || (works.length === 0 && themes.length === 0)) {
       box.hidden = true;
       return;
@@ -540,7 +557,10 @@ export function initTeacherPage(doc = document, win = window) {
         const li = el("li");
         li.append(el("span", "t-work-title", w.title));
         const meta = [w.artist, w.year].filter((v) => typeof v === "string" && v).join(", ");
-        if (meta) li.append(el("span", "t-work-meta", ` ${meta}`));
+        // A null field shows the "details coming" string, never the word null.
+        const pending = c.detailsPending;
+        const shown = meta || (w.needsDetails && pending) || "";
+        if (shown) li.append(el("span", "t-work-meta", ` ${shown}`));
         list.append(li);
       }
       body.append(list);
@@ -564,6 +584,7 @@ export function initTeacherPage(doc = document, win = window) {
 
   async function boot() {
     strings = await loadUiStrings(fetchFn);
+    catalog = await loadCatalog(fetchFn);
     applyStrings();
     promptEl.addEventListener("input", updateCounter);
     form.addEventListener("submit", onSubmit);
