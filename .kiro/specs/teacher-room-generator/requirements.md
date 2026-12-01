@@ -8,24 +8,17 @@ This feature adds the first server-side component to Hexhibit. That is a deliber
 
 The client is plain HTML, CSS and ES modules with no framework, bundler or build step. No new runtime dependencies are added without asking first.
 
-### Assumptions
+### Decisions
 
-These assumptions let the requirements be written without further questions. Each is listed again under Open Questions so it can be confirmed or reversed in the design phase.
+These decisions resolve the earlier assumptions and open questions. The requirements below implement them.
 
-- A1: Generation runs through a single Generation_Gateway interface. Two backends sit behind it: a Netlify function that dispatches a GitHub Actions workflow. Kiro CLI runs may exceed Netlify function time limits, so the Netlify function only authorizes, validates and dispatches. The Kiro CLI run itself happens in GitHub Actions.
-- A2: Generation is asynchronous. The form submits a job and then polls for status.
-- A3: The teacher is authorized by a shared Teacher_Passphrase held only as a server-side secret. The teacher types it into the form for each submission. The client never stores it.
-- A4: A successful generation is committed by the workflow to a dedicated branch or pull request under `content/generated/`. The exhibition goes live only when a human or a policy merges it, or when the workflow publishes it to a same-site path. The final publish step is an open question.
-- A5: The generated file is served from the same site, and the game loads it with `play.html?exhibition=content/generated/<id>.json`.
-
-### Open Questions
-
-- Q1: Netlify function plus GitHub Actions (assumed in A1) versus GitHub Actions only, versus a Netlify background function. What is the Netlify plan's time limit for background functions?
-- Q2: Authorization. Shared passphrase (A3), Netlify Identity, or a GitHub token held in CI only?
-- Q3: Publish path. Commit to the main branch, open a pull request that a human merges, or upload as a workflow artifact that the function serves?
-- Q4: Where does the Kiro CLI authenticate in CI, and which secret name holds its credential?
-- Q5: Which rate limits are acceptable for the hosting plan, and is a per-IP or a global limit preferred?
-- Q6: Should fetched image files be allowed in generated rooms, or must generated rooms reuse only images already under `assets/images/art/`? Network image downloads in CI raise licensing and size questions.
+- D1 (Execution topology, was Q1 and A1): Generation runs through a Netlify function plus a GitHub Actions workflow. The Netlify function only validates, authorizes and dispatches, so it finishes within short synchronous timeouts. GitHub Actions runs Kiro CLI, `node --test` and publish, which keeps timeouts predictable. Netlify background functions are not used for the agent run.
+- D2 (Asynchronous jobs, was A2): Generation is asynchronous. The form submits a job and then polls for status.
+- D3 (Authorization, was Q2 and A3): A shared Teacher_Passphrase is held only as a server-side secret and compared on the server with `crypto.timingSafeEqual` over fixed-length digests, so unequal lengths are handled safely. The client clears the field when the request is sent and never persists it.
+- D4 (Publish path, was Q3, A4 and A5): After `node --test` passes, the Generation_Workflow commits `content/generated/<Job_Id>.json` to the configured Publish_Target, either a target branch or a pull request. The setting is configurable. The game loads the file with `play.html?exhibition=content/generated/<Job_Id>.json`. The static host must rebuild or serve the Publish_Target before the file is reachable. The link appears only after a same-site GET of the file returns HTTP 200. Until then the Job_Status is `publishing`.
+- D5 (Kiro CLI authentication, was Q4): The Kiro CLI credential is stored as a GitHub Actions secret. Its default name is `KIRO_API_KEY`, and the name is configurable and documented. The secret is exposed in the environment of the Kiro CLI invocation step only.
+- D6 (Rate limits, was Q5): One Generation_Job may be active at a time. A global Hourly_Cap limits job creation, with a default of 5 jobs per 60 minutes and a configurable range of 5 to 10. The limit is global, not per IP address, so no IP address is stored.
+- D7 (Artwork images, was Q6): Generated rooms reuse only images that already exist under `assets/images/art/`. The Generation_Workflow downloads no images. Validation fails when a referenced image file does not exist, and every `image` keeps a required `credit`.
 
 ## Glossary
 
@@ -44,7 +37,10 @@ These assumptions let the requirements be written without further questions. Eac
 - **Published_Exhibition**: A Candidate_Exhibition that passed Validation_Suite and was made available at a same-site path under `content/generated/`.
 - **Game_Loader**: The existing code in `assets/js/content.js` (`loadExhibition`, `resolveExhibitionPath`) that loads and validates an exhibition for `play.html`.
 - **Default_Exhibition**: The file `content/default-exhibition.json`.
-- **Job_Status**: One of `queued`, `running`, `succeeded`, or `failed`.
+- **Job_Status**: One of `queued`, `running`, `publishing`, `succeeded`, or `failed`. The value `publishing` means the Candidate_Exhibition passed validation and was committed to the Publish_Target, but its same-site file is not yet fetchable.
+- **Publish_Target**: The configured destination of the publish commit, either a target branch or a pull request.
+- **Kiro_Credential_Secret**: The GitHub Actions secret that holds the Kiro CLI credential. Its default name is `KIRO_API_KEY`, and the name is configurable.
+- **Hourly_Cap**: The configured global maximum number of accepted job creation requests in any 60-minute period. The default is 5 and the allowed range is 5 to 10.
 - **Secret_Store**: The Netlify environment variables and GitHub Actions secrets that hold credentials.
 - **Existing_Test_Suite**: All tests that run under `node --test` before this feature is added.
 
@@ -98,9 +94,9 @@ These assumptions let the requirements be written without further questions. Eac
 
 #### Acceptance Criteria
 
-1. WHEN the Generation_Gateway receives a job creation request, THE Generation_Gateway SHALL compare the submitted Teacher_Passphrase with the value in the Secret_Store using a constant-time comparison.
+1. WHEN the Generation_Gateway receives a job creation request, THE Generation_Gateway SHALL hash the submitted Teacher_Passphrase and the Secret_Store value to fixed-length digests and compare the digests with `crypto.timingSafeEqual`.
 2. IF the Teacher_Passphrase does not match, THEN THE Generation_Gateway SHALL return status 401 with a generic message and SHALL NOT create a Generation_Job.
-3. THE Teacher_Page SHALL keep the Teacher_Passphrase only in the form field and SHALL clear the field after each submission.
+3. WHEN the teacher submits a valid Teacher_Form, THE Teacher_Page SHALL clear the Teacher_Passphrase field as the request is sent, before the response arrives.
 4. THE Teacher_Page SHALL NOT write the Teacher_Passphrase to `localStorage`, `sessionStorage`, cookies, the URL, or the console.
 5. THE Generation_Gateway SHALL NOT write the Teacher_Passphrase or the Theme_Prompt text to its logs.
 6. IF the Secret_Store has no Teacher_Passphrase configured, THEN THE Generation_Gateway SHALL return status 503 and SHALL NOT create a Generation_Job.
@@ -113,7 +109,8 @@ These assumptions let the requirements be written without further questions. Eac
 
 1. THE Secret_Store SHALL be the only location of the Teacher_Passphrase, the GitHub dispatch token, and the Kiro CLI credential.
 2. THE Hexhibit repository SHALL NOT contain any credential value in client code, server code, workflow files, test files, or documentation.
-3. THE Generation_Workflow SHALL read the Kiro CLI credential from a GitHub Actions secret and SHALL NOT print it to workflow logs.
+3. THE Generation_Workflow SHALL read the Kiro CLI credential from the Kiro_Credential_Secret, expose it in the environment of the Kiro CLI invocation step only, and SHALL NOT echo it or write it to workflow logs or files.
+7. THE Hexhibit documentation SHALL state the default name `KIRO_API_KEY` of the Kiro_Credential_Secret and how to configure a different name.
 4. THE Generation_Gateway SHALL use a GitHub token limited to the permissions needed to dispatch the Generation_Workflow and read its run status for the one repository.
 5. THE Generation_Gateway SHALL NOT include any credential value in a response body, response header, or error message.
 6. A test in the Existing_Test_Suite style SHALL scan the files under `assets/`, `teacher.html`, and `netlify/` for credential-like strings and for references to secret environment variables in client files, and SHALL fail when it finds one.
@@ -128,7 +125,10 @@ These assumptions let the requirements be written without further questions. Eac
 2. IF a Theme_Prompt is empty, longer than 500 characters, or contains control characters other than newline, THEN THE Generation_Gateway SHALL return status 400 and SHALL NOT create a Generation_Job.
 3. THE Generation_Gateway SHALL enforce the same Theme_Prompt validation as the Teacher_Page, independent of the client.
 4. IF a Generation_Job is already `queued` or `running`, THEN THE Generation_Gateway SHALL return status 429 for a new job creation request and SHALL NOT create another Generation_Job.
-5. IF the number of job creation requests accepted in the previous 60 minutes reaches the configured hourly limit, THEN THE Generation_Gateway SHALL return status 429 with a retry hint.
+5. IF the number of job creation requests accepted in the previous 60 minutes reaches the Hourly_Cap, THEN THE Generation_Gateway SHALL return status 429 with a retry hint.
+9. THE Generation_Gateway SHALL apply the Hourly_Cap globally across all requests and SHALL NOT key the limit on an IP address or any other requester identifier.
+10. THE Generation_Gateway SHALL use an Hourly_Cap of 5 when none is configured.
+11. IF the configured Hourly_Cap is outside the range 5 to 10, THEN THE Generation_Gateway SHALL use the default Hourly_Cap of 5.
 6. THE Generation_Workflow SHALL end a Generation_Job that runs longer than 15 minutes and set its Job_Status to `failed`.
 7. THE Generation_Gateway SHALL treat the Theme_Prompt as untrusted data and SHALL pass it to the Curator_Agent as a quoted data value inside a fixed instruction template, not as a shell argument or an instruction that overrides the template.
 8. THE Generation_Workflow SHALL pass the Theme_Prompt to the shell only through an environment variable or a file, and SHALL NOT interpolate it into a shell command line.
@@ -139,7 +139,8 @@ These assumptions let the requirements be written without further questions. Eac
 
 #### Acceptance Criteria
 
-1. WHEN the Generation_Gateway creates a Generation_Job, THE Generation_Gateway SHALL dispatch the Generation_Workflow with the Job_Id and the validated Theme_Prompt as inputs.
+1. WHEN the Generation_Gateway creates a Generation_Job, THE Generation_Gateway SHALL dispatch the Generation_Workflow with the Job_Id and the validated Theme_Prompt as inputs and SHALL return its response without waiting for the Generation_Workflow to finish.
+9. THE Generation_Gateway SHALL NOT run the Curator_Agent, Kiro CLI, or the Validation_Suite itself, and SHALL NOT use a Netlify background function for the agent run.
 2. WHEN the Generation_Workflow starts, THE Generation_Workflow SHALL run the Curator_Agent in Kiro CLI non-interactive mode with the fixed instruction template and the Theme_Prompt.
 3. THE Generation_Workflow SHALL run the Curator_Agent with write access limited to the paths the agent definition allows, `content/**` and `assets/images/art/**`.
 4. THE fixed instruction template SHALL direct the Curator_Agent to write exactly one file at `content/generated/<Job_Id>.json`.
@@ -156,7 +157,9 @@ These assumptions let the requirements be written without further questions. Eac
 
 1. WHEN the Curator_Agent run ends with exit status zero, THE Generation_Workflow SHALL run the Validation_Suite on the Candidate_Exhibition.
 2. THE Validation_Suite SHALL check the Candidate_Exhibition against `content/exhibition.schema.json`, including 3 to 6 artworks, unique artwork ids, and required puzzle fields.
-3. THE Validation_Suite SHALL check that every image path in the Candidate_Exhibition is a safe same-site relative path under `assets/images/art/`, that the file exists, and that an `image` has a `credit`.
+3. THE Validation_Suite SHALL check that every image path in the Candidate_Exhibition is a safe same-site relative path under `assets/images/art/`, that the file already exists in the repository, and that an `image` has a `credit`.
+10. IF a Candidate_Exhibition references an image file that does not exist under `assets/images/art/`, THEN THE Validation_Suite SHALL fail.
+11. THE Generation_Workflow SHALL NOT download or add any image file.
 4. THE Validation_Suite SHALL check that the Candidate_Exhibition has no `digit` field, no `doorCode` field, and no emoji.
 5. THE Validation_Suite SHALL check that every puzzle in the Candidate_Exhibition can be solved from its own accepted answers.
 6. WHEN the Validation_Suite passes, THE Generation_Workflow SHALL publish the Candidate_Exhibition at `content/generated/<Job_Id>.json` as a Published_Exhibition and set the Job_Status to `succeeded`.
