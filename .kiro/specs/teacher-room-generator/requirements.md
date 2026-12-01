@@ -110,10 +110,10 @@ These decisions resolve the earlier assumptions and open questions. The requirem
 1. THE Secret_Store SHALL be the only location of the Teacher_Passphrase, the GitHub dispatch token, and the Kiro CLI credential.
 2. THE Hexhibit repository SHALL NOT contain any credential value in client code, server code, workflow files, test files, or documentation.
 3. THE Generation_Workflow SHALL read the Kiro CLI credential from the Kiro_Credential_Secret, expose it in the environment of the Kiro CLI invocation step only, and SHALL NOT echo it or write it to workflow logs or files.
-7. THE Hexhibit documentation SHALL state the default name `KIRO_API_KEY` of the Kiro_Credential_Secret and how to configure a different name.
 4. THE Generation_Gateway SHALL use a GitHub token limited to the permissions needed to dispatch the Generation_Workflow and read its run status for the one repository.
 5. THE Generation_Gateway SHALL NOT include any credential value in a response body, response header, or error message.
 6. A test in the Existing_Test_Suite style SHALL scan the files under `assets/`, `teacher.html`, and `netlify/` for credential-like strings and for references to secret environment variables in client files, and SHALL fail when it finds one.
+7. THE Hexhibit documentation SHALL state the default name `KIRO_API_KEY` of the Kiro_Credential_Secret and how to configure a different name.
 
 ### Requirement 6: Abuse and cost control
 
@@ -124,14 +124,14 @@ These decisions resolve the earlier assumptions and open questions. The requirem
 1. IF a job creation request body is larger than 4 kilobytes, THEN THE Generation_Gateway SHALL return status 413 and SHALL NOT create a Generation_Job.
 2. IF a Theme_Prompt is empty, longer than 500 characters, or contains control characters other than newline, THEN THE Generation_Gateway SHALL return status 400 and SHALL NOT create a Generation_Job.
 3. THE Generation_Gateway SHALL enforce the same Theme_Prompt validation as the Teacher_Page, independent of the client.
-4. IF a Generation_Job is already `queued` or `running`, THEN THE Generation_Gateway SHALL return status 429 for a new job creation request and SHALL NOT create another Generation_Job.
+4. IF a Generation_Job is already `queued`, `running`, or `publishing`, THEN THE Generation_Gateway SHALL return status 429 for a new job creation request and SHALL NOT create another Generation_Job.
 5. IF the number of job creation requests accepted in the previous 60 minutes reaches the Hourly_Cap, THEN THE Generation_Gateway SHALL return status 429 with a retry hint.
-9. THE Generation_Gateway SHALL apply the Hourly_Cap globally across all requests and SHALL NOT key the limit on an IP address or any other requester identifier.
-10. THE Generation_Gateway SHALL use an Hourly_Cap of 5 when none is configured.
-11. IF the configured Hourly_Cap is outside the range 5 to 10, THEN THE Generation_Gateway SHALL use the default Hourly_Cap of 5.
 6. THE Generation_Workflow SHALL end a Generation_Job that runs longer than 15 minutes and set its Job_Status to `failed`.
 7. THE Generation_Gateway SHALL treat the Theme_Prompt as untrusted data and SHALL pass it to the Curator_Agent as a quoted data value inside a fixed instruction template, not as a shell argument or an instruction that overrides the template.
 8. THE Generation_Workflow SHALL pass the Theme_Prompt to the shell only through an environment variable or a file, and SHALL NOT interpolate it into a shell command line.
+9. THE Generation_Gateway SHALL apply the Hourly_Cap globally across all requests and SHALL NOT key the limit on an IP address or any other requester identifier.
+10. THE Generation_Gateway SHALL use an Hourly_Cap of 5 when none is configured.
+11. IF the configured Hourly_Cap is outside the range 5 to 10, THEN THE Generation_Gateway SHALL use the default Hourly_Cap of 5.
 
 ### Requirement 7: Non-interactive agent run
 
@@ -140,7 +140,6 @@ These decisions resolve the earlier assumptions and open questions. The requirem
 #### Acceptance Criteria
 
 1. WHEN the Generation_Gateway creates a Generation_Job, THE Generation_Gateway SHALL dispatch the Generation_Workflow with the Job_Id and the validated Theme_Prompt as inputs and SHALL return its response without waiting for the Generation_Workflow to finish.
-9. THE Generation_Gateway SHALL NOT run the Curator_Agent, Kiro CLI, or the Validation_Suite itself, and SHALL NOT use a Netlify background function for the agent run.
 2. WHEN the Generation_Workflow starts, THE Generation_Workflow SHALL run the Curator_Agent in Kiro CLI non-interactive mode with the fixed instruction template and the Theme_Prompt.
 3. THE Generation_Workflow SHALL run the Curator_Agent with write access limited to the paths the agent definition allows, `content/**` and `assets/images/art/**`.
 4. THE fixed instruction template SHALL direct the Curator_Agent to write exactly one file at `content/generated/<Job_Id>.json`.
@@ -148,6 +147,7 @@ These decisions resolve the earlier assumptions and open questions. The requirem
 6. WHEN the Curator_Agent run ends, THE Generation_Workflow SHALL record the exit status and the path of the Candidate_Exhibition.
 7. IF the Curator_Agent run exits with a non-zero status, THEN THE Generation_Workflow SHALL set the Job_Status to `failed` and SHALL NOT publish any file.
 8. IF the Curator_Agent run writes any file outside `content/generated/<Job_Id>.json`, THEN THE Generation_Workflow SHALL discard all of its changes, set the Job_Status to `failed`, and SHALL NOT publish any file.
+9. THE Generation_Gateway SHALL NOT run the Curator_Agent, Kiro CLI, or the Validation_Suite itself, and SHALL NOT use a Netlify background function for the agent run.
 
 ### Requirement 8: Validation before publish
 
@@ -158,14 +158,17 @@ These decisions resolve the earlier assumptions and open questions. The requirem
 1. WHEN the Curator_Agent run ends with exit status zero, THE Generation_Workflow SHALL run the Validation_Suite on the Candidate_Exhibition.
 2. THE Validation_Suite SHALL check the Candidate_Exhibition against `content/exhibition.schema.json`, including 3 to 6 artworks, unique artwork ids, and required puzzle fields.
 3. THE Validation_Suite SHALL check that every image path in the Candidate_Exhibition is a safe same-site relative path under `assets/images/art/`, that the file already exists in the repository, and that an `image` has a `credit`.
-10. IF a Candidate_Exhibition references an image file that does not exist under `assets/images/art/`, THEN THE Validation_Suite SHALL fail.
-11. THE Generation_Workflow SHALL NOT download or add any image file.
 4. THE Validation_Suite SHALL check that the Candidate_Exhibition has no `digit` field, no `doorCode` field, and no emoji.
 5. THE Validation_Suite SHALL check that every puzzle in the Candidate_Exhibition can be solved from its own accepted answers.
-6. WHEN the Validation_Suite passes, THE Generation_Workflow SHALL publish the Candidate_Exhibition at `content/generated/<Job_Id>.json` as a Published_Exhibition and set the Job_Status to `succeeded`.
+6. WHEN the Validation_Suite and the Existing_Test_Suite pass, THE Generation_Workflow SHALL commit the Candidate_Exhibition as `content/generated/<Job_Id>.json` to the configured Publish_Target and set the Job_Status to `publishing`.
 7. IF the Validation_Suite fails, THEN THE Generation_Workflow SHALL NOT publish the Candidate_Exhibition and SHALL set the Job_Status to `failed` with a short failure category.
 8. THE Generation_Workflow SHALL also run the Existing_Test_Suite, and IF any existing test fails, THEN THE Generation_Workflow SHALL NOT publish the Candidate_Exhibition.
 9. THE Validation_Suite SHALL include a test that every file under `content/generated/` passes the same checks as `content/default-exhibition.json`.
+10. IF a Candidate_Exhibition references an image file that does not exist under `assets/images/art/`, THEN THE Validation_Suite SHALL fail.
+11. THE Generation_Workflow SHALL NOT download or add any image file.
+12. WHERE the Publish_Target is configured as a pull request, THE Generation_Workflow SHALL open a pull request for the commit instead of committing to the target branch directly.
+13. WHEN the same-site file `content/generated/<Job_Id>.json` is fetchable with HTTP 200, THE Generation_Gateway SHALL report the Job_Status as `succeeded`.
+14. THE Hexhibit documentation SHALL state that the static host must rebuild or serve the Publish_Target before the Published_Exhibition becomes fetchable.
 
 ### Requirement 9: Status reporting and polling
 
@@ -174,7 +177,7 @@ These decisions resolve the earlier assumptions and open questions. The requirem
 #### Acceptance Criteria
 
 1. WHEN the Generation_Gateway receives a status request for a Job_Id, THE Generation_Gateway SHALL return the Job_Status and, for `succeeded`, the same-site path of the Published_Exhibition.
-2. WHILE a Generation_Job is `queued` or `running`, THE Teacher_Page SHALL poll the Generation_Gateway every 5 seconds.
+2. WHILE a Generation_Job is `queued`, `running`, or `publishing`, THE Teacher_Page SHALL poll the Generation_Gateway every 5 seconds.
 3. WHEN the Job_Status becomes `succeeded` or `failed`, THE Teacher_Page SHALL stop polling.
 4. IF polling continues for more than 15 minutes, THEN THE Teacher_Page SHALL stop polling and show a timeout message with a link that opens the Default_Exhibition.
 5. IF a status request names a Job_Id that is unknown or malformed, THEN THE Generation_Gateway SHALL return status 404.
@@ -182,6 +185,7 @@ These decisions resolve the earlier assumptions and open questions. The requirem
 7. WHEN the Job_Status changes, THE Teacher_Page SHALL announce the new status through an element with `role="status"`.
 8. WHEN the teacher turns on `prefers-reduced-motion`, THE Teacher_Page SHALL show progress as text with no animation.
 9. THE Teacher_Page SHALL NOT start polling again after a page reload unless the Job_Id is in the page address.
+10. WHILE the Job_Status is `publishing`, THE Teacher_Page SHALL show a message that the room is being published and SHALL NOT show the link to the Published_Exhibition.
 
 ### Requirement 10: Loading the generated room
 
@@ -192,8 +196,9 @@ These decisions resolve the earlier assumptions and open questions. The requirem
 1. WHEN the Job_Status is `succeeded`, THE Teacher_Page SHALL show a link to `play.html?exhibition=content/generated/<Job_Id>.json`.
 2. THE Game_Loader SHALL load a Published_Exhibition through the existing `?exhibition=` rules without any change to its path-safety checks.
 3. WHEN the Game_Loader loads a Published_Exhibition, THE Game_Loader SHALL validate it against `content/exhibition.schema.json` in the browser.
-4. THE Teacher_Page SHALL show the link only after the Published_Exhibition file is reachable at its same-site path.
+4. THE Teacher_Page SHALL show the link only after a same-site GET of the Published_Exhibition path returns HTTP 200.
 5. THE Generation_Gateway SHALL NOT place the door code, the Teacher_Passphrase, or any credential in the Published_Exhibition path or in the link.
+6. IF the Job_Status is `succeeded` and the same-site GET of the Published_Exhibition path does not return HTTP 200, THEN THE Teacher_Page SHALL show the `publishing` message and SHALL NOT show the link.
 
 ### Requirement 11: Fallback to the default exhibition
 
@@ -214,8 +219,8 @@ These decisions resolve the earlier assumptions and open questions. The requirem
 
 #### Acceptance Criteria
 
-1. THE Generation_Gateway SHALL NOT store any personal data, IP address, account name, or user identifier beyond the rate-limit counters the limits in Requirement 6 need.
-2. THE rate-limit counters SHALL expire within 60 minutes.
+1. THE Generation_Gateway SHALL NOT store any personal data, IP address, account name, or user identifier, and SHALL store only the global job-creation timestamps or counters that the Hourly_Cap and the single-active-job limit in Requirement 6 need.
+2. THE global rate-limit counters SHALL expire within 60 minutes.
 3. THE Teacher_Page and THE Generation_Gateway SHALL NOT use analytics, tracking pixels, third-party scripts, or cookies.
 4. THE student-facing pages `index.html` and `play.html` SHALL NOT call the Generation_Gateway.
 5. THE Hexhibit documentation SHALL state that the Theme_Prompt is sent to the Generation_Gateway and the Kiro CLI service, and SHALL advise teachers not to enter student names or other personal data in a Theme_Prompt.
@@ -258,5 +263,6 @@ These decisions resolve the earlier assumptions and open questions. The requirem
 3. FOR ALL strings, THE Job_Id validator SHALL accept a string only when it consists of lowercase letters, digits and hyphens within the allowed length.
 4. FOR ALL Theme_Prompt values, THE instruction template builder SHALL produce output in which the Theme_Prompt appears only as a quoted data value (round-trip property: extracting the quoted value yields the original Theme_Prompt).
 5. FOR ALL Job_Id values the validator accepts, THE path builder SHALL produce a path that resolves under `content/generated/` and passes the Game_Loader path-safety checks.
-6. FOR ALL passphrase pairs, THE passphrase comparison SHALL return true only when the two strings are identical.
+6. FOR ALL passphrase pairs, including pairs of unequal length, THE passphrase comparison SHALL return true only when the two strings are identical and SHALL NOT throw.
 7. THE Existing_Test_Suite style SHALL be followed, with `fast-check` used only as a dev-only dependency in `test/`.
+8. FOR ALL configured Hourly_Cap values, THE Hourly_Cap resolver SHALL return an integer from 5 to 10, and SHALL return 5 for a missing or out-of-range value.
