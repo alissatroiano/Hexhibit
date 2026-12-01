@@ -496,6 +496,58 @@ export function initTeacherPage(doc = document, win = window) {
     startPolling(jobId);
   }
 
+  // Builds the collection disclosure from strings.collection. Missing or
+  // malformed data leaves the section hidden, so the form works without it.
+  function renderCollection() {
+    const box = $("t-collection");
+    const c = strings.collection;
+    box.replaceChildren();
+    const works = Array.isArray(c?.works) ? c.works.filter((w) => typeof w?.title === "string") : [];
+    const themes = Array.isArray(c?.exampleThemes) ? c.exampleThemes.filter((t) => typeof t === "string" && t) : [];
+    if (!c || typeof c.summary !== "string" || (works.length === 0 && themes.length === 0)) {
+      box.hidden = true;
+      return;
+    }
+    const el = (tag, cls, txt) => {
+      const n = doc.createElement(tag);
+      if (cls) n.className = cls;
+      if (txt !== undefined) n.textContent = txt;
+      return n;
+    };
+    const body = el("div", "t-collection-body");
+    if (c.intro) body.append(el("p", "t-collection-intro", c.intro));
+    if (themes.length) {
+      if (c.themesHeading) body.append(el("h2", "t-collection-h", c.themesHeading));
+      if (c.themesHint) body.append(el("p", "t-hint", c.themesHint));
+      const row = el("div", "t-themes");
+      for (const theme of themes) {
+        const b = el("button", "t-theme", theme);
+        b.type = "button";
+        b.addEventListener("click", () => {
+          promptEl.value = theme;
+          updateCounter();
+          promptEl.focus();
+        });
+        row.append(b);
+      }
+      body.append(row);
+    }
+    if (c.unmatchedNote) body.append(el("p", "t-collection-note", c.unmatchedNote));
+    if (works.length) {
+      if (c.worksHeading) body.append(el("h2", "t-collection-h", c.worksHeading));
+      const list = el("ul", "t-works");
+      for (const w of works) {
+        const li = el("li");
+        li.append(el("span", "t-work-title", w.title));
+        const meta = [w.artist, w.year].filter((v) => typeof v === "string" && v).join(", ");
+        if (meta) li.append(el("span", "t-work-meta", ` ${meta}`));
+        list.append(li);
+      }
+      body.append(list);
+    }
+    box.append(el("summary", "", c.summary), body);
+    box.hidden = false;
+  }
   function applyStrings() {
     doc.title = strings.page.title;
     $("t-title").textContent = strings.page.title;
@@ -506,6 +558,7 @@ export function initTeacherPage(doc = document, win = window) {
     $("t-passphrase-label").textContent = strings.form.passphraseLabel;
     $("t-passphrase-hint").textContent = strings.form.passphraseHint;
     submitEl.textContent = strings.form.submitLabel;
+    renderCollection();
     updateCounter();
   }
 
