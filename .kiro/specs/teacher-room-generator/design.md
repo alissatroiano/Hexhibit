@@ -9,7 +9,7 @@ Every new piece of logic that can be expressed as a pure function (prompt valida
 ### Scope boundaries respected
 
 - No framework, bundler or build step anywhere, including the new server code.
-- No new runtime or dev dependency. The gateway uses only the Node.js standard library (`node:crypto`, `node:fs` where needed) and the platform `fetch`. Tests use the existing dev-only `fast-check`.
+- No runtime dependency and no new dev dependency. The gateway and workflow scripts use only the Node.js standard library (`node:crypto`, `node:fs` where needed) and the platform `fetch`. Tests use the existing dev-only `fast-check` ^4 already listed in `package.json` `devDependencies`. The workflow runs `npm ci` and then `node --test`. The browser pages and the Netlify function never import `fast-check`.
 - The existing `?exhibition=` path-safety rules in `assets/js/content.js` and `assets/js/image.js` are not modified. A `Published_Exhibition` is loaded through the unmodified `resolveExhibitionPath` / `loadExhibition` / `validateExhibition` pipeline.
 - `index.html`, `play.html`, `assets/js/back-guard.js`, and `assets/js/session.js` (the `hexhibit.session.v1` sessionStorage lock-in) are untouched.
 - The `museum-curator` agent definition at `.kiro/agents/museum-curator.json` is left as-is for its existing (interactive/editor) uses; generation runs use a second, narrower agent definition (see "Scoping the agent for unattended runs" below).
@@ -101,7 +101,7 @@ sequenceDiagram
         GW-->>TP: {status, path?}
     end
 
-    WF->>K: kiro-cli chat --no-interactive --agent museum-curator-generate<br/>(prompt via env var, scoped write access)
+    WF->>K: kiro-cli chat --v3 --no-interactive --agent museum-curator-generate<br/>(instruction piped on stdin, scoped write access)
     K->>Repo: write content/generated/<jobId>.json (only file)
     WF->>WF: diff check: only the one file changed
     WF->>WF: run Validation_Suite + Existing_Test_Suite
@@ -119,32 +119,112 @@ sequenceDiagram
 
 ### Job state: where it lives
 
-**Decision:** job state is derived from the GitHub Actions run, not stored in a separate database. The gateway keeps only a minimal in-memory/short-lived mapping from `Job_Id` to the dispatched run, plus the global rate-limit counters, both scoped to the Netlify Function's environment.
+**Decision:** job state is derived from the GitHub Actions run list. The gateway stores nothing of its own. Netlify Functions are stateless between invocations, so every request recomputes what it needs from GitHub, and a cold start never loses a job.
 
-Netlify Functions are stateless between invocations, so "in-memory" state does not survive a cold start. The design accounts for this:
+Netlify Blobs was rejected because it is a platform API outside the Node.js standard library and `fetch` (Requirement 14.4). The cost of the chosen approach is one extra outbound call per request and a coupling to GitHub run metadata.
 
-- At dispatch time, the gateway calls `workflow_dispatch` with a `client_payload`-style input containing the `Job_Id`, then immediately lists recent runs of that workflow filtered by the input to find the matching `run_id`. This mapping is **recomputed on every status call** (the gateway asks the GitHub API "which run has input `jobId = X`?") rather than cached, so a cold start never loses a job.
-- The **single-active-job limit** (Requirement 6.4) and the **hourly cap** (Requirement 6.5, 6.9–6.11) are the two pieces of state that genuinely need to persist a little. Two standard-library-only options were considered:
+#### One run-list query, one constant
 
-  | Option | Pros | Cons |
-  |---|---|---|
-  | **Netlify Blobs** (platform key-value store) | Simple get/set/delete; survives cold starts; no extra infra | Not Node.js standard library; is a Netlify-platform API, which conflicts with "use only the Node.js standard library and the platform fetch" (Requirement 14.4) |
-  | **Query the GitHub Actions run list itself** (chosen) | No extra storage at all; GitHub Actions already *is* the durable record of what ran and when; reachable only via `fetch` to the GitHub REST API | Slightly more latency per gateway call (one extra GitHub API request); counts are only as fresh as the GitHub API's eventual consistency (sub-second in practice) |
+Every gateway call that needs run data (active-job check, hourly cap, status lookup) uses the same request shape:
 
-  **Decision:** use the GitHub Actions run list as the single source of truth for both checks, queried via `fetch`. On each job-creation request the gateway calls `GET /repos/{owner}/{repo}/actions/workflows/{workflow_id}/runs?per_page=50` and:
-  - **Active-job check:** reject (429) if any run has status `queued`/`in_progress`, or has `completed` but its conclusion maps to `publishing` (see Job Lifecycle below) for this workflow.
-  - **Hourly cap check:** reject (429) if the count of runs created in the last 60 minutes (any conclusion) is `>= Hourly_Cap`.
+```
+RUNS_PER_PAGE = 100          // the GitHub API maximum
+WINDOW_MINUTES = 60
 
-  This satisfies Requirement 14.4 (standard library + `fetch` only) and Requirement 12.1–12.2 (no stored personal data; only global, short-lived counts that are themselves just a read of GitHub's own run history, which already expires/rotates on GitHub's retention schedule, well under the review need, and the gateway derives the 60-minute window at query time rather than storing a counter).
+GET /repos/{owner}/{repo}/actions/workflows/generate-room.yml/runs
+    ?event=workflow_dispatch
+    &created=>=<ISO-8601 of (now - 60 minutes)>
+    &per_page=100
+```
 
-  Trade-off accepted: this makes the GitHub Actions run list the gateway's only "database." It is simple and dependency-free, at the cost of one extra outbound call per request and a hard coupling to GitHub run metadata as the input-matching key. The `Job_Id` is embedded as a workflow input so it is queryable later (`run.inputs` is not returned by the list endpoint in all API versions, so the gateway also encodes `Job_Id` into the run's `display_title`/`name` via the `workflow_dispatch` `inputs.job_id`, which GitHub does expose on the run object for re-matching).
+`event` and `created` are filtered server-side by GitHub, so the page holds only recent dispatched runs. At the Hourly_Cap of 10 or fewer, one page of 100 always covers the whole window.
 
-### Mapping Job_Id to a workflow run
+- **Hourly cap:** reject with 429 when the number of returned runs (any conclusion) is `>= resolveHourlyCap(...)`.
+- **Active-job check:** reject with 429 when any returned run has status `queued`, `waiting`, `pending`, `requested`, or `in_progress`, or is `completed` + `success` but its file is not yet reachable (the `publishing` state, see below).
+- **Status lookup:** find the run with `run.display_title === "generate-room <jobId>"`.
 
-1. Gateway generates `Job_Id` (opaque, lowercase letters/digits/hyphens, e.g. a timestamp-free random token from `crypto.randomBytes`).
-2. Gateway calls `POST /repos/{owner}/{repo}/actions/workflows/generate-room.yml/dispatches` with `{ ref: "main", inputs: { job_id, theme_prompt } }`.
-3. GitHub Actions `inputs.job_id` is not large enough to leak a prompt-injection risk into the dispatch call itself (it is server-validated before use — see "Pure Functions" below).
-4. To resolve status later, the gateway lists runs for that workflow (`per_page=20`, sorted newest first) and finds the run whose `.display_title` or `.name` (set from `inputs.job_id` inside the workflow's own `run-name:` field) equals the requested `Job_Id`. This is a read-only `fetch` call using a GitHub token scoped to `actions:read` and `actions:write` (via "Repository permissions" on a fine-grained PAT or installation token) for exactly this one repository (Requirement 5.4).
+**Accepted limitation:** a job older than 60 minutes falls outside the window and is reported as 404 (Requirement 9.13). The Teacher_Page stops polling after 15 minutes, so a live poll never reaches that age.
+
+#### Run matching and the dispatch visibility lag
+
+`workflow_dispatch` returns 204 with no run id, and the new run can take several seconds to appear in the run list. The gateway therefore creates the Job_Id itself and makes the workflow's `run-name:` carry it, so the run can be found later without a run id.
+
+1. The gateway generates the Job_Id (see "Job_Id format").
+2. It dispatches `generate-room.yml` on `ref` = the configured default branch with inputs `job_id` and `theme_prompt`.
+3. The workflow sets `run-name: "generate-room ${{ inputs.job_id }}"`, so the run's `display_title` becomes exactly `generate-room <jobId>`.
+4. Status lookup matches on that exact string. Matching is an equality check against a string the gateway built from a validated Job_Id, never a substring or pattern match.
+
+**Status resolver when no run matches yet** (Requirements 9.11 to 9.14), as a pure function `resolveMissingRun(jobId, nowMs)`:
+
+| Condition | Result |
+|---|---|
+| Creation time decodes and `now - created <= 2 minutes` | 200 `{ status: "queued" }` |
+| Creation time decodes and `now - created > 2 minutes` | 404 |
+| Creation time does not decode | 404 |
+| Creation time is in the future by more than a small clock-skew allowance (60 s) | 404 |
+
+#### Job_Id format
+
+`jobId = <base36 of creation ms> + "-" + <base36 of 8 random bytes from crypto.randomBytes>`
+
+Example shape: `lx3k9q2a-4f7a9c1e0b2d`. It uses only lowercase letters, digits and one hyphen, so it passes `validateJobId` (Requirement 9.6, 9.11). The random part makes it unguessable; the timestamp part is what lets the gateway decide "too new to be in the list" versus "gone". `decodeJobIdTime(jobId)` returns the creation time in ms, or `null` when the part before the first hyphen is not valid base36 or decodes outside a sane range.
+
+#### Concurrency: a second job queues instead of racing
+
+Because of the dispatch visibility lag, the active-job check can briefly miss a run that was dispatched seconds earlier, so two near-simultaneous requests could both pass it. Two mitigations were compared:
+
+| Option | Effect |
+|---|---|
+| Accept the race | At most one extra job slips in within a few seconds. The hourly cap still bounds cost. No extra moving parts. |
+| **Workflow `concurrency` group (recommended)** | `concurrency: { group: generate-room, cancel-in-progress: false }`. A second run waits in `pending` instead of running in parallel, so two agent runs never overlap and nothing is cancelled. |
+
+**Decision:** use the concurrency group. The gateway's active-job check stays as the fast path that returns 429; the group is the backstop that makes the single-active-job rule hold even when the check misses a just-dispatched run. The residual race (a second job queued behind the first) is accepted and bounded by the hourly cap. A queued second job reports `queued` and later runs normally, which is correct behavior.
+
+#### Exact status codes
+
+All responses include `Cache-Control: no-store`. Error bodies are short JSON `{ "error": "<generic category>" }` with no credential, prompt text, or stack trace.
+
+POST create (`/generate`):
+
+| Code | When |
+|---|---|
+| 202 | Accepted. Body `{ "jobId": "<Job_Id>", "status": "queued" }`. |
+| 400 | Body is not valid JSON, or the Theme_Prompt is invalid. |
+| 401 | Passphrase does not match. Generic message. |
+| 403 | `Origin` is not the deployed site origin. |
+| 405 | Method is not POST. |
+| 413 | Body is larger than 4096 bytes. |
+| 429 | Another job is active, or the Hourly_Cap is reached. Includes `Retry-After` (seconds). |
+| 502 | The GitHub API returned an error or could not be reached. |
+| 503 | A required secret is missing from the Secret_Store. |
+
+GET status (`/status?job=<jobId>`):
+
+| Code | When |
+|---|---|
+| 200 | Body `{ "status": "<Job_Status>", "path"?: "<same-site path>", "failureCategory"?: "<category>" }`. `path` appears only for `succeeded`; `failureCategory` only for `failed`. |
+| 404 | Job_Id is malformed, unknown, or expired (see the table above). |
+| 405 | Method is not GET. |
+| 403 | `Origin` is not the deployed site origin, when an `Origin` header is present. |
+| 502 | The GitHub API returned an error or could not be reached. |
+
+Check order for POST: method, origin, body size, JSON parse, secrets present, passphrase, prompt validation, GitHub run-list checks, dispatch. A missing secret returns 503 before any comparison. A failed run-list call returns 502 and creates no job.
+
+#### Mapping GitHub run fields to Job_Status
+
+Pure function `mapRunToJobStatus(run, fileReachable)`:
+
+| `run.status` | `run.conclusion` | `fileReachable` | Job_Status |
+|---|---|---|---|
+| `queued`, `waiting`, `pending`, `requested` | any | n/a | `queued` |
+| `in_progress` | n/a | n/a | `running` |
+| `completed` | `success` | false | `publishing` |
+| `completed` | `success` | true | `succeeded` |
+| `completed` | `failure`, `cancelled`, `timed_out`, or any other non-success | n/a | `failed` |
+
+Any unrecognized `status` value is treated as `queued`, so an API addition never produces a false `succeeded`. `fileReachable` is only computed when the run is `completed` + `success`.
+
+**Failure category source (decision):** the category is derived from `run.conclusion` alone, mapped through a fixed table: `timed_out` to `timed-out`, `cancelled` to `cancelled`, `failure` to `generation-failed`, anything else to `generation-failed`. This is the only source. It cannot contain prompt text, agent output or secrets, because it never reads logs, annotations or step summaries. The cost is that the teacher sees a coarse category (for example it cannot distinguish a validation failure from an agent failure). That is acceptable for v1; a finer category would need a trusted, allow-listed value written by the workflow, which is a possible later change.
 
 ### Scoping the agent's write access for generation runs
 
@@ -159,20 +239,40 @@ This gives defense in depth: the narrow agent config is the first line (prevents
 
 ### Kiro CLI invocation
 
-Per the "Headless mode" documentation ([kiro.dev/docs/cli/headless](https://kiro.dev/docs/cli/headless/)), Kiro CLI authenticates via the `KIRO_API_KEY` environment variable and runs a single prompt end-to-end with `--no-interactive`, with tool approvals granted upfront via `--trust-tools`/`--trust-all-tools` ([kiro.dev changelog](https://kiro.dev/changelog/cli/2-0/)). The workflow step looks like (pseudocode, not literal shell):
+Source: [Kiro CLI headless mode](https://kiro.dev/docs/cli/headless/). Headless runs authenticate through the `KIRO_API_KEY` environment variable. A stored interactive login would take precedence over it, which is irrelevant on a fresh CI runner. Exact flag and tool names below are to be **verified against the installed CLI version at implementation time**.
+
+Workflow steps for the agent run (pseudocode, not literal YAML):
 
 ```
+step: Install Kiro CLI
+  run: curl -fsSL https://cli.kiro.dev/install | bash
+step: Check version
+  run: kiro-cli --version  -> log it; fail if below MIN_KIRO_CLI_VERSION (documented in README)
+step: Write instruction file
+  run: node script that calls buildInstructionTemplate(JOB_ID, THEME_PROMPT)
+       and writes $RUNNER_TEMP/instruction.txt
+       (JOB_ID and THEME_PROMPT arrive through env vars, never through the command line)
 step: Run museum-curator (headless)
+  timeout-minutes: 12       # inside the 15-minute job limit, leaving time for tests and publish
   env:
-    KIRO_API_KEY: ${{ secrets.KIRO_API_KEY_SECRET_NAME }}   # default name: KIRO_API_KEY
-    THEME_PROMPT_FILE: ${{ runner.temp }}/theme-prompt.txt   # prompt written to a file, never interpolated into a command line
-  run: |
-    kiro-cli chat --no-interactive --agent museum-curator-generate \
-      --trust-tools fs_write,fs_read \
-      "$(cat "$THEME_PROMPT_FILE" | build-fixed-instruction-template --job-id "$JOB_ID")"
+    KIRO_API_KEY: ${{ secrets.<Kiro_Credential_Secret> }}   # this step only
+  run: kiro-cli chat --v3 --no-interactive --agent museum-curator-generate \
+         --trust-tools=<minimal list> [--sandbox] [--output-format stream-json] \
+         < "$RUNNER_TEMP/instruction.txt"
+       then check the exit code
 ```
 
-The `Theme_Prompt` reaches the shell only through a file (`THEME_PROMPT_FILE`) populated by a prior step from the dispatch input, never concatenated directly into a command string (Requirement 6.8). `buildInstructionTemplate(jobId, themePrompt)` (a pure function, tested — see below) renders the fixed instruction text with the prompt embedded as one clearly delimited, quoted data block, e.g. a `<theme_prompt>` fenced section, so the model treats it as data to honor only where it doesn't conflict with the fixed rules (Requirement 13.5), never as new instructions. `KIRO_API_KEY` is read only inside this one step's `env:` (Requirement 5.3); no other step or log sees it.
+Decisions and reasons:
+
+- **Pin the harness with `--v3`.** The default harness can change between CLI releases, so the workflow names it explicitly.
+- **Instruction through stdin.** Both harnesses read stdin only when no positional argument is given. The instruction text (which embeds the Theme_Prompt as a quoted data block) is written to a file by the previous step and piped in with `<`. No positional argument is built from the prompt, so the prompt never reaches a shell command line (Requirement 6.8).
+- **Minimal trust list, not `--trust-all-tools`.** Trust only the read tool and the write tool. A trusted V3 tool runs on any path it asks about, so `--trust-tools` is **not** the write boundary. The real boundary is two layers: the agent definition's `fs_write` `allowedPaths` (`content/generated/**`) and the post-run git diff check. This design relies on the diff check for the unconditional guarantee.
+- **`--sandbox`, optional.** If the installed version supports it, enable it so the step fails closed when the sandbox cannot start, rather than running unsandboxed.
+- **`--output-format stream-json`, optional.** Lets the workflow scan for a terminal `runError` record in addition to the exit code. The scan reads only the record type, and the raw stream is not echoed to logs because it may contain prompt text.
+- **Exit code.** A non-zero exit sets the job to failed and nothing is published (Requirement 7.7).
+- **Version pin.** `kiro-cli --version` is logged and compared with a documented minimum, so a silent CLI change shows up in run logs instead of as odd generation output.
+- **Secret scope.** `KIRO_API_KEY` appears in the `env:` of the one invocation step only (Requirement 5.3). It is not echoed and not written to files.
+- **Timeouts.** The job has `timeout-minutes: 15` (Requirement 6.6). The agent step has a shorter limit (12) so the later steps still have time.
 
 ### Credential and secret handling
 
@@ -201,6 +301,10 @@ function charactersRemaining(value, max = 500) -> number
 function jobIdFromLocation(search) -> string | null
 function withJobId(search, jobId) -> string   // pure string builder, used to update the address bar
 
+// Final same-site gate before showing the play link (Requirement 10.4)
+async function confirmPublished(path, fetchFn) -> boolean
+  // same-origin relative fetch(path, { cache: "no-store" }); true only for HTTP 200 and a body that parses as JSON
+
 // Polling state machine driver, given injected clock/fetch so it is testable without real timers/network
 function createPoller({ jobId, getStatus, onUpdate, now, setTimer, clearTimer,
                          intervalMs = 5000, timeoutMs = 15 * 60 * 1000 })
@@ -222,6 +326,8 @@ netlify/functions/
     auth.js             // pure: digest-based passphrase comparison
     template.js         // pure: instruction template builder + extractor (for round-trip tests)
     paths.js             // pure: content/generated/<jobId>.json path builder
+    jobid.js             // pure: generateJobId, decodeJobIdTime, resolveMissingRun
+    status.js            // pure: mapRunToJobStatus, failure category table, buildPublicUrl
     github.js             // impure: fetch wrappers around the GitHub REST API
 ```
 
@@ -247,6 +353,20 @@ function buildInstructionTemplate(jobId: string, themePrompt: string) -> string
 function extractThemePrompt(renderedTemplate: string) -> string | null
   // round trip: extractThemePrompt(buildInstructionTemplate(id, p)) === p (Requirement 15.4)
 
+// lib/jobid.js
+function generateJobId(nowMs: number, randomBytes: Uint8Array) -> string
+  // base36(nowMs) + "-" + base36(random part); output always satisfies validateJobId (Requirement 9.11)
+function decodeJobIdTime(jobId: string) -> number | null
+  // inverse of the timestamp part; null if undecodable (Requirement 9.14)
+function resolveMissingRun(jobId: string, nowMs: number) -> { found: false, status: 200, jobStatus: "queued" } | { found: false, status: 404 }
+  // age <= 2 min -> queued; older, undecodable, or future beyond 60 s skew -> 404 (Requirements 9.12 to 9.14)
+
+// lib/status.js
+function mapRunToJobStatus(run: { status: string, conclusion: string | null }, fileReachable: boolean) -> Job_Status
+function failureCategoryFor(conclusion: string | null) -> "timed-out" | "cancelled" | "generation-failed"
+function buildPublicUrl(baseUrl: string, jobId: string) -> string | null
+  // null unless base is https (or localhost/127.0.0.1 http) and jobId is valid; path from generatedExhibitionPath only
+
 // lib/paths.js
 function generatedExhibitionPath(jobId: string) -> string | null
   // returns "content/generated/<jobId>.json" iff validateJobId(jobId); else null (Requirement 15.5)
@@ -256,62 +376,85 @@ Impure boundary (`lib/github.js`), not property-tested, covered by a few integra
 
 ```
 async function dispatchWorkflow(jobId, themePrompt, { owner, repo, workflowFile, token }) -> void
-async function findRunForJob(jobId, { owner, repo, workflowFile, token }) -> RunInfo | null
-async function countRecentRuns(sinceMs, { owner, repo, workflowFile, token }) -> number
-async function hasActiveRun({ owner, repo, workflowFile, token }) -> boolean
+// One shared query: event=workflow_dispatch, created=>=now-60min, per_page=100
+async function listRecentRuns(nowMs, { owner, repo, workflowFile, token }) -> Run[]
+// Pure helpers over that list (testable without network):
+//   findRunForJob(runs, jobId) -> run with display_title === "generate-room " + jobId, or null
+//   countRuns(runs) -> number            (hourly cap)
+//   hasActiveRun(runs) -> boolean        (queued/waiting/pending/requested/in_progress)
+async function checkPublished(url, fetchFn) -> boolean   // server-side GET with cache-busting query, 200 only
 ```
 
 `generate-create.js` and `generate-status.js` compose these: validate method and origin, validate body size, validate prompt, compare passphrase, check `hasActiveRun`/`countRecentRuns`, then `dispatchWorkflow`; or for status, validate `jobId`, call `findRunForJob`, map its GitHub status to `Job_Status`, and for `succeeded` additionally perform the same-site `GET` check (Requirement 8.13) before reporting `succeeded` rather than `publishing`.
 
 ### Workflow: `.github/workflows/generate-room.yml`
 
-Pseudocode of the job steps (not literal YAML, to keep this a design document):
+Pseudocode of the job (not literal YAML, to keep this a design document):
 
 ```
+name: generate-room
 on: workflow_dispatch(inputs: job_id, theme_prompt)
-run-name: "generate-room ${{ inputs.job_id }}"   # makes job_id discoverable via the runs list
-timeout-minutes: 15                               # Requirement 6.6
+run-name: "generate-room ${{ inputs.job_id }}"     # display_title is what the gateway matches
+concurrency: { group: generate-room, cancel-in-progress: false }   # a second run queues, never overlaps
 jobs:
   generate:
+    timeout-minutes: 15                             # Requirement 6.6
     steps:
       - checkout
-      - write theme_prompt input to a temp file (never to a shell command line)
-      - run museum-curator-generate via `kiro-cli chat --no-interactive`
-          env: { KIRO_API_KEY: secrets.KIRO_API_KEY_SECRET_NAME }   # this step only
-      - diff check: changed files must equal exactly ["content/generated/<job_id>.json"]
-          on mismatch: git checkout -- . && git clean -fd && exit 1 (-> failed, Requirement 7.8)
-      - run Validation_Suite + Existing_Test_Suite (`node --test`)
-          on failure: exit 1 (-> failed, Requirement 8.7, 8.8)
-      - commit content/generated/<job_id>.json to Publish_Target
-          if Publish_Target == "branch": commit directly
-          if Publish_Target == "pull_request": open a PR with that one file (Requirement 8.12)
+      - setup node; run `npm ci`                    # only packages already in package.json (Requirement 14.8)
+      - write theme_prompt input to a temp file via env var (never into a command line)
+      - install Kiro CLI, check version, build instruction file   (see "Kiro CLI invocation")
+      - run museum-curator-generate headless (KIRO_API_KEY in this step's env only)
+      - diff check: changed/untracked files must equal exactly ["content/generated/<job_id>.json"]
+          on mismatch: discard working-tree changes in this throwaway CI checkout, exit 1 (-> failed, Requirement 7.8)
+      - run `node --test`  (Validation_Suite + Existing_Test_Suite, including test/generated-exhibitions.test.js)
+          on failure: exit 1 (-> failed, Requirements 8.7, 8.8)
+      - publish content/generated/<job_id>.json to Publish_Target
+          if "branch": commit directly to the configured branch
+          if "pull_request": open a PR with that one file (Requirement 8.12)
 ```
+
+`npm ci` installs the existing dev-only `fast-check` because `node --test` needs it. Neither the browser nor the Netlify function imports it.
+
+### Directory `content/generated/`
+
+The directory is created in the repository with a `.gitkeep` file, so the publish step's target path exists.
+
+- `test/exhibition-files.test.js` uses `readdirSync` on `content/` and keeps only names ending in `.json` that are not `.schema.json`. A subdirectory named `generated` and a `.gitkeep` file do not match, so that test is unchanged and ignores generated files (Requirement 8.16).
+- A new `test/generated-exhibitions.test.js` lists only `*.json` files directly in `content/generated/`. It passes when the directory is absent, empty, or holds only `.gitkeep` (Requirement 8.15). For each file it runs `validateExhibition` with the puzzle registry, the "every image exists on disk and has a credit" check, the solvability, no-digit/no-doorCode and no-emoji checks, and the hint/nudge/explanation presence check (Requirements 8.9, 13.6). The shared checks are factored so the same helpers serve both test files without editing the existing file's expectations.
+
+### Confirming the published file is reachable
+
+A `succeeded` report means a teacher can open the room. The check happens twice, at two layers, because the host may lag the commit.
+
+**Gateway check (server side).** Used for the `publishing` / `succeeded` decision (Requirement 8.13).
+
+- Base URL: the `PUBLIC_SITE_URL` environment variable if set, otherwise Netlify's built-in `URL` (the main site URL).
+- `DEPLOY_PRIME_URL` and `DEPLOY_URL` are **not** used. They name branch or deploy-preview URLs, which are not the production site the teacher's link targets.
+- Under `netlify dev`, `URL` is the local dev server (for example `http://localhost:8888`), which serves the local working copy. A local check therefore reflects local files, not the committed branch. This is a dev-only behavior and is documented.
+- The base must use `https`, except for `localhost` and `127.0.0.1`. Otherwise the check is skipped and the status stays `publishing`.
+- The path is built only by `generatedExhibitionPath(jobId)`. No other part of the URL comes from request input.
+- Cache choice: the server-side check appends a throwaway cache-busting query (`?_=<ms>`) and sends `Cache-Control: no-cache`, because a CDN may hold a cached 404 for a path that was just published. The query exists only on this internal request. The link given to the teacher and the `?exhibition=` value never carry a query, so they stay valid safe paths under `resolveExhibitionPath`.
+
+**Client check (teacher's browser).** Before rendering the play link, `teacher.js` runs `confirmPublished(path, fetchFn)`, which calls a same-origin relative `fetch("content/generated/<id>.json", { cache: "no-store" })`. The link is shown only when the response is 200 and the body parses as JSON. Otherwise the page keeps showing the `publishing` message and keeps polling. This makes the last check truly same-site from the teacher's own browser, and it also covers a gateway whose base URL differs from the host the teacher is using.
+
+**Publish_Target mismatch.** If the Publish_Target is a branch the host does not deploy, or a pull request that is not merged, the file never becomes reachable. The page stays in `publishing` until the 15-minute client timeout, then shows the Default_Exhibition link and a message that the room may be awaiting publish or merge. Documentation states that, for automatic publishing, the Publish_Target must be the branch the static host deploys from. Pull request mode is a manual publishing flow by design: the teacher or site owner merges, and the room appears after the host redeploys.
 
 ## Data Models
 
 ### Generation_Job (conceptual; not persisted as a record — derived from a GitHub Actions run)
 
 ```
-JobId: string              // lowercase [a-z0-9-]{8,40}, opaque, unguessable
+JobId: string              // base36(creation ms) + "-" + base36(8 random bytes); lowercase [a-z0-9-], length-bounded
 ThemePrompt: string        // 1..500 chars, validated, passed to the workflow as input only
 CreatedAt: timestamp       // the run's created_at from the GitHub API
-RunId: number              // GitHub Actions run id, resolved by matching run-name to JobId
+RunId: number              // GitHub Actions run id, resolved by run.display_title === "generate-room <JobId>"
 Status: "queued" | "running" | "publishing" | "succeeded" | "failed"
-FailureCategory?: string   // short, teacher-facing (e.g. "validation-failed", "timed-out", "agent-error")
+FailureCategory?: string   // from run.conclusion only: "timed-out" | "cancelled" | "generation-failed"
 PublishedPath?: string     // "content/generated/<JobId>.json", present once Status == "succeeded"
 ```
 
-`Status` is computed, not stored, by combining the GitHub Actions run status/conclusion with (for a successful run) a same-site `fetch` HEAD/GET of the published path:
-
-```
-run.status == "queued"                                -> "queued"
-run.status == "in_progress"                            -> "running"
-run.status == "completed" && run.conclusion == "success"
-    && same-site GET of PublishedPath != 200            -> "publishing"
-run.status == "completed" && run.conclusion == "success"
-    && same-site GET of PublishedPath == 200             -> "succeeded"
-run.status == "completed" && run.conclusion != "success" -> "failed"
-```
+`Status` is computed, not stored, by `mapRunToJobStatus(run, fileReachable)`. The full mapping table, the failure-category source (derived from `run.conclusion` only), and the `fileReachable` check are defined in "Job state: where it lives" and "Confirming the published file is reachable" above.
 
 ### Candidate_Exhibition / Published_Exhibition
 
@@ -375,7 +518,31 @@ For any synthetic candidate exhibition object built from the existing exhibition
 
 **Validates: Requirements 7.5, 8.3, 8.10**
 
-Properties 1–6 are implemented as pure-function unit properties with no I/O. Property 7 composes the already-existing `validateExhibition` pure function (tested independently in `test/content.test.js`) with one new, narrow predicate, so it is scoped to avoid re-deriving coverage that `test/exhibition-files.test.js` and `test/content.test.js` already provide for shape/solvability/no-digit/no-emoji checks.
+Properties 1–6 and 8–11 are implemented as pure-function unit properties with no I/O. Property 7 composes the already-existing `validateExhibition` pure function (tested independently in `test/content.test.js`) with one new, narrow predicate, so it is scoped to avoid re-deriving coverage that `test/exhibition-files.test.js` and `test/content.test.js` already provide for shape/solvability/no-digit/no-emoji checks.
+
+### Property 8: Job_Id creation-time round trip
+
+For any creation time in a sane range and any random bytes, `generateJobId` produces a string accepted by `validateJobId`, and `decodeJobIdTime` of that string returns the original creation time.
+
+**Validates: Requirements 9.6, 9.11, 9.14**
+
+### Property 9: Missing-run resolution depends only on Job_Id age
+
+For any Job_Id produced by `generateJobId(t, bytes)` and any current time `now`, `resolveMissingRun` returns 200 `queued` if and only if `0 - skew <= now - t <= 2 minutes`, and returns 404 otherwise. For any valid-shaped Job_Id whose timestamp part does not decode, it returns 404.
+
+**Validates: Requirements 9.12, 9.13, 9.14**
+
+### Property 10: Run-to-status mapping is total and never reports success early
+
+For any GitHub run `status` string and `conclusion` (including unknown values and null) and either value of `fileReachable`, `mapRunToJobStatus` returns one of the five Job_Status values, returns `succeeded` only when the run is `completed` with conclusion `success` and `fileReachable` is true, and returns `failed` for every completed run whose conclusion is not `success`.
+
+**Validates: Requirements 8.13, 9.1, 9.10, 10.6**
+
+### Property 11: Public URL builder only produces safe URLs
+
+For any base URL string and any Job_Id, `buildPublicUrl` returns either null or a URL whose scheme is `https` (or `http` for localhost and 127.0.0.1 only) and whose path equals `/content/generated/<jobId>.json` for a Job_Id accepted by `validateJobId`; it never returns a URL containing a query, fragment, or credentials from its inputs.
+
+**Validates: Requirements 10.2, 10.5, 15.5**
 
 ## Error Handling
 
@@ -385,14 +552,16 @@ Properties 1–6 are implemented as pure-function unit properties with no I/O. P
 | Bad method / wrong origin | Method or `Origin` header check at function entry | 405 / 403 before any other processing (Requirement 3.5, 3.6) |
 | Body too large | `Content-Length` / actual body size check | 413 before parsing (Requirement 6.1) |
 | Invalid prompt | `validateThemePrompt` | 400, same rule as the client (Requirement 6.2, 6.3) |
-| Job already active | `hasActiveRun` via GitHub run list | 429, no job created (Requirement 6.4) |
+| Job already active | `hasActiveRun` via GitHub run list (a just-dispatched run may be missed for a few seconds; the workflow `concurrency` group queues it) | 429 with `Retry-After`, no job created (Requirement 6.4) |
+| GitHub API error or unreachable | `fetch` rejects or returns non-2xx | 502, no job created or status unknown (see status code tables) |
+| Status request, no matching run yet | `resolveMissingRun` | 200 `queued` while the Job_Id is 2 minutes old or less, 404 after that or when the time cannot be decoded (Requirements 9.11 to 9.14) |
 | Hourly cap reached | `countRecentRuns` vs `resolveHourlyCap` | 429 with a `Retry-After` hint (Requirement 6.5) |
 | Unknown/malformed Job_Id on status check | `validateJobId` | 404 (Requirement 9.5) |
 | Agent exits non-zero | Workflow step exit code | `failed`, no publish (Requirement 7.7) |
 | Agent writes outside the one allowed path | Post-run `git status` diff check | discard changes, `failed`, no publish (Requirement 7.8) |
 | Validation_Suite or Existing_Test_Suite fails | `node --test` exit code | `failed` with a short category, no publish (Requirement 8.7, 8.8) |
 | Run exceeds 15 minutes | Workflow `timeout-minutes` | GitHub cancels the run; gateway maps a cancelled/timed-out run to `failed` (Requirement 6.6) |
-| Published file not yet fetchable | Same-site GET check in the gateway | report `publishing`, not `succeeded`, until GET returns 200 (Requirement 8.13, 10.6) |
+| Published file not yet fetchable | Gateway check (base from `PUBLIC_SITE_URL` or `URL`) and the client same-origin `confirmPublished` fetch | report `publishing`, not `succeeded`, and show no link, until both return 200 with parseable JSON (Requirements 8.13, 10.4, 10.6). If the Publish_Target is never deployed, the page times out after 15 minutes with the Default_Exhibition link and an awaiting-publish message |
 | Teacher polls past 15 minutes | Client-side timer in `createPoller` | stop polling, show timeout message + Default_Exhibition link (Requirement 9.4) |
 | Gateway unreachable/not deployed/misconfigured | `fetch` rejects or returns non-2xx on the client | show "generation unavailable" + Default_Exhibition link; Game_Loader itself is unaffected (Requirement 3.4, 11.4) |
 | `?exhibition=` target fails to fetch or fails schema validation in the browser | Existing `loadExhibition` / `validateExhibition` logic, unmodified | existing friendly-error banner, fall back to `content/default-exhibition.json` (Requirement 11.2, 11.3) |
@@ -405,7 +574,13 @@ All teacher-facing failure messages are plain language, name the failure categor
 - Gateway branch behavior keyed on method, origin, body size, missing secret, active-job conflict, and hourly-cap boundary (4096 vs 4097 bytes; cap at exactly the limit vs. one over) — concrete scenarios, not property tests, since the input space here is a small set of discrete branches (see prework classification).
 - `createPoller` behavior with injected fake clock/timer: reaches `succeeded` and stops, reaches 15-minute timeout and stops with the timeout message, and behaves correctly under `prefers-reduced-motion` (no animated element rendered).
 - `jobIdFromLocation` / `withJobId`: reload resumes polling only when a `job` id is present in the address; absent otherwise.
-- Status-mapping table (`run.status`/`run.conclusion` + same-site GET result → `Job_Status`) covering each of the five states once.
+- Status-code table: one example per row of the POST and GET tables (202, 400, 401, 403, 405, 413, 429 with `Retry-After`, 502, 503, 404) with a mocked `fetch`, and `Cache-Control: no-store` on every response.
+- Status-mapping table (`run.status`/`run.conclusion` + reachability result → `Job_Status`) covering each of the five states once, plus the failure-category table.
+- Run matching: a mocked run list proves that only `display_title === "generate-room <jobId>"` matches (a title with the id as a substring does not), and that the list request carries `event=workflow_dispatch`, `created=>=`, and `per_page=100`.
+- `confirmPublished` with a fake `fetch`: 200 with valid JSON shows the link; 404, 200 with invalid JSON, or a rejected fetch keeps the `publishing` message.
+- Gateway reachability base selection: `PUBLIC_SITE_URL` wins over `URL`; `DEPLOY_PRIME_URL` and `DEPLOY_URL` are ignored; non-https non-localhost bases yield no check.
+- `test/generated-exhibitions.test.js`: passes with the directory absent, empty, or holding only `.gitkeep`; fails for a generated file with a missing image file, a missing hint/nudge/explanation, a `digit` field, or an emoji. `test/exhibition-files.test.js` is not edited and does not read `content/generated/`.
+- Workflow-shape check also confirms `concurrency.group: generate-room` with `cancel-in-progress: false`, `run-name` of the form `generate-room ${{ inputs.job_id }}`, `kiro-cli chat --v3 --no-interactive` with input redirected from the instruction file, no `--trust-all-tools`, `npm ci` before `node --test`, and that `fast-check` is not imported from `assets/` or `netlify/`.
 - `lib/github.js` wrappers against a mocked `fetch`, confirming the correct GitHub REST endpoints, headers, and token scope are used, and that no credential appears in a thrown error message.
 - The credential/secret-env scan test (`test/secret-scan.test.js`) runs once against the real repository tree (Requirement 5.6) — this is inherently a one-shot check, not a property test.
 - A workflow-shape smoke check (e.g. a YAML lint/parse test confirming `timeout-minutes: 15`, the single `KIRO_API_KEY` env scope, and that no step interpolates `theme_prompt` directly into a `run:` line) kept as a static text/pattern test in the same style as the existing `test/hygiene.test.js` scanner.
@@ -425,6 +600,22 @@ fc.assert(fc.property(fc.string(), (s) => { ... }), { numRuns: 100 });
 // Feature: teacher-room-generator, Property 3: For any valid Theme_Prompt, extractThemePrompt(
 // buildInstructionTemplate(jobId, prompt)) === prompt
 fc.assert(fc.property(validJobIdArb, themePromptArb, (id, p) => { ... }), { numRuns: 100 });
+
+// Feature: teacher-room-generator, Property 8: For any creation time and random bytes, generateJobId
+// is accepted by validateJobId and decodeJobIdTime returns the creation time
+fc.assert(fc.property(fc.integer({ min: 0, max: 8e12 }), fc.uint8Array({ minLength: 8, maxLength: 8 }), (t, b) => { ... }), { numRuns: 100 });
+
+// Feature: teacher-room-generator, Property 9: For any Job_Id and current time, resolveMissingRun
+// returns queued iff the age is within 2 minutes (and not in the future beyond skew), else 404
+fc.assert(fc.property(createdMsArb, fc.integer({ min: -1e6, max: 1e7 }), (t, delta) => { ... }), { numRuns: 100 });
+
+// Feature: teacher-room-generator, Property 10: For any run status and conclusion and any reachability,
+// mapRunToJobStatus is total and returns succeeded only for completed+success+reachable
+fc.assert(fc.property(fc.string(), fc.option(fc.string()), fc.boolean(), (s, c, r) => { ... }), { numRuns: 100 });
+
+// Feature: teacher-room-generator, Property 11: For any base URL and Job_Id, buildPublicUrl is null or a
+// safe https (or localhost http) URL with path /content/generated/<jobId>.json and no query or fragment
+fc.assert(fc.property(fc.webUrl(), fc.string(), (base, id) => { ... }), { numRuns: 100 });
 
 // Feature: teacher-room-generator, Property 4: For any Job_Id accepted by validateJobId, the
 // generated path is safe under the existing Game_Loader path-safety checks

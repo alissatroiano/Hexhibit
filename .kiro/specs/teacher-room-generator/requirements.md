@@ -82,7 +82,7 @@ These decisions resolve the earlier assumptions and open questions. The requirem
 #### Acceptance Criteria
 
 1. WHEN the teacher submits a valid Teacher_Form, THE Teacher_Page SHALL send the Theme_Prompt and the Teacher_Passphrase to the Generation_Gateway in one HTTPS POST request with a JSON body.
-2. WHEN the Generation_Gateway accepts a request, THE Generation_Gateway SHALL create a Generation_Job and return its Job_Id with Job_Status `queued`.
+2. WHEN the Generation_Gateway accepts a request, THE Generation_Gateway SHALL create a Generation_Job and return status 202 Accepted with a JSON body of the form `{ "jobId": "<Job_Id>", "status": "queued" }`.
 3. WHILE a request is in flight, THE Teacher_Page SHALL disable the submit button and show a status message.
 4. IF the Generation_Gateway is unreachable or returns a server error, THEN THE Teacher_Page SHALL show a message that generation is unavailable and offer a link that opens the Default_Exhibition in `play.html`.
 5. THE Generation_Gateway SHALL accept only the POST method for job creation and only the GET method for status queries, and SHALL reject every other method with status 405.
@@ -163,12 +163,14 @@ These decisions resolve the earlier assumptions and open questions. The requirem
 6. WHEN the Validation_Suite and the Existing_Test_Suite pass, THE Generation_Workflow SHALL commit the Candidate_Exhibition as `content/generated/<Job_Id>.json` to the configured Publish_Target and set the Job_Status to `publishing`.
 7. IF the Validation_Suite fails, THEN THE Generation_Workflow SHALL NOT publish the Candidate_Exhibition and SHALL set the Job_Status to `failed` with a short failure category.
 8. THE Generation_Workflow SHALL also run the Existing_Test_Suite, and IF any existing test fails, THEN THE Generation_Workflow SHALL NOT publish the Candidate_Exhibition.
-9. THE Validation_Suite SHALL include a test that every file under `content/generated/` passes the same checks as `content/default-exhibition.json`.
+9. THE Validation_Suite SHALL include a test that every `.json` file under `content/generated/` passes the same checks as `content/default-exhibition.json`.
 10. IF a Candidate_Exhibition references an image file that does not exist under `assets/images/art/`, THEN THE Validation_Suite SHALL fail.
 11. THE Generation_Workflow SHALL NOT download or add any image file.
 12. WHERE the Publish_Target is configured as a pull request, THE Generation_Workflow SHALL open a pull request for the commit instead of committing to the target branch directly.
 13. WHEN the same-site file `content/generated/<Job_Id>.json` is fetchable with HTTP 200, THE Generation_Gateway SHALL report the Job_Status as `succeeded`.
 14. THE Hexhibit documentation SHALL state that the static host must rebuild or serve the Publish_Target before the Published_Exhibition becomes fetchable.
+15. WHEN the directory `content/generated/` is absent, empty, or contains only a `.gitkeep` file, THE Validation_Suite test for `content/generated/` SHALL pass.
+16. THE Hexhibit repository SHALL leave `test/exhibition-files.test.js`, which reads only the top-level `content/*.json` files, unchanged.
 
 ### Requirement 9: Status reporting and polling
 
@@ -176,16 +178,20 @@ These decisions resolve the earlier assumptions and open questions. The requirem
 
 #### Acceptance Criteria
 
-1. WHEN the Generation_Gateway receives a status request for a Job_Id, THE Generation_Gateway SHALL return the Job_Status and, for `succeeded`, the same-site path of the Published_Exhibition.
+1. WHEN the Generation_Gateway receives a status request for a well-formed Job_Id whose run is visible in the GitHub run list, THE Generation_Gateway SHALL return status 200 with the Job_Status and, for `succeeded`, the same-site path of the Published_Exhibition.
 2. WHILE a Generation_Job is `queued`, `running`, or `publishing`, THE Teacher_Page SHALL poll the Generation_Gateway every 5 seconds.
 3. WHEN the Job_Status becomes `succeeded` or `failed`, THE Teacher_Page SHALL stop polling.
 4. IF polling continues for more than 15 minutes, THEN THE Teacher_Page SHALL stop polling and show a timeout message with a link that opens the Default_Exhibition.
-5. IF a status request names a Job_Id that is unknown or malformed, THEN THE Generation_Gateway SHALL return status 404.
+5. IF a status request names a malformed Job_Id, THEN THE Generation_Gateway SHALL return status 404.
 6. THE Generation_Gateway SHALL accept only a Job_Id made of lowercase letters, digits and hyphens, and SHALL reject any other value before it is used in a path or an API call.
 7. WHEN the Job_Status changes, THE Teacher_Page SHALL announce the new status through an element with `role="status"`.
 8. WHEN the teacher turns on `prefers-reduced-motion`, THE Teacher_Page SHALL show progress as text with no animation.
 9. THE Teacher_Page SHALL NOT start polling again after a page reload unless the Job_Id is in the page address.
 10. WHILE the Job_Status is `publishing`, THE Teacher_Page SHALL show a message that the room is being published and SHALL NOT show the link to the Published_Exhibition.
+11. THE Generation_Gateway SHALL generate each Job_Id as an encoded creation timestamp followed by a random part, using only lowercase letters, digits and hyphens, so that the Job_Id satisfies the rule in criterion 6.
+12. WHEN the Generation_Gateway receives a status request for a well-formed Job_Id with no matching run in the GitHub run list, and the current time minus the creation time encoded in the Job_Id is at most 2 minutes, THE Generation_Gateway SHALL return status 200 with Job_Status `queued`.
+13. IF the Generation_Gateway receives a status request for a well-formed Job_Id with no matching run in the GitHub run list, and the current time minus the creation time encoded in the Job_Id is more than 2 minutes, THEN THE Generation_Gateway SHALL return status 404.
+14. IF the creation time cannot be decoded from a well-formed Job_Id, THEN THE Generation_Gateway SHALL return status 404 for that Job_Id when no matching run is visible.
 
 ### Requirement 10: Loading the generated room
 
@@ -246,11 +252,13 @@ These decisions resolve the earlier assumptions and open questions. The requirem
 #### Acceptance Criteria
 
 1. WHEN `node --test` runs after this feature is added, THE Existing_Test_Suite SHALL pass without modification to existing test expectations.
-2. THE Hexhibit repository SHALL add no new runtime dependency and no new dev dependency without prior approval.
+2. THE Hexhibit repository SHALL add no runtime dependency and no new dev dependency for this feature, and SHALL use the existing dev-only `fast-check` already listed in `package.json` `devDependencies` as the only test library.
 3. THE new server-side code SHALL live under `netlify/functions/` and `.github/workflows/`, and THE new client code SHALL live in `teacher.html` and `assets/js/teacher.js` with styles in `assets/css/teacher.css`.
 4. THE new server-side code SHALL use only the Node.js standard library and the platform `fetch`.
 5. THE Hexhibit documentation SHALL describe how to configure the Secret_Store entries, deploy the Generation_Gateway, and run the Generation_Workflow.
 6. THE README "Built with Kiro" section SHALL describe how the `museum-curator` agent runs non-interactively in this feature.
+7. THE browser pages, THE Generation_Gateway, and THE Published_Exhibition output SHALL NOT load `fast-check`.
+8. WHEN the Generation_Workflow installs packages, THE Generation_Workflow SHALL run `npm ci` and SHALL install only the packages already listed in `package.json`.
 
 ### Requirement 15: Testability of pure logic
 
@@ -264,5 +272,5 @@ These decisions resolve the earlier assumptions and open questions. The requirem
 4. FOR ALL Theme_Prompt values, THE instruction template builder SHALL produce output in which the Theme_Prompt appears only as a quoted data value (round-trip property: extracting the quoted value yields the original Theme_Prompt).
 5. FOR ALL Job_Id values the validator accepts, THE path builder SHALL produce a path that resolves under `content/generated/` and passes the Game_Loader path-safety checks.
 6. FOR ALL passphrase pairs, including pairs of unequal length, THE passphrase comparison SHALL return true only when the two strings are identical and SHALL NOT throw.
-7. THE Existing_Test_Suite style SHALL be followed, with `fast-check` used only as a dev-only dependency in `test/`.
+7. THE new tests SHALL follow the Existing_Test_Suite style and SHALL use the existing dev-only `fast-check` dependency only from files under `test/`.
 8. FOR ALL configured Hourly_Cap values, THE Hourly_Cap resolver SHALL return an integer from 5 to 10, and SHALL return 5 for a missing or out-of-range value.
