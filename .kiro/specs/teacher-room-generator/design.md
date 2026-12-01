@@ -9,7 +9,7 @@ Every new piece of logic that can be expressed as a pure function (prompt valida
 ### Scope boundaries respected
 
 - No framework, bundler or build step anywhere, including the new server code.
-- No runtime dependency and no new dev dependency. The gateway and workflow scripts use only the Node.js standard library (`node:crypto`, `node:fs` where needed) and the platform `fetch`. Tests use the existing dev-only `fast-check` ^4 already listed in `package.json` `devDependencies`. The workflow runs `npm ci` and then `node --test`. The browser pages and the Netlify function never import `fast-check`.
+- No runtime dependency, and no dev dependency beyond the existing dev-only `fast-check`. The gateway and workflow scripts use only the Node.js standard library (`node:crypto`, `node:fs` where needed) and the platform `fetch`. Tests use the existing dev-only `fast-check` ^4 already listed in `package.json` `devDependencies`. The workflow runs `npm ci` and then `node --test`. The browser pages and the Netlify function never import `fast-check`.
 - The existing `?exhibition=` path-safety rules in `assets/js/content.js` and `assets/js/image.js` are not modified. A `Published_Exhibition` is loaded through the unmodified `resolveExhibitionPath` / `loadExhibition` / `validateExhibition` pipeline.
 - `index.html`, `play.html`, `assets/js/back-guard.js`, and `assets/js/session.js` (the `hexhibit.session.v1` sessionStorage lock-in) are untouched.
 - The `museum-curator` agent definition at `.kiro/agents/museum-curator.json` is left as-is for its existing (interactive/editor) uses; generation runs use a second, narrower agent definition (see "Scoping the agent for unattended runs" below).
@@ -248,6 +248,16 @@ step: Install Kiro CLI
   run: curl -fsSL https://cli.kiro.dev/install | bash
 step: Check version
   run: kiro-cli --version  -> log it; fail if below MIN_KIRO_CLI_VERSION (documented in README)
+step: Verify headless flags            # no KIRO_API_KEY in this step's env
+  env: KIRO_RUN_FLAGS (one shared list, see below)
+  run: kiro-cli --version                      -> log the version only
+       kiro-cli chat --help > $RUNNER_TEMP/help.txt   (not echoed to logs)
+       for each flag in the required list:
+         if the flag name is absent from help.txt -> log the flag name, exit 1 (fail closed)
+       check agent file .kiro/agents/museum-curator-generate.json:
+         exists, parses as JSON,
+         and toolsSettings.fs_write.allowedPaths deep-equals exactly ["content/generated/**"]
+         otherwise log which check failed (not file contents), exit 1
 step: Write instruction file
   run: node script that calls buildInstructionTemplate(JOB_ID, THEME_PROMPT)
        and writes $RUNNER_TEMP/instruction.txt
@@ -256,6 +266,7 @@ step: Run museum-curator (headless)
   timeout-minutes: 12       # inside the 15-minute job limit, leaving time for tests and publish
   env:
     KIRO_API_KEY: ${{ secrets.<Kiro_Credential_Secret> }}   # this step only
+  # flags below are the same list (KIRO_RUN_FLAGS) that "Verify headless flags" checked
   run: kiro-cli chat --v3 --no-interactive --agent museum-curator-generate \
          --trust-tools=<minimal list> [--sandbox] [--output-format stream-json] \
          < "$RUNNER_TEMP/instruction.txt"
@@ -269,6 +280,8 @@ Decisions and reasons:
 - **Minimal trust list, not `--trust-all-tools`.** Trust only the read tool and the write tool. A trusted V3 tool runs on any path it asks about, so `--trust-tools` is **not** the write boundary. The real boundary is two layers: the agent definition's `fs_write` `allowedPaths` (`content/generated/**`) and the post-run git diff check. This design relies on the diff check for the unconditional guarantee.
 - **`--sandbox`, optional.** If the installed version supports it, enable it so the step fails closed when the sandbox cannot start, rather than running unsandboxed.
 - **`--output-format stream-json`, optional.** Lets the workflow scan for a terminal `runError` record in addition to the exit code. The scan reads only the record type, and the raw stream is not echoed to logs because it may contain prompt text.
+- **Verify headless flags before the agent runs.** The verify step fails closed unless `kiro-cli chat --help` lists every flag the run step uses: `--no-interactive`, `--agent`, `--v3` (or `--agent-engine`, whichever the installed version documents), `--trust-tools`, plus `--sandbox` and `--output-format` only when the run step uses them. It also confirms the agent file exists, parses, and has `fs_write` `allowedPaths` equal to exactly `["content/generated/**"]`. It logs only flag names and the version, never help text, file contents or secrets, and `KIRO_API_KEY` is absent from its environment. Failing here means the agent never runs and no credit is spent.
+- **One source for the flag list.** The required flags live in a single place, either a workflow-level env var (`KIRO_RUN_FLAGS`) or a small shared script that exports the list. The verify step checks the list, and the run step builds its command line from the same list, so the two cannot drift apart. Adding or removing a flag is a one-line change that both steps pick up.
 - **Exit code.** A non-zero exit sets the job to failed and nothing is published (Requirement 7.7).
 - **Version pin.** `kiro-cli --version` is logged and compared with a documented minimum, so a silent CLI change shows up in run logs instead of as odd generation output.
 - **Secret scope.** `KIRO_API_KEY` appears in the `env:` of the one invocation step only (Requirement 5.3). It is not echoed and not written to files.
@@ -403,7 +416,7 @@ jobs:
       - checkout
       - setup node; run `npm ci`                    # only packages already in package.json (Requirement 14.8)
       - write theme_prompt input to a temp file via env var (never into a command line)
-      - install Kiro CLI, check version, build instruction file   (see "Kiro CLI invocation")
+      - install Kiro CLI, check version, verify headless flags and agent file, build instruction file   (see "Kiro CLI invocation")
       - run museum-curator-generate headless (KIRO_API_KEY in this step's env only)
       - diff check: changed/untracked files must equal exactly ["content/generated/<job_id>.json"]
           on mismatch: discard working-tree changes in this throwaway CI checkout, exit 1 (-> failed, Requirement 7.8)
@@ -558,6 +571,7 @@ For any base URL string and any Job_Id, `buildPublicUrl` returns either null or 
 | Hourly cap reached | `countRecentRuns` vs `resolveHourlyCap` | 429 with a `Retry-After` hint (Requirement 6.5) |
 | Unknown/malformed Job_Id on status check | `validateJobId` | 404 (Requirement 9.5) |
 | Agent exits non-zero | Workflow step exit code | `failed`, no publish (Requirement 7.7) |
+| Required headless flag missing or unsupported, or agent file missing, unparsable, or with `allowedPaths` other than `["content/generated/**"]` | "Verify headless flags" step (`kiro-cli chat --help`, agent file check) exits non-zero | Workflow fails before the agent runs; Job_Status `failed`, category mapped from the run conclusion (`generation-failed`); nothing published |
 | Agent writes outside the one allowed path | Post-run `git status` diff check | discard changes, `failed`, no publish (Requirement 7.8) |
 | Validation_Suite or Existing_Test_Suite fails | `node --test` exit code | `failed` with a short category, no publish (Requirement 8.7, 8.8) |
 | Run exceeds 15 minutes | Workflow `timeout-minutes` | GitHub cancels the run; gateway maps a cancelled/timed-out run to `failed` (Requirement 6.6) |
@@ -581,6 +595,7 @@ All teacher-facing failure messages are plain language, name the failure categor
 - Gateway reachability base selection: `PUBLIC_SITE_URL` wins over `URL`; `DEPLOY_PRIME_URL` and `DEPLOY_URL` are ignored; non-https non-localhost bases yield no check.
 - `test/generated-exhibitions.test.js`: passes with the directory absent, empty, or holding only `.gitkeep`; fails for a generated file with a missing image file, a missing hint/nudge/explanation, a `digit` field, or an emoji. `test/exhibition-files.test.js` is not edited and does not read `content/generated/`.
 - Workflow-shape check also confirms `concurrency.group: generate-room` with `cancel-in-progress: false`, `run-name` of the form `generate-room ${{ inputs.job_id }}`, `kiro-cli chat --v3 --no-interactive` with input redirected from the instruction file, no `--trust-all-tools`, `npm ci` before `node --test`, and that `fast-check` is not imported from `assets/` or `netlify/`.
+- Workflow-shape check for the verify step: a "Verify headless flags" step exists after "Check version" and before the agent-run step; it has no `KIRO_API_KEY` in its `env:`; it runs `kiro-cli chat --help` and `kiro-cli --version`; the flag list comes from the one shared source (env var or script) that the run step also uses; and every flag in the run step's command line is in that list. A fixture agent file test checks that `allowedPaths` other than exactly `["content/generated/**"]` is rejected by the verify logic.
 - `lib/github.js` wrappers against a mocked `fetch`, confirming the correct GitHub REST endpoints, headers, and token scope are used, and that no credential appears in a thrown error message.
 - The credential/secret-env scan test (`test/secret-scan.test.js`) runs once against the real repository tree (Requirement 5.6) — this is inherently a one-shot check, not a property test.
 - A workflow-shape smoke check (e.g. a YAML lint/parse test confirming `timeout-minutes: 15`, the single `KIRO_API_KEY` env scope, and that no step interpolates `theme_prompt` directly into a `run:` line) kept as a static text/pattern test in the same style as the existing `test/hygiene.test.js` scanner.
