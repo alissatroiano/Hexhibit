@@ -22,7 +22,7 @@ html {
 body {
     background: var(--bg);
     color: var(--ink);
-    font: 400 16px/1.5 "Inter Tight", system-ui, sans-serif;
+    font: 400 16px/1.5 Phenomena, system-ui, sans-serif;
     max-width: 100%;
     overflow-x: hidden;
 }

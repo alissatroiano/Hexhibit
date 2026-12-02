@@ -11,7 +11,7 @@ The two modes are two different views, not one view with a color swap.
 - **Daylight mode** (`data-theme="light"`) is a bright isometric corner gallery (`#daylight-gallery`) with a floor, two walls, wall sconces, spotlights and one framed painting per artwork. Select a frame to read its plaque and study it.
 - **After-Hours mode** (`data-theme="dark"`) is the first-person 3D corridor (`#stage`). The camera always starts at the entrance, and the paintings are the haunted versions of the same artworks.
 
-Switching to After-Hours is one-way. The "Enter After-Hours Escape â†’" button asks for confirmation first. The player can return to the gallery only after escaping.
+Switching to After-Hours is one-way. The "Enter After-Hours Escape â†’" button asks for confirmation first. The player can return to the gallery after escaping, or earlier through Help, then "Abandon escape", which deletes all progress and the door code (it asks for a second click to confirm).
 
 ### Flashlight
 
@@ -45,6 +45,10 @@ Opening `index.html` or `play.html` by double-click (`file://`) is not supported
 - **Game (`play.html`).** The playable gallery and escape room. The "Enter Hexhibit" button on the landing page opens it in a new tab. `play.html` is the game entry point, so `index.html` is not the game.
 - **Intro-video mute control.** The video starts muted so it can autoplay. The MUTE / UNMUTE button in the corner of the intro turns the sound on and off without restarting the video. The button reads UNMUTE while the video is muted and MUTE while sound is on. The Skip Intro button ends the intro right away and shows the landing content.
 
+## Navigation and help
+
+The fixed top bar shows progress and a Help button in both modes. Daylight Help explains how to play. In After-Hours the bar shows a static "Locked in" label, and Help opens a "How it works" panel with the controls, hint tips and an "Abandon escape" button that wipes progress and returns to the gallery. The panels are native `popover` elements, so they work without script and close with Esc. Fonts are Antonio (Google Fonts) and Phenomena (`fonts.cdnfonts.com`).
+
 ## Tests
 
 ```bash
@@ -70,6 +74,7 @@ assets/
   js/
     landing.js                # landing page intro video, mute and skip
     main.js                   # game boot and wiring
+    chrome.js                 # header and help wiring (progress dashes, Abandon escape)
     state.js                  # game state and transitions
     random.js                 # door code generator
     corridor.js               # 3D corridor, camera, stops
