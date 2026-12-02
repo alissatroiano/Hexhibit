@@ -1,3 +1,6 @@
+@import url('https://fonts.cdnfonts.com/css/phenomena');
+
+                
 /* Hexhibit — tokens: light = metro gallery, dark = escape room */
 :root {
     --bg: #f4f3ef;
@@ -20,7 +23,7 @@
     --glow: rgba(14, 14, 16, .28);
     --bad: #c4222d;
     --void-ink: #ff5a5f;
-    --font: Inter, system-ui, sans-serif;
+    --font: phenomena, system-ui, sans-serif;
     --display: Antonio, "Bebas Neue", Impact, "Arial Narrow", sans-serif;
     /* Top-bar offset for full-height layers under the header (Daylight Gallery). Matches the rendered header height (one row; two rows on phones), so the gallery starts right under it. */
     --topbar-h: 3.6rem
@@ -48,6 +51,8 @@
     --bad: #ff5a5f;
     --void-ink: #ff5a5f
 }
+
+
 
 /* Visible keyboard focus on every control, both themes. */
 :focus-visible {
