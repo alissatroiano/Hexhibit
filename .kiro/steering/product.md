@@ -20,7 +20,7 @@ People give a masterpiece very little time. Smith & Smith (2001, Metropolitan Mu
 ## The two modes (the core idea)
 1. **Daylight Mode (light theme, "metro art gallery").** Study. The player explores the Daylight Gallery at their own pace, inspects artworks, and reads plaques (artist, year, medium, curator notes, and the lesson). No timer, no pressure.
 2. **After-Hours Mode (dark theme, "spooky escape room").** Apply. The same room becomes a low-stakes check of what the player just studied. Each painting opens a puzzle built from its plaque. Solving puzzles reveals the digits of the door code.
-- Switching to After-Hours is **one-way** and requires confirmation. The only exception is the explicit `?mode=afterhours` demo URL (Direct_Entry), where the URL is the player's consent. The player can return to the gallery only after escaping. The saved game is cleared the moment the correct door code is accepted, so a reload after that starts in Daylight Mode.
+- Switching to After-Hours is **one-way** and requires confirmation. The only exception is the explicit `?mode=afterhours` demo URL (Direct_Entry), where the URL is the player's consent. The player can return to the gallery after escaping, or earlier by choosing "Abandon escape" in the After-Hours Help panel, which deletes all progress and the door code and returns to the gallery so they can study properly and try again. Abandoning always needs a second, confirming click. The saved game is cleared the moment the correct door code is accepted, so a reload after that starts in Daylight Mode.
 
 ## Learning principles
 - Active recall over passive viewing: puzzles ask players to *apply* what they studied.
@@ -44,6 +44,11 @@ Day images are **public-domain works**, with credits. Haunted night variants are
 - A reload keeps the player in After-Hours Mode (the in-progress game is held in `sessionStorage` for the tab session). The saved game is cleared the moment the correct door code is accepted, and when the player starts over.
 - Artworks render as images when the exhibition provides them and as generated gradients otherwise.
 - `play.html?mode=afterhours` opens the game directly in After-Hours Mode for demos.
+
+## Guidance and navigation
+- The fixed top bar carries the brand, progress and a Help control in both modes. Daylight Mode shows "N/total studied" as dashes and a Help button that explains how to play. After-Hours Mode shows "N/total solved" with the door-code slots, a static (not clickable) "Locked in" label, and a Help button that opens a "How it works" panel with the controls, hint tips and the Abandon escape option.
+- Daylight Mode also shows the title ("The Corridor Remembers") and a short instruction on the back wall, and a bottom bar with "N of total studied, click any painting to inspect" beside the "Enter After-Hours Escape" button.
+- Help text is static copy in `play.html`. It is the one place UI wording lives outside the exhibition JSON, because it describes the game, not a lesson.
 
 ## Planned (not built yet)
 - Real public-domain artwork images with credits.

@@ -1,0 +1,52 @@
+{
+  "page": {
+    "title": "Teacher Room Generator",
+    "intro": "Describe a theme and Hexhibit will build a new room for your class from the artworks already in the collection. The room is ready in a few minutes."
+  },
+  "form": {
+    "promptLabel": "Room theme",
+    "promptHint": "Describe the theme you want, for example: portraits from the nineteenth century.",
+    "promptPlaceholder": "Describe your room theme",
+    "passphraseLabel": "Teacher passphrase",
+    "passphraseHint": "Ask the site owner if you do not have the passphrase. It is used once and is not saved.",
+    "submitLabel": "Create room",
+    "submittingLabel": "Creating room",
+    "charsRemaining": "{remaining} characters left"
+  },
+  "status": {
+    "queued": "Your request is in line. The room will start building shortly.",
+    "running": "Building your room. This usually takes a few minutes.",
+    "publishing": "Your room is built and is being published. The link will appear when it is ready.",
+    "succeeded": "Your room is ready.",
+    "failedPrefix": "The room could not be created."
+  },
+  "errors": {
+    "emptyPrompt": "Enter a theme for your room.",
+    "tooLongPrompt": "The theme is too long. Please use 500 characters or fewer.",
+    "emptyPassphrase": "Enter the teacher passphrase.",
+    "invalidPrompt": "The theme could not be accepted. Remove unusual characters and try again.",
+    "wrongPassphrase": "That passphrase was not accepted. Check it and try again.",
+    "busy": "A room is already being built, or the hourly limit has been reached. Please try again in a few minutes.",
+    "gatewayUnavailable": "The room service cannot be reached right now. Please check your connection and try again in a few minutes.",
+    "timeout": "This is taking longer than expected.",
+    "awaitingPublish": "Your room may still be waiting to be published. Check back in a few minutes, or open the default room in the meantime.",
+    "categories": {
+      "timedOut": "The room took too long to build. Please try again, or open the default room.",
+      "cancelled": "The room request was cancelled. You can start a new request at any time.",
+      "generationFailed": "The room could not be built from that theme. Try rewording the theme and create the room again."
+    }
+  },
+  "links": {
+    "openRoom": "Open your room",
+    "openDefaultRoom": "Open the default room"
+  },
+  "collection": {
+    "summary": "What's in the collection",
+    "intro": "The curator can only use the works listed here, so themes outside them get the closest match.",
+    "worksHeading": "Works available",
+    "themesHeading": "Example themes",
+    "themesHint": "Select a theme to use it in the form.",
+    "unmatchedNote": "A theme built around a movement with no works here, such as pop art, cannot be matched.",
+    "detailsPending": "Details coming"
+  }
+}

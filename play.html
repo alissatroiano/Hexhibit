@@ -24,10 +24,8 @@
     <img class="wordmark" src="assets/images/hexhibit-logo.png" alt="Hexhibit">
   </a>
   <nav class="topnav" aria-label="Game help">
-    <!-- Daylight: Help reopens the welcome dialog (help.js). After-Hours: a static label, then Help opens the "How it works" panel. -->
-    <span class="navstatic" id="locked-in">Locked in</span>
-    <button class="navbtn" id="help-light" type="button" data-open="welcome">Help</button>
-    <button class="navbtn" id="help-dark" type="button" popovertarget="guide-help">Help</button>
+    <button class="navbtn" type="button" popovertarget="guide-how">How to play</button>
+    <button class="navbtn" type="button" popovertarget="guide-help">Stuck? Help</button>
   </nav>
   <div class="status"><span id="prog"></span><div class="slots" id="slots" aria-label="Door code"></div></div>
 </header>
@@ -52,43 +50,40 @@
   <div id="mdyn"></div>
   <p class="fb" id="fb" role="status"></p>
 </div></div>
+<!-- Help panels use the native popover API: no script, Esc and click-outside close them. -->
+<div class="guide" id="guide-how" popover aria-labelledby="guide-how-title">
+  <button class="x" type="button" popovertarget="guide-how" popovertargetaction="hide" aria-label="Close how to play" autofocus>&times;</button>
+  <p class="guide-kicker">Welcome to the museum</p>
+  <h2 id="guide-how-title">How to play</h2>
+  <p class="guide-lead">Hexhibit has two parts. First you study real artworks in daylight. Then, after hours, you use what you noticed to find the door code and escape.</p>
+  <ol class="guide-steps">
+    <li><strong>Study.</strong> In the Daylight Gallery, click any painting to read its plaque: the artist, year, medium and a short lesson. There is no timer. Look closely, because small details become clues later.</li>
+    <li><strong>Enter the escape room.</strong> When you feel ready, press <em>Enter escape room</em>. You will be asked to confirm, because you cannot return to the gallery until you escape.</li>
+    <li><strong>Solve the paintings.</strong> Walk the dark corridor with your lantern. Click a painting when you are standing beside it and answer its question. Every correct answer reveals one digit of the door code.</li>
+    <li><strong>Open the door.</strong> Click the door at the end of the corridor and enter the full code. The slots at the top of the screen fill in as you find digits.</li>
+  </ol>
+  <p class="guide-note">Wrong answers cost nothing. Each one comes with a short nudge, and every right answer explains why it works.</p>
+</div>
 
-<!-- Welcome dialog: opens on a first visit and from the Daylight Help button. A native modal dialog traps focus and closes on Esc. -->
-<dialog class="guide" id="welcome" aria-labelledby="welcome-title">
-  <form method="dialog">
-    <button class="x" aria-label="Close welcome">&times;</button>
-    <p class="guide-kicker">Welcome to Hexhibit</p>
-    <h2 id="welcome-title">Look closely. Then escape.</h2>
-    <p class="guide-lead">People give a masterpiece about twenty seconds. Here, you will need more.</p>
-    <ol class="guide-cards">
-      <li><strong>01 Study</strong><span>Walk the gallery by day. Click each painting and read every plaque.</span></li>
-      <li><strong>02 Escape</strong><span>After dark, each painting hides a puzzle built from what you studied.</span></li>
-      <li><strong>03 Exit</strong><span>Solve every puzzle, enter the door code, get out.</span></li>
-    </ol>
-    <p class="guide-kicker">Once you step inside you are locked in. Progress is saved if you reload.</p>
-    <div class="guide-actions"><button class="btn" id="welcome-begin" autofocus>Begin</button></div>
-  </form>
-</dialog>
-
-<!-- After-Hours "How it works" panel. Native popover: Esc and click-outside close it. Abandon is wired in help.js. -->
 <div class="guide" id="guide-help" popover aria-labelledby="guide-help-title">
   <button class="x" type="button" popovertarget="guide-help" popovertargetaction="hide" aria-label="Close help" autofocus>&times;</button>
-  <h2 id="guide-help-title">How it works</h2>
+  <p class="guide-kicker">Need a hand?</p>
+  <h2 id="guide-help-title">Stuck? Help</h2>
+  <h3>If a puzzle will not budge</h3>
   <ul class="guide-list">
-    <li>W / S or scroll to walk. Mouse or finger to look.</li>
-    <li>Stop beside a painting, then click it.</li>
-    <li>Each solved puzzle reveals one digit of the door code.</li>
-    <li>Stuck? Press Hint in the puzzle window. Hints are free and never block your progress.</li>
-    <li>Every answer is built from the artist, year, medium or lesson on a plaque you read in the gallery.</li>
-    <li>Prefer the keyboard? Tab to any painting and press Enter. Esc closes a window.</li>
+    <li>Press <strong>Hint</strong> in the puzzle window. Hints are free and never block your progress.</li>
+    <li>Reread the plaque. The answer is always built from the artist, year, medium or lesson you can read there.</li>
+    <li>Close the window and try another painting. You can solve them in any order.</li>
+    <li>Reloading the page keeps your After-Hours progress for as long as the tab stays open.</li>
   </ul>
-  <div class="danger" id="abandon-box">
-    <p id="abandon-text">Leave the game? Your progress and door code will be deleted.</p>
-    <div class="guide-actions">
-      <button class="btn danger-btn" type="button" id="abandon-btn">Abandon escape</button>
-      <button class="btn ghost" type="button" id="abandon-cancel" hidden>Keep playing</button>
-    </div>
-  </div>
+  <h3>Controls</h3>
+  <dl class="guide-keys">
+    <dt>Walk</dt><dd>W / S, the Back and Next buttons, or scroll</dd>
+    <dt>Look around</dt><dd>Move your mouse or drag with your finger</dd>
+    <dt>Open a painting</dt><dd>Click it, or Tab to it and press Enter or Space</dd>
+    <dt>Close a window</dt><dd>Press Esc or the close button</dd>
+    <dt>Lantern</dt><dd>Follows your pointer. It is only a visual aid, so you can always Tab to any painting</dd>
+  </dl>
 </div>
 <script type="module" src="assets/js/main.js"></script>
 <script type="module" src="assets/js/help.js"></script>

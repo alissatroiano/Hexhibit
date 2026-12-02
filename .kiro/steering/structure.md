@@ -22,6 +22,7 @@ assets/
     gallery.js             # Daylight Gallery: isometric corner gallery, frame placement, scene sizing
     session.js             # sessionStorage lock-in (save, read, validate, clear)
     flashlight.js          # After-Hours pointer-tracked flashlight beam
+    chrome.js              # header and help wiring: progress dashes, Abandon escape (no game state)
     image.js               # shared artwork image-then-gradient rule and image path validation
     modal.js               # inspect / puzzle / door dialogs
     content.js             # load + validate exhibitions
@@ -39,7 +40,7 @@ test/                      # node --test suites and helpers
 ```
 
 ## Rules
-- UI strings and lesson text live in content files, not in logic code.
+- UI strings and lesson text live in content files, not in logic code. Exception: the static Help and How-to-play copy in `play.html` and the header labels (Help, Locked in), which describe the interface itself.
 - New puzzle types are added under `assets/js/puzzles/` and registered, never special-cased in the corridor.
 - Do not rename or move `assets/images/hexhibit-logo.png` or `assets/images/favicon.png`; the nav and tab icon depend on them.
 - Artwork images go under `assets/images/art/`, as a day file and a haunted file named by artwork id. Credits live in the exhibition JSON. The `assets/images/art/` folder does not exist yet and is created when the first image is added.

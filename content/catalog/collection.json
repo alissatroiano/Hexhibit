@@ -1,0 +1,277 @@
+{
+  "note": "Single source of truth for assets/images/art/. A null field is unverified and must not be guessed. holding is the museum or collection that owns the work (null when not recorded). notes, when present, are owner-supplied verified facts a plaque may use. needsDetails is true when any of artist, year, medium or credit is null.",
+  "exampleThemes": [
+    "Post-Impressionism",
+    "Van Gogh's portraits",
+    "From Renaissance to Cubism: the portrait",
+    "Night and moonlight scenes",
+    "Skies, storms and the sea",
+    "Crowds and everyday life"
+  ],
+  "works": [
+    {
+      "id": "a-sunday-on-la-grande-jatte-1884",
+      "title": "A Sunday on La Grande Jatte",
+      "artist": "Georges Seurat",
+      "year": "1884-1886",
+      "medium": "Oil on canvas",
+      "holding": null,
+      "credit": null,
+      "image": "assets/images/art/a-sunday-on-la-grande-jatte-1884.jpg",
+      "hauntedImage": null,
+      "tags": [
+        "nineteenth-century",
+        "post-impressionism",
+        "pointillism",
+        "crowd",
+        "park",
+        "river",
+        "neo-impressionism"
+      ],
+      "needsDetails": true
+    },
+    {
+      "id": "approaching-storm",
+      "title": "Approaching Storm",
+      "artist": "Eugène Louis Boudin",
+      "year": "1864",
+      "medium": "Oil on cradled panel",
+      "holding": null,
+      "credit": "Eugène Louis Boudin, Approaching Storm, 1864. Mr. and Mrs. Lewis Larned Coburn Memorial Collection. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/27764",
+      "image": "assets/images/art/approaching-storm.jpg",
+      "hauntedImage": null,
+      "tags": [
+        "nineteenth-century",
+        "sea",
+        "beach",
+        "storm",
+        "crowd",
+        "open-air"
+      ],
+      "needsDetails": false
+    },
+    {
+      "id": "fishing-boats-with-hucksters-bargaining-for-fish",
+      "title": "Fishing Boats with Hucksters Bargaining for Fish",
+      "artist": "Joseph Mallord William Turner",
+      "year": "1837–38",
+      "medium": "Oil on canvas",
+      "holding": null,
+      "credit": "Joseph Mallord William Turner, Fishing Boats with Hucksters Bargaining for Fish, 1837–38. Mr. and Mrs. W. W. Kimball Collection. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/4796",
+      "image": "assets/images/art/fishing-boats-with-hucksters-bargaining-for-fish.jpg",
+      "hauntedImage": null,
+      "tags": [
+        "nineteenth-century",
+        "sea",
+        "boats",
+        "storm",
+        "crowd",
+        "romanticism"
+      ],
+      "needsDetails": false
+    },
+    {
+      "id": "juanlegua",
+      "title": "Juan Legua",
+      "artist": "Juan Gris",
+      "year": "1911",
+      "medium": "Oil on canvas",
+      "holding": null,
+      "credit": "Juan Gris, Juan Legua, 1911. Public domain. Image via Canva. Haunted variant by Alissa Troiano, distorted with Canva's Liquify effect.",
+      "image": "assets/images/art/juanlegua-day.jpg",
+      "hauntedImage": "assets/images/art/juanlegua-escape.jpg",
+      "tags": [
+        "cubism",
+        "spanish",
+        "portrait",
+        "pipe"
+      ],
+      "notes": "A male sitter smoking a pipe; one of Gris's earliest works.",
+      "needsDetails": false
+    },
+    {
+      "id": "monalisa",
+      "title": "Mona Lisa (La Gioconda)",
+      "artist": "Leonardo da Vinci",
+      "year": "c. 1503-1519",
+      "medium": "Oil on poplar panel",
+      "holding": "Musée du Louvre, Paris",
+      "credit": "Leonardo da Vinci, Mona Lisa (La Gioconda), c. 1503-1519. Musée du Louvre, Paris. Public domain. Image via Canva. Haunted variant by Alissa Troiano, distorted with Canva's Liquify effect.",
+      "image": "assets/images/art/monalisa-day.jpg",
+      "hauntedImage": "assets/images/art/monalisa-escape.jpg",
+      "tags": [
+        "renaissance",
+        "italian",
+        "portrait"
+      ],
+      "needsDetails": false
+    },
+    {
+      "id": "moonrise",
+      "title": "Moonrise",
+      "artist": null,
+      "year": null,
+      "medium": null,
+      "holding": null,
+      "credit": null,
+      "image": "assets/images/art/moonrise.jpg",
+      "hauntedImage": null,
+      "tags": [
+        "night",
+        "moonlight",
+        "sky"
+      ],
+      "needsDetails": true
+    },
+    {
+      "id": "pardon-in-brittany",
+      "title": "Pardon in Brittany",
+      "artist": "Gaston La Touche",
+      "year": "1896",
+      "medium": "Oil on canvas",
+      "holding": null,
+      "credit": "Gaston La Touche, Pardon in Brittany, 1896. Mr. and Mrs. Martin A. Ryerson Collection. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/111656",
+      "image": "assets/images/art/pardon-in-brittany.jpg",
+      "hauntedImage": null,
+      "tags": [
+        "nineteenth-century",
+        "crowd",
+        "festival",
+        "candles"
+      ],
+      "needsDetails": false
+    },
+    {
+      "id": "portraitofgirl",
+      "title": "Girl in White",
+      "artist": "Vincent van Gogh",
+      "year": "1890",
+      "medium": null,
+      "holding": null,
+      "credit": "Vincent van Gogh, Girl in White, 1890. Public domain. Image via Canva. Haunted variant by Alissa Troiano, distorted with Canva's Liquify effect.",
+      "image": "assets/images/art/portraitofgirl-day.jpg",
+      "hauntedImage": "assets/images/art/portraitofgirl-escape.jpg",
+      "tags": [
+        "post-impressionism",
+        "portrait",
+        "dutch"
+      ],
+      "notes": "Shown from the knees up, a pale-skinned woman wearing a floppy hat.",
+      "needsDetails": true
+    },
+    {
+      "id": "portraitofpostman",
+      "title": "Portrait of the Postman Joseph Roulin",
+      "artist": "Vincent van Gogh",
+      "year": "1888-1889",
+      "medium": null,
+      "holding": null,
+      "credit": "Vincent van Gogh, Portrait of the Postman Joseph Roulin, 1888-1889. Public domain. Image via Canva. Haunted variant by Alissa Troiano, distorted with Canva's Liquify effect.",
+      "image": "assets/images/art/portraitofpostman-day.png",
+      "hauntedImage": "assets/images/art/portraitofpostman-escape.png",
+      "tags": [
+        "post-impressionism",
+        "portrait",
+        "dutch",
+        "arles"
+      ],
+      "notes": "One of Van Gogh's portraits of Joseph Roulin (1841-1903), a postal worker in Arles and one of his closest friends. Exact version not yet recorded.",
+      "needsDetails": true
+    },
+    {
+      "id": "seduction-scene-on-a-terrace-by-moonlight",
+      "title": "Seduction Scene on a Terrace by Moonlight",
+      "artist": "Mughal",
+      "year": "18th century",
+      "medium": "Opaque watercolor with gold on paper",
+      "holding": null,
+      "credit": "Mughal, Seduction Scene on a Terrace by Moonlight, 18th century. Everett and Ann McNear Collection. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/120669",
+      "image": "assets/images/art/seduction-scene-on-a-terrace-by-moonlight.jpg",
+      "hauntedImage": null,
+      "tags": [
+        "eighteenth-century",
+        "night",
+        "moonlight",
+        "miniature",
+        "mughal"
+      ],
+      "needsDetails": false
+    },
+    {
+      "id": "self-portrait",
+      "title": "Self-Portrait",
+      "artist": "Walter Shirlaw",
+      "year": "1878",
+      "medium": "Oil on canvas",
+      "holding": null,
+      "credit": "Walter Shirlaw, Self-Portrait, 1878. Gift of Joseph M. Rogers. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/11",
+      "image": "assets/images/art/self-portrait.jpg",
+      "hauntedImage": null,
+      "tags": [
+        "nineteenth-century",
+        "portrait",
+        "self-portrait"
+      ],
+      "needsDetails": false
+    },
+    {
+      "id": "starrynight",
+      "title": "The Starry Night",
+      "artist": "Vincent van Gogh",
+      "year": "June 1889",
+      "medium": "Oil on canvas",
+      "holding": "Museum of Modern Art, New York",
+      "credit": "Vincent van Gogh, The Starry Night, June 1889. Museum of Modern Art, New York. Public domain. Image via Canva. Haunted variant by Alissa Troiano, distorted with Canva's Liquify effect.",
+      "image": "assets/images/art/starrynight-day.jpg",
+      "hauntedImage": "assets/images/art/starrynight-escape.jpg",
+      "tags": [
+        "nineteenth-century",
+        "post-impressionism",
+        "night",
+        "sky",
+        "stars",
+        "landscape",
+        "dutch"
+      ],
+      "needsDetails": false
+    },
+    {
+      "id": "the-girl-by-the-window",
+      "title": "The Girl by the Window",
+      "artist": "Edvard Munch",
+      "year": "1893",
+      "medium": "Oil on canvas",
+      "holding": null,
+      "credit": "Edvard Munch, The Girl by the Window, 1893. Searle Family Trust and Goldabelle McComb Finn endowments; Charles H. and Mary F. S. Worcester Collection. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/154235",
+      "image": "assets/images/art/the-girl-by-the-window.jpg",
+      "hauntedImage": null,
+      "tags": [
+        "nineteenth-century",
+        "night",
+        "moonlight",
+        "interior",
+        "window"
+      ],
+      "needsDetails": false
+    },
+    {
+      "id": "vangoghselfportrait",
+      "title": "Self-Portrait",
+      "artist": "Vincent van Gogh",
+      "year": "September 1889",
+      "medium": "Oil on canvas",
+      "holding": "Musée d'Orsay, Paris",
+      "credit": "Vincent van Gogh, Self-Portrait, September 1889. Musée d'Orsay, Paris. Public domain. Image via Canva. Haunted variant by Alissa Troiano, distorted with Canva's Liquify effect.",
+      "image": "assets/images/art/vangoghselfportrait-day.jpg",
+      "hauntedImage": "assets/images/art/vangoghselfportrait-night.jpg",
+      "tags": [
+        "post-impressionism",
+        "portrait",
+        "self-portrait",
+        "dutch"
+      ],
+      "notes": "Possibly his last self-portrait, painted shortly before he left Saint-Rémy-de-Provence.",
+      "needsDetails": false
+    }
+  ]
+}

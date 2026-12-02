@@ -20,7 +20,7 @@
     --glow: rgba(14, 14, 16, .28);
     --bad: #c4222d;
     --void-ink: #ff5a5f;
-    --font: Inter, system-ui, sans-serif;
+    --font: Phenomena, system-ui, sans-serif;
     --display: Antonio, "Bebas Neue", Impact, "Arial Narrow", sans-serif;
     /* Top-bar offset for full-height layers under the header (Daylight Gallery). Matches the rendered header height (one row; two rows on phones), so the gallery starts right under it. */
     --topbar-h: 3.6rem
@@ -1121,120 +1121,412 @@ body:has(#daylight-gallery:not([hidden])) .bar {
 }
 
 /* ==========================================================================
-   Instruction dialogs: welcome (Daylight) and "How it works" panel (After-Hours)
+   Top navigation menu (How to play / Help) and its guide panels
    ========================================================================== */
 
-/* Header: Daylight shows Help (opens the welcome). After-Hours shows a static "Locked in" label, then Help (opens the panel). */
-.navstatic {
-    display: inline-flex;
+/* The nav buttons are 44px tall, so the fixed header and everything that hangs under it grow a little. */
+:root {
+    --topbar-h: 4.1rem
+}
+
+.banner {
+    top: calc(4.2rem + env(safe-area-inset-top, 0px))
+}
+
+.topnav {
+    display: flex;
     align-items: center;
+    gap: .4rem
+}
+
+.navbtn {
     min-height: 44px;
     padding: 0 1rem;
-    border: 1px solid var(--line);
+    border: 1px solid transparent;
+    background: transparent;
     font: 600 .8rem var(--display);
     letter-spacing: .16em;
     text-transform: uppercase;
-    color: var(--muted);
-    cursor: default;
-    user-select: none
+    white-space: nowrap;
+    transition: background .2s, color .2s, border-color .2s
 }
 
-:root[data-theme=light] .navstatic,
-:root[data-theme=light] #help-dark,
-:root[data-theme=dark] #help-light {
-    display: none
-}
-
-.navbtn#help-light,
-.navbtn#help-dark {
+.navbtn:hover {
     border-color: var(--ink)
 }
 
-.guide .btn {
-    margin-bottom: 0
+/* The browser sets aria-expanded on popover buttons, so the open panel's button stays filled (text and shape, not color alone). */
+.navbtn[aria-expanded=true] {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink)
 }
 
-.guide-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .6rem;
-    margin-top: 1.2rem
-}
-
-.guide-actions [hidden] {
-    display: none
-}
-
-/* Welcome: three numbered cards. */
-.guide-cards {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: .6rem;
-    margin: 1.2rem 0
-}
-
-.guide-cards li {
+.guide {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(600px, calc(100vw - 2rem));
+    height: fit-content;
+    max-height: calc(100dvh - 2rem);
+    overflow: auto;
+    padding: 2rem;
+    background: var(--wallA);
+    color: var(--ink);
     border: 1px solid var(--line);
-    padding: .8rem;
-    margin: 0
+    border-radius: 0;
+    box-shadow: 0 24px 70px var(--shadow)
 }
 
-.guide-cards strong {
-    display: block;
-    font: 600 1.2rem var(--display);
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    margin-bottom: .3rem
-}
-
-.guide-cards span {
-    display: block;
-    font-size: .8rem;
-    line-height: 1.5;
-    color: var(--muted)
-}
-
-#welcome::backdrop {
+.guide::backdrop {
     background: rgba(4, 3, 5, .65);
     backdrop-filter: blur(6px)
 }
 
-/* After-Hours panel: docked to the right under the top bar, with the header still reachable. */
-#guide-help {
-    inset: var(--topbar-h) 0 0 auto;
-    margin: 0;
-    width: min(380px, 100vw);
-    height: auto;
-    max-height: none;
-    border-width: 0 0 0 1px
+.guide h2 {
+    font: 600 2rem/1 var(--display);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin-bottom: .8rem;
+    padding-right: 3rem
 }
 
-#guide-help::backdrop {
-    background: transparent;
-    backdrop-filter: none
+.guide h3 {
+    font: 600 .8rem var(--display);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    margin: 1.2rem 0 .6rem
 }
 
-#guide-help h2 {
+.guide-kicker {
+    font: 500 .72rem var(--font);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: .4rem
+}
+
+.guide-lead,
+.guide-note {
+    line-height: 1.6;
     margin-bottom: 1rem
 }
 
-/* Escape hatch: text plus a bordered box, so the warning never relies on color alone. */
-.danger {
-    margin-top: 1.4rem;
-    padding: 1rem;
-    border: 1px solid var(--bad);
+.guide-note {
+    margin: 1rem 0 0;
+    padding: .8rem 1rem;
+    border-left: 2px solid var(--ink);
+    background: var(--panel)
+}
+
+.guide-steps,
+.guide-list {
+    padding-left: 1.4rem;
+    line-height: 1.6
+}
+
+.guide-steps li,
+.guide-list li {
+    margin-bottom: .7rem;
+    padding-left: .3rem
+}
+
+.guide-keys {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: .5rem 1.2rem;
+    font-size: .9rem;
     line-height: 1.5
 }
 
-.danger-btn {
-    background: transparent;
-    color: var(--bad);
-    border-color: var(--bad)
+.guide-keys dt {
+    font: 500 .72rem var(--font);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-top: .15rem
 }
 
 @media(max-width:640px) {
-    .guide-cards {
-        grid-template-columns: 1fr
+    :root {
+        --topbar-h: 6.1rem
+    }
+
+    .banner {
+        top: calc(6.3rem + env(safe-area-inset-top, 0px))
+    }
+
+    .topnav {
+        margin-left: auto;
+        gap: 0
+    }
+
+    .navbtn {
+        padding: 0 .6rem;
+        font-size: .72rem;
+        letter-spacing: .12em
+    }
+
+    .guide {
+        padding: 1.25rem
+    }
+
+    .guide h2 {
+        font-size: 1.6rem
+    }
+
+    .guide-keys {
+        grid-template-columns: 1fr;
+        gap: .1rem
+    }
+
+    .guide-keys dd {
+        margin-bottom: .6rem
+    }
+}
+
+@media(min-width:641px) and (max-width:1024px) {
+    :root {
+        --topbar-h: 4.1rem
+    }
+}
+
+/* ==========================================================================
+   Artwork dialog: image first, plaque text revealed on hover or click
+   ========================================================================== */
+
+.card {
+    --card-pad: 1.75rem;
+    max-width: 640px;
+    padding: var(--card-pad)
+}
+
+/* The picture bleeds to the card edges and is tall, so the artwork is the first thing you see. */
+.card .art {
+    height: clamp(220px, 44dvh, 420px);
+    margin: calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad)) 1rem;
+    position: relative;
+    overflow: hidden
+}
+
+.card .art > .art-img {
+    transition: transform .6s ease, filter .6s ease
+}
+
+.card:hover .art > .art-img,
+.card:active .art > .art-img {
+    transform: scale(1.04);
+    filter: brightness(.82)
+}
+
+/* Reveal cue. Only shown when there is plaque text to reveal. Text, so it never relies on color alone. */
+.card:has(.lore, .plaque) .art::after {
+    content: "Hover over the card to read the plaque";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 1.6rem 1rem .6rem;
+    text-align: center;
+    font: 600 .72rem var(--display);
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: #ece8e0;
+    background: linear-gradient(transparent, rgba(6, 6, 7, .78));
+    pointer-events: none;
+    transition: opacity .3s
+}
+
+.card:hover .art::after,
+.card:active .art::after,
+.card:has(:focus-visible) .art::after {
+    opacity: 0
+}
+
+@media(hover:none) {
+    .card:has(.lore, .plaque) .art::after {
+        content: "Tap the card to read the plaque"
+    }
+}
+
+/* Collapsed: a two-line teaser that fades out. Expanded: the full lesson. */
+.card .lore {
+    max-height: 3.2em;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(#000 40%, transparent);
+    mask-image: linear-gradient(#000 40%, transparent);
+    transition: max-height .6s ease
+}
+
+.card dl.plaque {
+    max-height: 0;
+    margin-bottom: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height .6s ease, opacity .5s ease, margin .6s ease
+}
+
+.card:hover .lore,
+.card:active .lore,
+.card:has(:focus-visible) .lore {
+    max-height: 60em;
+    -webkit-mask-image: none;
+    mask-image: none
+}
+
+.card:hover dl.plaque,
+.card:active dl.plaque,
+.card:has(:focus-visible) dl.plaque {
+    max-height: 30rem;
+    margin-bottom: 1.1rem;
+    opacity: 1
+}
+
+@media(max-width:640px) {
+    .card {
+        --card-pad: 1.25rem
+    }
+
+    .card .art {
+        height: clamp(200px, 38dvh, 320px)
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .card .art > .art-img,
+    .card .art::after,
+    .card .lore,
+    .card dl.plaque {
+        transition: none !important
+    }
+}
+
+/* "Stuck? Help" belongs to the escape room only. main.js sets data-theme="dark" for After-Hours and "light" for the gallery, so CSS can key off it with no script change. */
+:root[data-theme=light] .navbtn[popovertarget=guide-help],
+:root[data-theme=light] #guide-help {
+    display: none
+}
+
+/* "How to play" belongs to the gallery (light) only; "Stuck? Help" to the escape room (dark) only. */
+:root[data-theme=dark] .navbtn[popovertarget=guide-how],
+:root[data-theme=dark] #guide-how {
+    display: none
+}
+
+/* ==========================================================================
+   Artwork dialog v2: the whole painting is always visible (never cropped).
+   The image sizes to its own proportions; the title and artist stay as a wall label,
+   and the lesson, plaque details and curator's note open on hover, tap or keyboard focus.
+   ========================================================================== */
+
+/* Fit content: the picture sets the box height, capped so the card never outgrows the screen. */
+.card .art {
+    height: auto;
+    min-height: 140px;
+    background: var(--wallB)
+}
+
+.card .art > .art-img {
+    width: 100%;
+    height: auto;
+    max-height: 58dvh;
+    object-fit: contain;
+    transform: none !important;
+    filter: none !important;
+    transition: max-height .5s ease
+}
+
+/* No image (gradient fallback): the box has no content to size from, so give it a fixed height. */
+.card .art:not(:has(.art-img)) {
+    height: clamp(200px, 40dvh, 360px)
+}
+
+/* While the text is open the picture gets smaller, not cropped, so image and text share the screen. */
+.card:hover .art > .art-img,
+.card:active .art > .art-img,
+.card:has(:focus-visible) .art > .art-img {
+    max-height: 30dvh
+}
+
+/* The cue is a strip under the picture instead of an overlay, so it never covers the art. */
+.card:has(.lore, .plaque) .art::after {
+    position: static;
+    display: block;
+    padding: .55rem 1rem;
+    background: var(--panel);
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    opacity: 1;
+    content: "Hover over the card to read the plaque"
+}
+
+.card:hover .art::after,
+.card:active .art::after,
+.card:has(:focus-visible) .art::after {
+    opacity: 1
+}
+
+@media(hover:hover) {
+    .card:hover .art::after,
+    .card:has(:focus-visible) .art::after {
+        content: "Move away to see the whole painting"
+    }
+}
+
+@media(hover:none) {
+    .card:has(.lore, .plaque) .art::after {
+        content: "Tap the card to read the plaque"
+    }
+}
+
+/* Text is fully collapsed until asked for. The h2 title, artist line, credit and buttons stay visible. */
+.card:has(.art) .lore,
+.card:has(.art) dl.plaque,
+.card:has(.art) .q {
+    max-height: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    overflow: hidden;
+    opacity: 0;
+    border-width: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+    transition: max-height .5s ease, opacity .4s ease, margin .5s ease, padding .5s ease
+}
+
+.card:hover:has(.art) .lore,
+.card:active:has(.art) .lore,
+.card:has(.art):has(:focus-visible) .lore {
+    max-height: 60em;
+    margin-bottom: 1.1rem;
+    opacity: 1
+}
+
+.card:hover:has(.art) dl.plaque,
+.card:active:has(.art) dl.plaque,
+.card:has(.art):has(:focus-visible) dl.plaque {
+    max-height: 30rem;
+    margin-bottom: 1.1rem;
+    opacity: 1
+}
+
+.card:hover:has(.art) .q,
+.card:active:has(.art) .q,
+.card:has(.art):has(:focus-visible) .q {
+    max-height: 30em;
+    margin-bottom: 1rem;
+    padding: .8rem 1rem;
+    border-left-width: 2px;
+    opacity: 1
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .card .art > .art-img,
+    .card:has(.art) .lore,
+    .card:has(.art) dl.plaque,
+    .card:has(.art) .q {
+        transition: none !important
     }
 }
