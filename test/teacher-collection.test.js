@@ -67,3 +67,7 @@ test("every day image on disk appears exactly once", () => {
 test("catalog has no emoji", () => {
   assert.ok(!EMOJI.test(catalogText));
 });
+
+test("catalog has no mojibake sequences", () => {
+  assert.ok(!/\u00c3|\u00e2\u20ac/.test(catalogText));
+});

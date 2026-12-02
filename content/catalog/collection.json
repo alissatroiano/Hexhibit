@@ -77,7 +77,7 @@
       "year": "1911",
       "medium": "Oil on canvas",
       "holding": null,
-      "credit": "Juan Gris, Juan Legua, 1911. Public domain. Image source not yet recorded.",
+      "credit": "Juan Gris, Juan Legua, 1911. Public domain. Image via Canva. Haunted variant by Alissa Troiano, distorted with Canva's Liquify effect.",
       "image": "assets/images/art/juanlegua-day.jpg",
       "hauntedImage": "assets/images/art/juanlegua-escape.jpg",
       "tags": [
@@ -95,8 +95,8 @@
       "artist": "Leonardo da Vinci",
       "year": "c. 1503-1519",
       "medium": "Oil on poplar panel",
-      "holding": "Musee du Louvre, Paris",
-      "credit": "Leonardo da Vinci, Mona Lisa (La Gioconda), c. 1503-1519. Musee du Louvre, Paris. Public domain. Image source not yet recorded.",
+      "holding": "Musée du Louvre, Paris",
+      "credit": "Leonardo da Vinci, Mona Lisa (La Gioconda), c. 1503-1519. Musée du Louvre, Paris. Public domain. Image via Canva. Haunted variant by Alissa Troiano, distorted with Canva's Liquify effect.",
       "image": "assets/images/art/monalisa-day.jpg",
       "hauntedImage": "assets/images/art/monalisa-escape.jpg",
       "tags": [
@@ -148,7 +148,7 @@
       "year": "1890",
       "medium": null,
       "holding": null,
-      "credit": "Vincent van Gogh, Girl in White, 1890. Public domain. Image source not yet recorded.",
+      "credit": "Vincent van Gogh, Girl in White, 1890. Public domain. Image via Canva. Haunted variant by Alissa Troiano, distorted with Canva's Liquify effect.",
       "image": "assets/images/art/portraitofgirl-day.jpg",
       "hauntedImage": "assets/images/art/portraitofgirl-escape.jpg",
       "tags": [
@@ -166,7 +166,7 @@
       "year": "1888-1889",
       "medium": null,
       "holding": null,
-      "credit": "Vincent van Gogh, Portrait of the Postman Joseph Roulin, 1888-1889. Public domain. Image source not yet recorded.",
+      "credit": "Vincent van Gogh, Portrait of the Postman Joseph Roulin, 1888-1889. Public domain. Image via Canva. Haunted variant by Alissa Troiano, distorted with Canva's Liquify effect.",
       "image": "assets/images/art/portraitofpostman-day.png",
       "hauntedImage": "assets/images/art/portraitofpostman-escape.png",
       "tags": [
@@ -221,7 +221,7 @@
       "year": "June 1889",
       "medium": "Oil on canvas",
       "holding": "Museum of Modern Art, New York",
-      "credit": "Vincent van Gogh, The Starry Night, June 1889. Museum of Modern Art, New York. Public domain. Image source not yet recorded.",
+      "credit": "Vincent van Gogh, The Starry Night, June 1889. Museum of Modern Art, New York. Public domain. Image via Canva. Haunted variant by Alissa Troiano, distorted with Canva's Liquify effect.",
       "image": "assets/images/art/starrynight-day.jpg",
       "hauntedImage": "assets/images/art/starrynight-escape.jpg",
       "tags": [
@@ -260,8 +260,8 @@
       "artist": "Vincent van Gogh",
       "year": "September 1889",
       "medium": "Oil on canvas",
-      "holding": "Musee d'Orsay, Paris",
-      "credit": "Vincent van Gogh, Self-Portrait, September 1889. Musee d'Orsay, Paris. Public domain. Image source not yet recorded.",
+      "holding": "Musée d'Orsay, Paris",
+      "credit": "Vincent van Gogh, Self-Portrait, September 1889. Musée d'Orsay, Paris. Public domain. Image via Canva. Haunted variant by Alissa Troiano, distorted with Canva's Liquify effect.",
       "image": "assets/images/art/vangoghselfportrait-day.jpg",
       "hauntedImage": "assets/images/art/vangoghselfportrait-night.jpg",
       "tags": [
@@ -270,7 +270,7 @@
         "self-portrait",
         "dutch"
       ],
-      "notes": "Possibly his last self-portrait, painted shortly before he left Saint-Remy-de-Provence.",
+      "notes": "Possibly his last self-portrait, painted shortly before he left Saint-Rémy-de-Provence.",
       "needsDetails": false
     }
   ]
