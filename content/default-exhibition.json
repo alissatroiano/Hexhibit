@@ -1,7 +1,7 @@
 {
   "title": "The Corridor Remembers",
   "messages": {
-    "enterEscape": "Closing time, dear guest. The lamps will dim and the doors will seal behind you, but the paintings have not forgotten what they showed you. Trust what you studied and it will lead you out. Shall we begin?",
+    "enterEscape": "Closing time, dear guest. The lights go out and the doors seal behind you. You start at the entrance. Reloading will not reset you: your progress is kept in this tab. You can leave only by escaping, so trust what you studied. Shall we begin?",
     "doorLocked": "The old lock waits, cold and patient. Each painting keeps one digit of the code. Solve their puzzles and they will give them up.",
     "doorUnlocked": "Listen. The bolt has slipped free and the door stands open. The corridor remembers you fondly.",
     "exitClosed": "Not yet, dear guest. The exit stays closed while the gallery is open. Linger with the paintings. What they teach you now, you will need after dark.",

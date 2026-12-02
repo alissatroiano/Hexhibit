@@ -7,7 +7,8 @@
 <link rel="icon" href="assets/images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500;600;700&display=swap">
+<link href="https://fonts.cdnfonts.com/css/phenomena" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/gallery.css">
 </head>
@@ -22,6 +23,12 @@
     <img class="mark" src="assets/images/favicon.png" alt="">
     <img class="wordmark" src="assets/images/hexhibit-logo.png" alt="Hexhibit">
   </a>
+  <nav class="topnav" aria-label="Game help">
+    <!-- Daylight: Help reopens the welcome dialog (help.js). After-Hours: a static label, then Help opens the "How it works" panel. -->
+    <span class="navstatic" id="locked-in">Locked in</span>
+    <button class="navbtn" id="help-light" type="button" data-open="welcome">Help</button>
+    <button class="navbtn" id="help-dark" type="button" popovertarget="guide-help">Help</button>
+  </nav>
   <div class="status"><span id="prog"></span><div class="slots" id="slots" aria-label="Door code"></div></div>
 </header>
 <section id="daylight-gallery" aria-label="Daylight gallery">
@@ -45,6 +52,45 @@
   <div id="mdyn"></div>
   <p class="fb" id="fb" role="status"></p>
 </div></div>
+
+<!-- Welcome dialog: opens on a first visit and from the Daylight Help button. A native modal dialog traps focus and closes on Esc. -->
+<dialog class="guide" id="welcome" aria-labelledby="welcome-title">
+  <form method="dialog">
+    <button class="x" aria-label="Close welcome">&times;</button>
+    <p class="guide-kicker">Welcome to Hexhibit</p>
+    <h2 id="welcome-title">Look closely. Then escape.</h2>
+    <p class="guide-lead">People give a masterpiece about twenty seconds. Here, you will need more.</p>
+    <ol class="guide-cards">
+      <li><strong>01 Study</strong><span>Walk the gallery by day. Click each painting and read every plaque.</span></li>
+      <li><strong>02 Escape</strong><span>After dark, each painting hides a puzzle built from what you studied.</span></li>
+      <li><strong>03 Exit</strong><span>Solve every puzzle, enter the door code, get out.</span></li>
+    </ol>
+    <p class="guide-kicker">Once you step inside you are locked in. Progress is saved if you reload.</p>
+    <div class="guide-actions"><button class="btn" id="welcome-begin" autofocus>Begin</button></div>
+  </form>
+</dialog>
+
+<!-- After-Hours "How it works" panel. Native popover: Esc and click-outside close it. Abandon is wired in help.js. -->
+<div class="guide" id="guide-help" popover aria-labelledby="guide-help-title">
+  <button class="x" type="button" popovertarget="guide-help" popovertargetaction="hide" aria-label="Close help" autofocus>&times;</button>
+  <h2 id="guide-help-title">How it works</h2>
+  <ul class="guide-list">
+    <li>W / S or scroll to walk. Mouse or finger to look.</li>
+    <li>Stop beside a painting, then click it.</li>
+    <li>Each solved puzzle reveals one digit of the door code.</li>
+    <li>Stuck? Press Hint in the puzzle window. Hints are free and never block your progress.</li>
+    <li>Every answer is built from the artist, year, medium or lesson on a plaque you read in the gallery.</li>
+    <li>Prefer the keyboard? Tab to any painting and press Enter. Esc closes a window.</li>
+  </ul>
+  <div class="danger" id="abandon-box">
+    <p id="abandon-text">Leave the game? Your progress and door code will be deleted.</p>
+    <div class="guide-actions">
+      <button class="btn danger-btn" type="button" id="abandon-btn">Abandon escape</button>
+      <button class="btn ghost" type="button" id="abandon-cancel" hidden>Keep playing</button>
+    </div>
+  </div>
+</div>
 <script type="module" src="assets/js/main.js"></script>
+<script type="module" src="assets/js/help.js"></script>
 </body>
 </html>
