@@ -1,0 +1,73 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Write bug condition exploration test": [
+      {
+        "executionId": "c9b4a007-f151-4fc1-8549-1aff863ad1a0",
+        "chatSessionId": "sess_3964198a-a158-4d01-b9c2-3f6be21c6c88",
+        "timestamp": 1796274497122
+      },
+      {
+        "executionId": "c9b4a007-f151-4fc1-8549-1aff863ad1a0",
+        "chatSessionId": "sess_3964198a-a158-4d01-b9c2-3f6be21c6c88",
+        "timestamp": 1796274500988
+      }
+    ],
+    "2. Write preservation property tests (BEFORE implementing fix)": [
+      {
+        "executionId": "c9b4a007-f151-4fc1-8549-1aff863ad1a0",
+        "chatSessionId": "sess_3964198a-a158-4d01-b9c2-3f6be21c6c88",
+        "timestamp": 1796274497250
+      }
+    ],
+    "3.1 Remove stale catalog entries": [
+      {
+        "executionId": "c9b4a007-f151-4fc1-8549-1aff863ad1a0",
+        "chatSessionId": "sess_3964198a-a158-4d01-b9c2-3f6be21c6c88",
+        "timestamp": 1796274497380
+      }
+    ],
+    "3.2 Repair or remove stale published exhibitions": [
+      {
+        "executionId": "c9b4a007-f151-4fc1-8549-1aff863ad1a0",
+        "chatSessionId": "sess_3964198a-a158-4d01-b9c2-3f6be21c6c88",
+        "timestamp": 1796274497483
+      }
+    ],
+    "3.3 Make the flashlight property message safe": [
+      {
+        "executionId": "c9b4a007-f151-4fc1-8549-1aff863ad1a0",
+        "chatSessionId": "sess_3964198a-a158-4d01-b9c2-3f6be21c6c88",
+        "timestamp": 1796274497582
+      }
+    ],
+    "3.4 Change the generation-failed advice": [
+      {
+        "executionId": "c9b4a007-f151-4fc1-8549-1aff863ad1a0",
+        "chatSessionId": "sess_3964198a-a158-4d01-b9c2-3f6be21c6c88",
+        "timestamp": 1796274497687
+      }
+    ],
+    "3.5 Verify bug condition exploration test now passes": [
+      {
+        "executionId": "c9b4a007-f151-4fc1-8549-1aff863ad1a0",
+        "chatSessionId": "sess_3964198a-a158-4d01-b9c2-3f6be21c6c88",
+        "timestamp": 1796274497781
+      }
+    ],
+    "3.6 Verify preservation tests still pass": [
+      {
+        "executionId": "c9b4a007-f151-4fc1-8549-1aff863ad1a0",
+        "chatSessionId": "sess_3964198a-a158-4d01-b9c2-3f6be21c6c88",
+        "timestamp": 1796274497870
+      }
+    ],
+    "4. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "c9b4a007-f151-4fc1-8549-1aff863ad1a0",
+        "chatSessionId": "sess_3964198a-a158-4d01-b9c2-3f6be21c6c88",
+        "timestamp": 1796274497953
+      }
+    ]
+  }
+}
