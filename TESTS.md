@@ -48,7 +48,7 @@ This file lists the suite as it exists in `test/`. The run history in the last s
 - Code length limits equal artwork count limits.
 
 ### `exhibition-files.test.js` (shipped exhibitions)
-Run for `default-exhibition.json` and `pop-art-exhibition.json`:
+Run for `default-exhibition.json`:
 - Passes runtime schema validation.
 - Images are local, credited and present on disk.
 - Every puzzle is solvable.

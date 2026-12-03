@@ -33,7 +33,7 @@
         "#1f2438",
         "#0a0b12"
       ],
-      "alt": "A small miniature painting of a terrace by moonlight, made in opaque watercolor with gold on paper.",
+      "alt": "A miniature painting of a terrace at night. Several figures gather around a canopied platform beneath a full moon, framed by a speckled border.",
       "puzzle": {
         "type": "choice",
         "prompt": "Which medium did the painter use for this moonlit terrace?",
@@ -44,8 +44,8 @@
           "Oil on cradled panel"
         ],
         "correctIndex": 1,
-        "hint": "The plaque describes a paint that covers the paper beneath it, and it is not oil.",
-        "nudge": "Not that one. Return to the plaque's medium line: a water-based paint, with something precious added.",
+        "hint": "The plaque has a medium line, and the lesson opens by naming it.",
+        "nudge": "Not that one. Read the plaque's medium line again, word by word, and compare it with each option.",
         "explanation": "The museum record lists opaque watercolor with gold on paper for this miniature painting."
       },
       "image": "assets/images/art/seduction-scene-on-a-terrace-by-moonlight.jpg",
@@ -58,8 +58,8 @@
       "year": "1893",
       "medium": "Oil on canvas",
       "size": "96.5 × 65.4 cm (38 × 25 3/4 in.)",
-      "curatorNote": "A girl in her nightgown stands in a darkened room and gazes out a window into a brighter night. Her face stays hidden from us. With one hand she draws back the pale curtain. Look down as well: moonlight lays glowing rectangles across the sharply tilted floor.",
-      "lesson": "Edvard Munch painted this in 1893, the same year as The Scream. Around that time he wrote a manifesto declaring that artists should depict \"living people who breathe and feel, suffer and love.\" Loosely applied browns, blues and greens fill the shadows, while light blues and pink whites pick out the girl and the window.",
+      "curatorNote": "A girl in her nightgown stands before a window in the dead of night and gazes out at the street from her darkened room. Her face stays hidden from us. She draws back a curtain. Look down as well: moonlight lays glowing rectangles across the sharply tilted floor.",
+      "lesson": "Edvard Munch painted this in 1893, the same year as The Scream. Around that time he wrote a manifesto declaring that artists should depict \"living people who breathe and feel, suffer and love.\" Loosely applied brown, blue and violet tones deepen the melancholy of the room.",
       "colors": [
         "#3b4a5c",
         "#121618"
@@ -91,7 +91,7 @@
       "medium": "Oil on canvas",
       "size": "100.5 × 110.5 cm (39 9/16 × 43 1/2 in.)",
       "curatorNote": "The title carries us to Brittany. The museum's catalogue names who and what gathers here: women and men, headdresses, a horse, and candles with a candleholder. The French painter Gaston La Touche signed the lower left corner: G. La Touche.",
-      "lesson": "La Touche, who lived from 1854 to 1913, painted this in oil on canvas in 1896. The museum record links it to Chicago's Century of Progress world's fair but tells no more of its story. Where the archive falls silent, let your eyes do the reading.",
+      "lesson": "La Touche, who lived from 1854 to 1913, painted this in oil on canvas in 1896. The museum record lists it in the 1934 exhibition A Century of Progress: Exhibition of Paintings and Sculpture, held at the Art Institute of Chicago, and tags it with Chicago's world's fairs. It tells no more of its story. Where the archive falls silent, let your eyes do the reading.",
       "colors": [
         "#8a6a80",
         "#1c1a2e"
@@ -99,17 +99,17 @@
       "alt": "A gathering of women and men in headdresses in Brittany, with a horse and candles among them.",
       "puzzle": {
         "type": "choice",
-        "prompt": "The museum record links this canvas to a world's fair. Which one?",
+        "prompt": "The museum record lists this canvas in an exhibition held at the Art Institute of Chicago in 1934. Which exhibition?",
         "options": [
-          "The Exposition Universelle in Paris",
-          "The Great Exhibition in London",
-          "The Century of Progress in Chicago",
-          "The Centennial Exposition in Philadelphia"
+          "The Exposition Universelle",
+          "The Great Exhibition",
+          "A Century of Progress",
+          "The Centennial Exposition"
         ],
         "correctIndex": 2,
-        "hint": "The fair is named in the lesson, not the curator note, along with its city.",
-        "nudge": "Not that fair. The plaque named one held in the same city as the museum that owns this canvas.",
-        "explanation": "The museum record links Pardon in Brittany to Chicago's Century of Progress world's fair, as the lesson said."
+        "hint": "The lesson gives the exhibition's title, and its year matches the one in the question.",
+        "nudge": "Not that one. Reread the lesson's sentence about the 1934 exhibition and compare its title with each option.",
+        "explanation": "The museum record lists Pardon in Brittany in A Century of Progress, an exhibition held at the Art Institute of Chicago in 1934."
       },
       "image": "assets/images/art/pardon-in-brittany.jpg",
       "credit": "Gaston La Touche, Pardon in Brittany, 1896. Mr. and Mrs. Martin A. Ryerson Collection. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/111656"
@@ -121,7 +121,7 @@
       "year": "1878",
       "medium": "Oil on canvas",
       "size": "70.2 × 53.4 cm (27 5/8 × 21 in.)",
-      "curatorNote": "The American painter Walter Shirlaw meets your eye in his own likeness. He left his mark at the lower right of the canvas: W. Shirlaw, 1878. The museum records no story of the sitting, so the portrait keeps its own counsel.",
+      "curatorNote": "The American painter Walter Shirlaw turned his brush on himself. He signed his name and a year at the lower right of the canvas: W. Shirlaw, 1878. The museum records no story of the sitting, so the portrait keeps its own counsel.",
       "lesson": "In a self-portrait the artist and the sitter are the same person. Shirlaw, who lived from 1838 to 1909, painted this one in oil on canvas in 1878, the year he wrote beside his name. It came to the museum as a gift of Joseph M. Rogers.",
       "colors": [
         "#5a2a24",
@@ -130,22 +130,15 @@
       "alt": "A self-portrait of the painter Walter Shirlaw, signed at the lower right.",
       "puzzle": {
         "type": "riddle",
-        "prompt": "The painter signed his name and a year on the canvas. In which corner?",
+        "prompt": "The painter signed his name on the canvas and wrote a year beside it. Which year?",
         "answers": [
-          "lower right",
-          "the lower right",
-          "lower right corner",
-          "the lower right corner",
-          "bottom right",
-          "the bottom right",
-          "bottom right corner",
-          "the bottom right corner",
-          "lower-right",
-          "bottom-right"
+          "1878",
+          "in 1878",
+          "the year 1878"
         ],
-        "hint": "The plaque tells you exactly where he left his mark, and it is not at the top.",
-        "nudge": "Not that corner. Return to the plaque's line about his name and the year.",
-        "explanation": "Shirlaw signed the lower right corner with his name and 1878, the date on the plaque."
+        "hint": "The curator note quotes the signature exactly as it appears on the canvas.",
+        "nudge": "Not that year. Reread the signature as the curator note quotes it and look at the number after his name.",
+        "explanation": "Shirlaw signed the canvas \"W. Shirlaw, 1878\" at the lower right, so the year beside his name is 1878."
       },
       "image": "assets/images/art/self-portrait.jpg",
       "credit": "Walter Shirlaw, Self-Portrait, 1878. Gift of Joseph M. Rogers. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/11"
@@ -157,26 +150,26 @@
       "year": "1864",
       "medium": "Oil on cradled panel",
       "size": "36.3 × 57.9 cm (14 3/8 × 22 1/2 in.)",
-      "curatorNote": "A storm creeps toward the shore. Holidaymakers wear the same clothes they would wear in the city, and they wait beside huts on wheels. Those huts were portable changing rooms, pulled into the water so bathers could change without fear of being seen.",
+      "curatorNote": "A storm gathers over the beach. Holidaymakers wear the same clothes they would wear in the city, and they wait beside huts on wheels. Those huts were portable changing machines, pulled into the water so bathers could change without fear of exposure.",
       "lesson": "Eugène Louis Boudin, a painter from Normandy and Claude Monet's teacher, painted this in 1864 in oil on a cradled panel. He painted in the open air, a practice Monet followed and one that mattered greatly to the painters later called the Impressionists. Boudin painted many beach scenes at the fashionable resorts of Trouville and Deauville.",
       "colors": [
         "#4a5a68",
         "#14181c"
       ],
-      "alt": "A beach as a storm approaches. Women in dresses and children gather beside bathing huts on wheels.",
+      "alt": "A beach under a darkening sky as a storm approaches. Women in long dresses and children sit and stand on the sand.",
       "puzzle": {
         "type": "choice",
-        "prompt": "What do the beachgoers gather beside as the storm approaches?",
+        "prompt": "What do the holidaymakers wait beside as the storm approaches?",
         "options": [
-          "Lighthouses",
-          "Fishing nets",
-          "Horse carriages",
-          "Wooden bathing huts on wheels"
+          "Striped tents",
+          "Huts on wheels",
+          "Rowing boats",
+          "Sandcastles"
         ],
-        "correctIndex": 3,
-        "hint": "The plaque explains how bathers on this beach kept their modesty.",
-        "nudge": "Not those. Look for the thing the plaque says was pulled into the water.",
-        "explanation": "The museum explains that the huts on wheels were portable changing rooms, pulled into the water so bathers could change unseen."
+        "correctIndex": 1,
+        "hint": "The curator note names what they wait beside in the sentence that mentions their city clothes.",
+        "nudge": "Not that one. Reread the curator note's sentence about where the holidaymakers wait.",
+        "explanation": "The curator note says the holidaymakers wait beside huts on wheels, which were portable changing machines pulled into the water."
       },
       "image": "assets/images/art/approaching-storm.jpg",
       "credit": "Eugène Louis Boudin, Approaching Storm, 1864. Mr. and Mrs. Lewis Larned Coburn Memorial Collection. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/27764"
@@ -208,8 +201,8 @@
           "the peddlers",
           "fish peddlers"
         ],
-        "hint": "It is an everyday word for a seller of goods, and it begins with the letter P.",
-        "nudge": "Not quite. The plaque says the hucksters buy fish to sell back at port, and it gives them a second name.",
+        "hint": "Find the smaller boat in the curator note. The title's word is followed by a second name.",
+        "nudge": "Not quite. In the curator note, the second name sits right beside the word hucksters.",
         "explanation": "Hucksters are peddlers: they come out to buy the catch and sell it back at port."
       },
       "image": "assets/images/art/fishing-boats-with-hucksters-bargaining-for-fish.jpg",

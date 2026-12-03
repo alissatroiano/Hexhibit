@@ -1,0 +1,162 @@
+{
+  "title": "Pop Before Pop",
+  "messages": {
+    "enterEscape": "Closing time, dear guest, and the colors are turning up the volume. The lights go out and the doors seal behind you. You start at the entrance. Reloading will not reset you: your progress is kept in this tab. You can leave only by escaping, so trust the flat, loud, everyday things you studied. Shall we begin?",
+    "doorLocked": "The old lock waits, cold and patient. Each painting keeps one digit of the code. Solve their puzzles and they will give them up.",
+    "doorUnlocked": "Listen. The bolt has slipped free and the door stands open. The corridor remembers you fondly.",
+    "exitClosed": "Not yet, dear guest. The exit stays closed while the gallery is open. Linger with the apples, the tambourine and the painted curtain. What they teach you now, you will need after dark.",
+    "escaped": "The door swings wide and the cool evening air greets you. You looked closely at bold color and humble objects, and the paintings rewarded you. The corridor will remember you.",
+    "doorNudge": "The lock does not stir. Look again at each digit and the order you placed them in.",
+    "digitsFound": "The corridor has surrendered {found} of its {total} digits."
+  },
+  "ui": {
+    "escapeCta": "Enter After-Hours Escape →",
+    "afterHoursHint": "The lantern is yours. Move your pointer to steer its beam, or use Tab and the arrow keys to drift between paintings. Press Enter or Space to look closer.",
+    "solvedMarker": "SOLVED",
+    "viewedMarker": "VIEWED",
+    "lockedLabel": "LOCKED",
+    "unlockedLabel": "UNLOCKED",
+    "modeAnnouncement": "After-Hours has begun. The doors are locked, and the paintings are waiting.",
+    "sessionResumed": "Your escape room session was resumed."
+  },
+  "artworks": [
+    {
+      "id": "the-bedroom",
+      "title": "The Bedroom",
+      "artist": "Vincent van Gogh",
+      "year": "1889",
+      "medium": "Oil on canvas",
+      "size": "73.6 × 92.3 cm (29 × 36 5/8 in.)",
+      "curatorNote": "Flat planes of color, one room, ordinary furniture: a bed, two chairs, a washbasin. This is the second of three versions Van Gogh made of his bedroom, painted in September 1889. In a letter to his brother Theo he listed his colors: pale lilac walls, a broken and faded red floor, pale lemon-green pillows, an orange dressing table, a blue washbasin, a green window, and the chairs and the bed in chrome yellow.",
+      "lesson": "The museum calls this perhaps the most famous depiction of a bedroom in Western art. Bold colors, thick and broken brushwork and sharply receding lines can feel nervous, yet Van Gogh intended the painting \"to express utter repose.\" His letter proves he chose every color on purpose, and he named the furniture's color for Theo: chrome yellow.",
+      "colors": ["#7a5fb5", "#f2c230"],
+      "image": "assets/images/art/the-bedroom.jpg",
+      "alt": "A painting of a bedroom with blue walls, a green window, a tan bed with red bedding, two chairs and a small table with a washbasin.",
+      "credit": "Vincent van Gogh, The Bedroom, 1889. Helen Birch Bartlett Memorial Collection. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/28560",
+      "puzzle": {
+        "type": "riddle",
+        "prompt": "In his letter to Theo, Van Gogh named a color for the chairs and the bed. Which color?",
+        "answers": [
+          "chrome yellow",
+          "chrome-yellow",
+          "a chrome yellow",
+          "yellow"
+        ],
+        "hint": "The curator note ends its list of colors with the furniture. The color has a pigment name before it.",
+        "nudge": "Not quite. Reread the last color in the curator note's list, the one given to both the chairs and the bed.",
+        "explanation": "Van Gogh wrote to Theo that he painted the chairs and the bed chrome yellow, a bold choice made on purpose."
+      }
+    },
+    {
+      "id": "at-the-circus-the-bareback-rider-au-cirque-ecuyere",
+      "title": "At the Circus: The Bareback Rider (Au Cirque: Écuyère)",
+      "artist": "Henri de Toulouse-Lautrec",
+      "year": "1888",
+      "medium": "Oil on vellum",
+      "size": "Diam.: 26.7 cm (10 1/2 in.)",
+      "curatorNote": "Step into the ring. Toulouse-Lautrec loved the Cirque Fernando, and here he did something unusual: he painted on a tambourine, the kind with little castanets, called a tambour de basque. The round frame is the tambourine's own rim. He signed it lower right: HTLautrec.",
+      "lesson": "Like many artists in his circle, Toulouse-Lautrec experimented with styles and materials beyond easel painting. The museum suggests the tambourine's link to bohemian life and creative freedom may have inspired the choice. Its shape also mirrors the paper hoop held by the clown in his larger Cirque Fernando painting, so our view seems framed by the hoop just after the bareback rider has broken through it.",
+      "colors": ["#d6342c", "#1d2a6b"],
+      "image": "assets/images/art/at-the-circus-the-bareback-rider-au-cirque-ecuyere.jpg",
+      "alt": "A round painting on a tambourine skin with a red wooden rim. A man in a dark blue suit stands at left, and a rider and a pale horse are sketched in loose strokes at right.",
+      "credit": "Henri de Toulouse-Lautrec, At the Circus: The Bareback Rider (Au Cirque: Écuyère), 1888. Patterson/Taylor Acquisition Fund; Mr. and Mrs. Donald W. Patterson Endowment Fund. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/204686",
+      "puzzle": {
+        "type": "choice",
+        "prompt": "Toulouse-Lautrec chose an unusual surface for this circus scene. What did he paint on?",
+        "options": [
+          "A folding paper fan",
+          "A tambourine with castanets",
+          "A wooden circus sign",
+          "A stretched canvas"
+        ],
+        "correctIndex": 1,
+        "hint": "The curator note gives the object's French name, and its castanets jingle.",
+        "nudge": "Not that one. Reread the curator note's second sentence and notice what the round frame really is.",
+        "explanation": "The museum record says he painted on a tambourine with little castanets, and its round rim frames the scene."
+      }
+    },
+    {
+      "id": "apples",
+      "title": "Apples",
+      "artist": "Henri Matisse",
+      "year": "1916",
+      "medium": "Oil on canvas",
+      "size": "116.5 × 89.5 cm (45 7/8 × 35 3/16 in.)",
+      "curatorNote": "A round table, a heap of apples and a great swath of black. The 45-year-old Matisse was rejected from military service at the outbreak of World War I, and a friend urged him to help the war effort by continuing to paint well. He signed lower right: Henri-Matisse. A hidden light source bathes the scene in warm tones, offset by a swath of green.",
+      "lesson": "Matisse painted this still life twice, once in this abstract work and once in a more traditionally representational version. The luminous black background reflects his challenge to himself to use black as a \"color of light, not darkness.\" Flat shapes and a bold black ground make plain fruit feel monumental.",
+      "colors": ["#e8573a", "#0a0a0a"],
+      "image": "assets/images/art/apples.jpg",
+      "alt": "A round table seen from above, heaped with red, pink and yellow apples on a pale green patch, set against a black background with a strip of yellow-green at the right.",
+      "credit": "Henri Matisse, Apples, 1916. Gift of Florene May Schoenborn and Samuel A. Marx. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/64001",
+      "puzzle": {
+        "type": "riddle",
+        "prompt": "Matisse challenged himself to treat the black background as a color of what, not darkness?",
+        "answers": [
+          "light",
+          "of light",
+          "a color of light",
+          "color of light"
+        ],
+        "hint": "The lesson quotes Matisse's own phrase about the black. The missing word is one he set against darkness.",
+        "nudge": "Close to the idea, but not the word. Find the quotation marks in the lesson and read the phrase that follows \"color of\".",
+        "explanation": "Matisse wanted black to work as a \"color of light, not darkness\", so the black ground glows around the apples."
+      }
+    },
+    {
+      "id": "the-basket-of-apples",
+      "title": "The Basket of Apples",
+      "artist": "Paul Cezanne",
+      "year": "c. 1893",
+      "medium": "Oil on canvas",
+      "size": "65 × 80 cm (25 7/16 × 31 1/2 in.)",
+      "curatorNote": "Look at the table. Its edge does not line up, the wine bottle leans, and apples tumble from the basket. On the plate stands a precarious tower of cookies known as langues de chat, which means cat tongues. Cezanne rarely signed his paintings, yet he inscribed P. Cezanne at lower left.",
+      "lesson": "At first glance this is a fruit-laden table setting anchored by a wine bottle. Closer looking reveals shifts in reality: the misaligned tabletop, the tilted bottle, the cascading apples and the cookies that stop just short of falling out of the picture. This \"controlled chaos\" changed the traditional still life, called nature morte, or dead nature.",
+      "colors": ["#2f8f6b", "#d94a3d"],
+      "image": "assets/images/art/the-basket-of-apples.jpg",
+      "alt": "A still life of a basket of green and red-yellow apples spilling onto a white cloth on a wooden table, with a dark green bottle and a plate of pale cookies behind.",
+      "credit": "Paul Cezanne, The Basket of Apples, c. 1893. Helen Birch Bartlett Memorial Collection. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/111436",
+      "puzzle": {
+        "type": "choice",
+        "prompt": "What are the cookies in the tall stack on the plate called?",
+        "options": [
+          "Madeleines",
+          "Langues de chat",
+          "Macarons",
+          "Palmiers"
+        ],
+        "correctIndex": 1,
+        "hint": "The curator note gives the French name, then translates it into an animal's body part.",
+        "nudge": "Not that one. Reread the sentence about the precarious tower and the English words that follow the French name.",
+        "explanation": "The museum record names the precarious stack of cookies langues de chat, or cat tongues."
+      }
+    },
+    {
+      "id": "trompe-l-oeil-still-life-with-a-flower-garland-and-a-curtain",
+      "title": "Trompe-l'Oeil Still Life with a Flower Garland and a Curtain",
+      "artist": "Adriaen van der Spelt",
+      "year": "1658",
+      "medium": "Oil on panel",
+      "size": "46.5 × 63.9 cm (18 1/4 × 25 1/8 in.)",
+      "curatorNote": "Reach for the curtain, dear guest. Everyone does. The deceptively realistic blue curtain was painted by a second artist, Frans van Mieris, while Adriaen van der Spelt painted the garland of about 20 kinds of flowers, including a tulip. Van der Spelt inscribed his name and the year at lower left: van der Spelt.1658.",
+      "lesson": "Trompe-l'oeil means fool the eye. The curtain recalls the old habit of curtaining paintings to protect them, and the tale of the Greek artist Parrhasius, who fooled a rival into trying to pull back a curtain painted on one of his pictures. Joint works by Dutch artists of this period are rare, perhaps because the thriving art market bred such fierce competition. Here two painters shared one panel.",
+      "colors": ["#2a5db0", "#e8b4c8"],
+      "image": "assets/images/art/trompe-l-oeil-still-life-with-a-flower-garland-and-a-curtain.jpg",
+      "alt": "A still life of a garland of many flowers hung across a panel, with a blue curtain painted so realistically that it seems to hang in front of the picture.",
+      "credit": "Adriaen van der Spelt, Trompe-l'Oeil Still Life with a Flower Garland and a Curtain, 1658. Wirt D. Walker Fund. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/66042",
+      "puzzle": {
+        "type": "riddle",
+        "prompt": "Another artist painted the deceptively realistic blue curtain. What is his name?",
+        "answers": [
+          "frans van mieris",
+          "van mieris",
+          "mieris",
+          "frans mieris",
+          "frans van mieris the elder"
+        ],
+        "hint": "The curator note names the curtain painter in the same sentence that calls the curtain deceptively realistic.",
+        "nudge": "Not him. Van der Spelt painted the flowers. Find the second name in the curator note's first full sentence about the curtain.",
+        "explanation": "The museum record credits the curtain to Frans van Mieris, so this panel is a rare collaboration between two painters."
+      }
+    }
+  ]
+}

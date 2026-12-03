@@ -272,6 +272,101 @@
       ],
       "notes": "Possibly his last self-portrait, painted shortly before he left Saint-Rémy-de-Provence.",
       "needsDetails": false
+    },
+    {
+      "id": "the-bedroom",
+      "title": "The Bedroom",
+      "artist": "Vincent van Gogh",
+      "year": "1889",
+      "medium": "Oil on canvas",
+      "holding": null,
+      "credit": "Vincent van Gogh, The Bedroom, 1889. Helen Birch Bartlett Memorial Collection. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/28560",
+      "image": "assets/images/art/the-bedroom.jpg",
+      "hauntedImage": null,
+      "tags": [
+        "nineteenth-century",
+        "post-impressionism",
+        "interior",
+        "bold-color",
+        "still-life-objects"
+      ],
+      "needsDetails": false
+    },
+    {
+      "id": "at-the-circus-the-bareback-rider-au-cirque-ecuyere",
+      "title": "At the Circus: The Bareback Rider (Au Cirque: Écuyère)",
+      "artist": "Henri de Toulouse-Lautrec",
+      "year": "1888",
+      "medium": "Oil on vellum",
+      "holding": null,
+      "credit": "Henri de Toulouse-Lautrec, At the Circus: The Bareback Rider (Au Cirque: Écuyère), 1888. Patterson/Taylor Acquisition Fund; Mr. and Mrs. Donald W. Patterson Endowment Fund. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/204686",
+      "image": "assets/images/art/at-the-circus-the-bareback-rider-au-cirque-ecuyere.jpg",
+      "hauntedImage": null,
+      "tags": [
+        "nineteenth-century",
+        "post-impressionism",
+        "circus",
+        "performance",
+        "everyday-objects"
+      ],
+      "needsDetails": false
+    },
+    {
+      "id": "apples",
+      "title": "Apples",
+      "artist": "Henri Matisse",
+      "year": "1916",
+      "medium": "Oil on canvas",
+      "holding": null,
+      "credit": "Henri Matisse, Apples, 1916. Gift of Florene May Schoenborn and Samuel A. Marx. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/64001",
+      "image": "assets/images/art/apples.jpg",
+      "hauntedImage": null,
+      "tags": [
+        "twentieth-century",
+        "still-life",
+        "fruit",
+        "bold-color",
+        "flat-shapes"
+      ],
+      "needsDetails": false
+    },
+    {
+      "id": "the-basket-of-apples",
+      "title": "The Basket of Apples",
+      "artist": "Paul Cezanne",
+      "year": "c. 1893",
+      "medium": "Oil on canvas",
+      "holding": null,
+      "credit": "Paul Cezanne, The Basket of Apples, c. 1893. Helen Birch Bartlett Memorial Collection. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/111436",
+      "image": "assets/images/art/the-basket-of-apples.jpg",
+      "hauntedImage": null,
+      "tags": [
+        "nineteenth-century",
+        "post-impressionism",
+        "still-life",
+        "fruit",
+        "everyday-objects"
+      ],
+      "needsDetails": false
+    },
+    {
+      "id": "trompe-l-oeil-still-life-with-a-flower-garland-and-a-curtain",
+      "title": "Trompe-l'Oeil Still Life with a Flower Garland and a Curtain",
+      "artist": "Adriaen van der Spelt",
+      "year": "1658",
+      "medium": "Oil on panel",
+      "holding": null,
+      "credit": "Adriaen van der Spelt, Trompe-l'Oeil Still Life with a Flower Garland and a Curtain, 1658. Wirt D. Walker Fund. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/66042",
+      "image": "assets/images/art/trompe-l-oeil-still-life-with-a-flower-garland-and-a-curtain.jpg",
+      "hauntedImage": null,
+      "tags": [
+        "seventeenth-century",
+        "still-life",
+        "flowers",
+        "trompe-l-oeil",
+        "curtain"
+      ],
+      "needsDetails": false
     }
   ]
 }
