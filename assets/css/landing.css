@@ -329,6 +329,10 @@ span.hex {
     pointer-events: none;
 }
 
+button#nl-badge {
+    display: none;
+}
+
 /* object-fit: cover fills any aspect ratio, so there are no letterbox bars. */
 .bg-video {
     position: absolute;

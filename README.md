@@ -337,6 +337,9 @@ The Teacher Room Generator is built (see above). Possible follow-ups: finer-grai
 ## Credits and outside sources
 Hexhibit has no backend and loads no third-party scripts. These are the outside works and services it uses. Per-artwork credit lines are also stored in the exhibition JSON files and shown on each plaque.
 
+### Logo & Branded Assets
+- Created by Alissa Troiano, the Developer, using [Canva]()
+
 ### Artwork images (public domain)
 - **Art Institute of Chicago Open Access (CC0).** *Seduction Scene on a Terrace by Moonlight* (Mughal), *The Girl by the Window* (Edvard Munch), *Pardon in Brittany* (Gaston La Touche), *Self-Portrait* (Walter Shirlaw), *Approaching Storm* (Eugene Boudin), *Fishing Boats with Hucksters Bargaining for Fish* (J. M. W. Turner) and *A Sunday on La Grande Jatte* (Georges Seurat). Fetched with `scripts/fetch-artworks.mjs` from the [AIC API](https://api.artic.edu/docs/). Each work's page is linked in its credit line.
 - **Wikimedia Commons (public domain or CC0).**
@@ -363,6 +366,10 @@ Hexhibit has no backend and loads no third-party scripts. These are the outside 
 ### Tools
 - [fast-check](https://github.com/dubzzz/fast-check) (MIT), a dev-only dependency for property-based tests.
 - Built with Kiro (see above). Any AI-assisted editing of artwork or text is disclosed in the relevant credit line.
+
+### Testing & Validation
+- [W3C Validator](https://validator.w3.org) was used to validate each page of HTML
+
 ## License
 
 Released under the [GNU License](LICENSE).

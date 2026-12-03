@@ -18,6 +18,10 @@ body.teacher {
     padding: 2rem 1rem 3rem
 }
 
+button#nl-badge {
+    display: none;
+}
+
 .t-card {
     width: 100%;
     max-width: 40rem;

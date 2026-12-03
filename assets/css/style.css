@@ -54,6 +54,10 @@
     --void-ink: #ff5a5f
 }
 
+button#nl-badge {
+    display: none;
+}
+
 /* Visible keyboard focus on every control, both themes. */
 :focus-visible {
     outline: 2px solid var(--ink);

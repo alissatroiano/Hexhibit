@@ -1,5 +1,5 @@
 {
-	"dbConnectionString": "postgres://postgres@localhost:50762/postgres",
+	"dbConnectionString": "postgres://postgres@localhost:50056/postgres",
 	"geolocation": {
 		"data": {
 			"city": "Bronxville",
@@ -16,7 +16,7 @@
 			"longitude": -73.8341,
 			"postalCode": "10708"
 		},
-		"timestamp": 1796191602858
+		"timestamp": 1796315756565
 	},
 	"siteId": "9cfa57ec-a22f-4d13-b738-1f24cc768fc3"
 }
