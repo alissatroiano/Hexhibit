@@ -34,7 +34,7 @@ graph TB
     end
 
     subgraph "Netlify Function (new)"
-        GW[Generation_Gateway<br/>netlify/functions/generate.js]
+        GW[Generation_Gateway<br/>netlify/functions/generate-create.js, generate-status.js]
     end
 
     subgraph "GitHub Actions (new)"
@@ -86,7 +86,7 @@ sequenceDiagram
 
     T->>TP: fill Theme_Prompt + Teacher_Passphrase, submit
     TP->>TP: clear passphrase field immediately
-    TP->>GW: POST /generate {themePrompt, passphrase}
+    TP->>GW: POST /.netlify/functions/generate-create {themePrompt, passphrase}
     GW->>GW: validate origin, method, body size
     GW->>GW: digest-compare passphrase (timingSafeEqual)
     GW->>GW: validate prompt, check active-job + hourly cap
@@ -95,7 +95,7 @@ sequenceDiagram
     TP->>TP: store jobId in URL (?job=<jobId>), start polling
 
     loop every 5s, up to 15 min
-        TP->>GW: GET /status?job=<jobId>
+        TP->>GW: GET /.netlify/functions/generate-status?job=<jobId>
         GW->>GH: get workflow run for jobId
         GH-->>GW: run status (queued/in_progress/completed)
         GW-->>TP: {status, path?}
@@ -184,7 +184,7 @@ Because of the dispatch visibility lag, the active-job check can briefly miss a 
 
 All responses include `Cache-Control: no-store`. Error bodies are short JSON `{ "error": "<generic category>" }` with no credential, prompt text, or stack trace.
 
-POST create (`/generate`):
+POST create (`/.netlify/functions/generate-create`):
 
 | Code | When |
 |---|---|
@@ -198,7 +198,7 @@ POST create (`/generate`):
 | 502 | The GitHub API returned an error or could not be reached. |
 | 503 | A required secret is missing from the Secret_Store. |
 
-GET status (`/status?job=<jobId>`):
+GET status (`/.netlify/functions/generate-status?job=<jobId>`):
 
 | Code | When |
 |---|---|
@@ -324,16 +324,16 @@ function createPoller({ jobId, getStatus, onUpdate, now, setTimer, clearTimer,
   -> { start(), stop() }
 ```
 
-DOM wiring (`renderError`, `setStatusAnnouncement` via `role="status"`, focus management on invalid controls, disabling the submit button while in flight, clearing the passphrase field synchronously on submit) is kept thin and calls only these pure functions plus two network calls (`POST /generate`, `GET /status`). `prefers-reduced-motion` is checked once and switches the progress region to render plain status text with no animated element (Requirement 9.8), matching the existing reduced-motion handling in `corridor.js`/`flashlight.js`.
+DOM wiring (`renderError`, `setStatusAnnouncement` via `role="status"`, focus management on invalid controls, disabling the submit button while in flight, clearing the passphrase field synchronously on submit) is kept thin and calls only these pure functions plus two network calls (`POST /.netlify/functions/generate-create`, `GET /.netlify/functions/generate-status`). `prefers-reduced-motion` is checked once and switches the progress region to render plain status text with no animated element (Requirement 9.8), matching the existing reduced-motion handling in `corridor.js`/`flashlight.js`.
 
-### Server: `netlify/functions/generate.js`
+### Server: `netlify/functions/`
 
 One Netlify Function handling two routes by method, kept in one file for simplicity (the function is small) or split into `generate.js` (POST) and `status.js` (GET) under the same directory — either is acceptable; the design assumes a split for clarity:
 
 ```
 netlify/functions/
-  generate-create.js   // POST /generate  -> create a Generation_Job
-  generate-status.js   // GET  /status    -> report Job_Status
+  generate-create.js   // POST /.netlify/functions/generate-create -> create a Generation_Job
+  generate-status.js   // GET  /.netlify/functions/generate-status -> report Job_Status
   lib/
     validate.js        // pure: prompt + jobId validators, Hourly_Cap resolver
     auth.js             // pure: digest-based passphrase comparison

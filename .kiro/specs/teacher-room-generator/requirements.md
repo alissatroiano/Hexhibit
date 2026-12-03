@@ -54,7 +54,7 @@ These decisions resolve the earlier assumptions and open questions. The requirem
 
 1. THE Teacher_Page SHALL provide a Theme_Prompt text area, a Teacher_Passphrase password field, and a submit button.
 2. THE Teacher_Page SHALL be built from plain HTML, CSS and ES modules with no framework, bundler or build step.
-3. THE Teacher_Page SHALL use only the Antonio and Inter font families and the existing `data-theme` color tokens.
+3. THE Teacher_Page SHALL use only the Antonio and Phenomena font families and the existing `data-theme` color tokens.
 4. THE Teacher_Page SHALL provide a visible text label for every form control and no emoji.
 5. THE Teacher_Page SHALL provide tap targets of at least 44px and remain usable at widths of 390px, 768px and 1440px in both themes.
 6. THE Teacher_Page SHALL meet WCAG AA contrast in both themes.

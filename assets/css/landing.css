@@ -1,3 +1,8 @@
+/* Phenomena (body font). Declared here against the font files directly: the fonts.cdnfonts.com stylesheet URL sits behind a
+   bot check that can return a 403 page instead of CSS, while the .woff files are served with CORS to any origin. */
+@font-face { font-family: 'Phenomena'; font-style: normal; font-weight: 300; font-display: swap; src: local('Phenomena Light'), url('https://fonts.cdnfonts.com/s/58106/Phenomena-Light.woff') format('woff') }
+@font-face { font-family: 'Phenomena'; font-style: normal; font-weight: 400; font-display: swap; src: local('Phenomena'), url('https://fonts.cdnfonts.com/s/58106/Phenomena-Regular.woff') format('woff') }
+@font-face { font-family: 'Phenomena'; font-style: normal; font-weight: 700; font-display: swap; src: local('Phenomena Bold'), url('https://fonts.cdnfonts.com/s/58106/Phenomena-Bold.woff') format('woff') }
 :root {
     --bg: #f1efea;
     --ink: #121211;

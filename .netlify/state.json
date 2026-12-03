@@ -1,0 +1,22 @@
+{
+	"dbConnectionString": "postgres://postgres@localhost:50762/postgres",
+	"geolocation": {
+		"data": {
+			"city": "Bronxville",
+			"country": {
+				"code": "US",
+				"name": "United States"
+			},
+			"subdivision": {
+				"code": "NY",
+				"name": "New York"
+			},
+			"timezone": "America/New_York",
+			"latitude": 40.9352,
+			"longitude": -73.8341,
+			"postalCode": "10708"
+		},
+		"timestamp": 1796191602858
+	},
+	"siteId": "9cfa57ec-a22f-4d13-b738-1f24cc768fc3"
+}

@@ -1,3 +1,8 @@
+/* Phenomena (body font). Declared here against the font files directly: the fonts.cdnfonts.com stylesheet URL sits behind a
+   bot check that can return a 403 page instead of CSS, while the .woff files are served with CORS to any origin. */
+@font-face { font-family: 'Phenomena'; font-style: normal; font-weight: 300; font-display: swap; src: local('Phenomena Light'), url('https://fonts.cdnfonts.com/s/58106/Phenomena-Light.woff') format('woff') }
+@font-face { font-family: 'Phenomena'; font-style: normal; font-weight: 400; font-display: swap; src: local('Phenomena'), url('https://fonts.cdnfonts.com/s/58106/Phenomena-Regular.woff') format('woff') }
+@font-face { font-family: 'Phenomena'; font-style: normal; font-weight: 700; font-display: swap; src: local('Phenomena Bold'), url('https://fonts.cdnfonts.com/s/58106/Phenomena-Bold.woff') format('woff') }
 /* Hexhibit — tokens: light = metro gallery, dark = escape room */
 :root {
     --bg: #f4f3ef;
@@ -1528,5 +1533,140 @@ body:has(#daylight-gallery:not([hidden])) .bar {
     .card:has(.art) dl.plaque,
     .card:has(.art) .q {
         transition: none !important
+    }
+}
+
+/* ==========================================================================
+   Instruction dialogs: welcome (Daylight) and "How it works" panel (After-Hours)
+   ========================================================================== */
+
+/* Header: Daylight shows Help (opens the welcome). After-Hours shows a static "Locked in" label, then Help (opens the panel). */
+.navstatic {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 1px solid var(--line);
+    font: 600 .8rem var(--display);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: default;
+    user-select: none
+}
+
+:root[data-theme=light] .navstatic,
+:root[data-theme=light] #help-dark,
+:root[data-theme=dark] #help-light {
+    display: none
+}
+
+.navbtn#help-light,
+.navbtn#help-dark {
+    border-color: var(--ink)
+}
+
+.guide .btn {
+    margin-bottom: 0
+}
+
+.guide-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin-top: 1.2rem
+}
+
+.guide-actions [hidden] {
+    display: none
+}
+
+/* Welcome: three numbered cards. */
+.guide-cards {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: .6rem;
+    margin: 1.2rem 0
+}
+
+.guide-cards li {
+    border: 1px solid var(--line);
+    padding: .8rem;
+    margin: 0
+}
+
+.guide-cards strong {
+    display: block;
+    font: 600 1.2rem var(--display);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: .3rem
+}
+
+.guide-cards span {
+    display: block;
+    font-size: .8rem;
+    line-height: 1.5;
+    color: var(--muted)
+}
+
+#welcome::backdrop {
+    background: rgba(4, 3, 5, .65);
+    backdrop-filter: blur(6px)
+}
+
+/* After-Hours panel: docked to the right under the top bar, with the header still reachable. */
+#guide-help {
+    inset: var(--topbar-h) 0 0 auto;
+    margin: 0;
+    width: min(380px, 100vw);
+    height: auto;
+    max-height: none;
+    border-width: 0 0 0 1px
+}
+
+#guide-help::backdrop {
+    background: transparent;
+    backdrop-filter: none
+}
+
+#guide-help h2 {
+    margin-bottom: 1rem
+}
+
+/* Escape hatch: text plus a bordered box, so the warning never relies on color alone. */
+.danger {
+    margin-top: 1.4rem;
+    padding: 1rem;
+    border: 1px solid var(--bad);
+    line-height: 1.5
+}
+
+.danger-btn {
+    background: transparent;
+    color: var(--bad);
+    border-color: var(--bad)
+}
+
+@media(max-width:640px) {
+    .guide-cards {
+        grid-template-columns: 1fr
+    }
+}
+
+/* Phone: measured header heights (light 82px: brand + Help, then progress; dark 92px: adds the taller door-code slots).
+   The gallery and the docked Help panel start exactly under the header. */
+@media(max-width:640px) {
+    :root {
+        --topbar-h: 5.15rem
+    }
+
+    :root[data-theme=dark] {
+        --topbar-h: 5.8rem
+    }
+
+    .banner {
+        top: calc(var(--topbar-h) + .3rem + env(safe-area-inset-top, 0px))
     }
 }
