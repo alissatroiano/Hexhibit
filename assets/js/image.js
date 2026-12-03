@@ -5,13 +5,17 @@ export const ART_IMAGE_DIR = "assets/images/art/";
 export const ALLOWED_IMAGE_EXT = [".jpg", ".jpeg", ".png", ".webp"];
 
 const SCHEME_RE = /^[a-z][a-z0-9+.-]*:/i;
+// Browsers strip tab/newline and decode %2e as ".", so "..\t" and "%2e%2e" are dot
+// segments to the URL parser even though they are not ".." as text. Reject both.
+const UNSAFE_CHARS = /[\u0000-\u0020\u007f%]/;
 
 // True only for a same-site relative path under ART_IMAGE_DIR with an allowed
 // extension. Rejects schemes, absolute/protocol-relative paths, backslashes,
-// ".." segments, queries and fragments.
+// ".." segments, queries, fragments, percent-encoding and control characters or spaces.
 export function isSafeArtworkImagePath(value) {
   if (typeof value !== "string" || value === "") return false;
   if (SCHEME_RE.test(value)) return false;
+  if (UNSAFE_CHARS.test(value)) return false;
   if (value.startsWith("/")) return false;
   if (value.includes("\\")) return false;
   if (value.includes("?") || value.includes("#")) return false;

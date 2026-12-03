@@ -58,7 +58,7 @@ node --test
 
 `npm test` runs the same command. The tests cover the pure logic modules (exhibition validation, riddle answer normalization, state transitions and the door code generator) and run in Node without a browser.
 
-`fast-check` is a dev-only dependency used by the property-based tests. The browser app never loads it, and `node_modules` is not needed to run the app.
+Every test is listed in [TESTS.md](TESTS.md). `fast-check` is a dev-only dependency used by the property-based tests. The browser app never loads it, and `node_modules` is not needed to run the app.
 
 ## Repository layout
 
@@ -334,6 +334,35 @@ The Teacher Room Generator is built (see above). Possible follow-ups: finer-grai
 - The `dual-mode-visual-architecture` spec (`.kiro/specs/dual-mode-visual-architecture/`) drove the split into the Daylight gallery and the After-Hours corridor, the flashlight and its keyboard alternative, the `sessionStorage` lock-in, the optional artwork image fields with the credit rule, and the `?mode=afterhours` judge link. Its requirements, design and tasks were implemented task by task, with property-based tests for the pure logic.
 - The `teacher-room-generator` spec (`.kiro/specs/teacher-room-generator/`) drove the generator. The GitHub workflow runs the `museum-curator-generate` agent through `kiro-cli chat --no-interactive`, so a room is written with no one at the keyboard. That agent can write only `content/generated/`, and the workflow checks that exactly one file changed and that the tests pass before publishing.
 
+## Credits and outside sources
+Hexhibit has no backend and loads no third-party scripts. These are the outside works and services it uses. Per-artwork credit lines are also stored in the exhibition JSON files and shown on each plaque.
+
+### Artwork images (public domain)
+- **Art Institute of Chicago Open Access (CC0).** *Seduction Scene on a Terrace by Moonlight* (Mughal), *The Girl by the Window* (Edvard Munch), *Pardon in Brittany* (Gaston La Touche), *Self-Portrait* (Walter Shirlaw), *Approaching Storm* (Eugene Boudin), *Fishing Boats with Hucksters Bargaining for Fish* (J. M. W. Turner) and *A Sunday on La Grande Jatte* (Georges Seurat). Fetched with `scripts/fetch-artworks.mjs` from the [AIC API](https://api.artic.edu/docs/). Each work's page is linked in its credit line.
+- **Wikimedia Commons (public domain or CC0).**
+  - *Mona Lisa* (Leonardo da Vinci), C2RMF scan.
+  - *The Starry Night* (Vincent van Gogh, MoMA), Google Art Project.
+  - *Self-Portrait, September 1889* (Vincent van Gogh, Musee d'Orsay), Google Art Project.
+  - *Girl in White* (Vincent van Gogh), National Gallery of Art, CC0.
+  - *Juan Legua* (Juan Gris), The Metropolitan Museum of Art, CC0.
+  - *Portrait of the Postman Joseph Roulin* (Vincent van Gogh), Museum of Fine Arts, Boston.
+- Earlier versions of the Van Gogh, Gris and Leonardo images came from Canva. They were replaced with the public-domain files above, and the haunted variants made with Canva were removed.
+
+### Landing page
+- **Background photo:** a photograph from [Unsplash](https://unsplash.com) (image id `photo-1518998053901-5348d3961a04`, set in `assets/css/landing.css`), used under the [Unsplash License](https://unsplash.com/license). The photographer's name is not recorded in the project yet. Add it here.
+- **Intro video** (`assets/videos/hexhibit.mp4`): made by the project author in Canva using a Canva template.
+
+### Fonts
+- **Antonio**, loaded from [Google Fonts](https://fonts.google.com/specimen/Antonio) (SIL Open Font License).
+- **Phenomena**, loaded from [fonts.cdnfonts.com](https://www.cdnfonts.com/phenomena.font).
+
+### Research cited
+- Smith, J. K., & Smith, L. F. (2001). Spending time on art. *Empirical Studies of the Arts*, 19(2). Metropolitan Museum of Art study: mean 27.2 seconds, median 17 seconds.
+- Smith, L. F., Smith, J. K., & Tinio, P. P. L. (2017). Time spent viewing art and reading labels. *Psychology of Aesthetics, Creativity, and the Arts*, 11(1). Art Institute of Chicago study: median 21 seconds.
+
+### Tools
+- [fast-check](https://github.com/dubzzz/fast-check) (MIT), a dev-only dependency for property-based tests.
+- Built with Kiro (see above). Any AI-assisted editing of artwork or text is disclosed in the relevant credit line.
 ## License
 
 Released under the [GNU License](LICENSE).

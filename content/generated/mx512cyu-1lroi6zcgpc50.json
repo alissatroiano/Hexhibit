@@ -46,7 +46,6 @@
         "explanation": "The medium line reads oil on poplar panel, so the support is a board of poplar wood."
       },
       "image": "assets/images/art/monalisa-day.jpg",
-      "hauntedImage": "assets/images/art/monalisa-escape.jpg",
       "credit": "Leonardo da Vinci, Mona Lisa, c. fifteen oh three to fifteen nineteen, oil on poplar panel. The rest of the credit (collection and source) is not recorded."
     },
     {
@@ -82,7 +81,6 @@
         "explanation": "A self-portrait is a picture an artist makes of themselves, so the sitter is the artist."
       },
       "image": "assets/images/art/vangoghselfportrait-day.jpg",
-      "hauntedImage": "assets/images/art/vangoghselfportrait-night.jpg",
       "credit": "Van Gogh Self Portrait. Artist, date, medium and credit line are not recorded."
     },
     {
@@ -111,7 +109,6 @@
         "explanation": "The title, Portrait of Girl, names the sitter as a girl."
       },
       "image": "assets/images/art/portraitofgirl-day.jpg",
-      "hauntedImage": "assets/images/art/portraitofgirl-escape.jpg",
       "credit": "Portrait of Girl. Artist, date, medium and credit line are not recorded."
     },
     {
@@ -142,8 +139,7 @@
         "nudge": "Not quite. Look at the title again: it names a person who carries the post.",
         "explanation": "The title, Portrait of Postman, names the sitter by his job as a postman."
       },
-      "image": "assets/images/art/portraitofpostman-day.png",
-      "hauntedImage": "assets/images/art/portraitofpostman-escape.png",
+      "image": "assets/images/art/portraitofpostman-day.jpg",
       "credit": "Portrait of Postman. Artist, date, medium and credit line are not recorded."
     },
     {

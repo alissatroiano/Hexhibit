@@ -233,22 +233,16 @@ export const ART_IMAGE_ALLOW_LIST = [
   "assets/images/art/approaching-storm.jpg",
   "assets/images/art/fishing-boats-with-hucksters-bargaining-for-fish.jpg",
   "assets/images/art/juanlegua-day.jpg",
-  "assets/images/art/juanlegua-escape.jpg",
   "assets/images/art/monalisa-day.jpg",
-  "assets/images/art/monalisa-escape.jpg",
   "assets/images/art/moonrise.jpg",
   "assets/images/art/pardon-in-brittany.jpg",
   "assets/images/art/portraitofgirl-day.jpg",
-  "assets/images/art/portraitofgirl-escape.jpg",
-  "assets/images/art/portraitofpostman-day.png",
-  "assets/images/art/portraitofpostman-escape.png",
+  "assets/images/art/portraitofpostman-day.jpg",
   "assets/images/art/seduction-scene-on-a-terrace-by-moonlight.jpg",
   "assets/images/art/self-portrait.jpg",
   "assets/images/art/starrynight-day.jpg",
-  "assets/images/art/starrynight-escape.jpg",
   "assets/images/art/the-girl-by-the-window.jpg",
   "assets/images/art/vangoghselfportrait-day.jpg",
-  "assets/images/art/vangoghselfportrait-night.jpg",
 ];
 
 // A schema-valid exhibition candidate whose images come only from the allow-list.
