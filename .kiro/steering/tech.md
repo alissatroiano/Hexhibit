@@ -4,6 +4,7 @@
 - Plain HTML, CSS and JavaScript (ES modules). **No framework, no bundler, no build step.**
 - The 3D corridor is **CSS 3D transforms** (perspective + translateZ/rotateY). Do not introduce WebGL or three.js.
 - Runs entirely in the browser and deploys as static files (GitHub Pages or any static host).
+- Header Help panels use the native `popover` attribute, so open and close need no script. Small wiring that CSS cannot do (progress dashes, the Abandon button) lives in one small module, `assets/js/chrome.js`. It never touches game state or the door code, and it reads progress only from the DOM. Visibility by mode is done in CSS from `data-theme`.
 - Do not add dependencies without asking first. Prefer the platform: `URLSearchParams`, `structuredClone`, `localStorage`.
 - Tests run with `node --test`. `fast-check` is a dev-only dependency and the browser app never loads it.
 
@@ -22,6 +23,7 @@
 - The saved game is cleared when the game ends (the moment the correct door code is accepted) and when the player starts over. An invalid or mismatched saved game is discarded. The app must work when storage is unavailable, with no console error. The door code is never placed in the URL, `localStorage`, cookies or the DOM.
 - This `sessionStorage` lock-in is separate from the planned save-and-resume feature below. Game state logic in `state.js` stays free of storage access.
 - Save-and-resume (planned) will deliberately store the in-progress game, including the door code, in `localStorage` inside try/catch. This supersedes the "never stored" rule for that feature only. The saved game is cleared when the game ends or the player starts over. The app must work when storage is unavailable.
+- "Abandon escape" (in the After-Hours Help panel) is a deliberate way to start over: after a second confirming click it clears the saved game, drops the `mode` parameter and reloads `play.html` in Daylight Mode. Progress and the door code are lost by design.
 - Never store personal data. No accounts, no backend, no analytics, no tracking.
 
 ## Quality bar
@@ -29,7 +31,7 @@
 - Respect `prefers-reduced-motion` (disable flicker, door swing and camera easing).
 - Contrast of at least WCAG AA in both themes.
 - Works on a phone in portrait, a tablet and a 1440px desktop. Tap targets of at least 44px.
-- No console errors. Keep first load small (inline nothing large; fonts only from Google Fonts).
+- No console errors. Keep first load small (inline nothing large). Fonts: Antonio from Google Fonts and Phenomena from `fonts.cdnfonts.com`, both loaded by `<link>` and nothing else.
 
 ## Conventions
 - Small, named functions. Constants for magic numbers (stop distances, camera angles).

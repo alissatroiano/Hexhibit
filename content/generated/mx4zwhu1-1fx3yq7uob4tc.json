@@ -1,0 +1,91 @@
+{
+  "title": "Moonlight Keeps the Keys",
+  "messages": {
+    "enterEscape": "Closing time, dear guest. The lamps are lowering and the moon is rising over the corridor. Everything you read in daylight is waiting for you in the dark. Shall we begin?",
+    "doorLocked": "The old lock waits beneath the moon. Each painting holds one digit of the code. Answer its riddle and it will let go.",
+    "doorUnlocked": "Listen. The bolt has slipped free and the door stands open. The moonlight lets you pass.",
+    "exitClosed": "Not yet, dear guest. The exit stays closed while the gallery is open. Linger with the night scenes. You will need their details after dark.",
+    "escaped": "The door swings wide and the cool night air greets you. You looked closely, and the moonlit paintings rewarded you. The corridor will remember you.",
+    "doorNudge": "The lock does not stir. Look again at each digit and the order you placed them in.",
+    "digitsFound": "The moon has surrendered {found} of the {total} digits."
+  },
+  "ui": {
+    "escapeCta": "Enter After-Hours Escape →",
+    "afterHoursHint": "The lantern is yours. Move your pointer to steer its beam, or use Tab and the arrow keys to drift between paintings. Press Enter or Space to look closer.",
+    "solvedMarker": "SOLVED",
+    "viewedMarker": "VIEWED",
+    "lockedLabel": "LOCKED",
+    "unlockedLabel": "UNLOCKED",
+    "modeAnnouncement": "After-Hours has begun. The doors are locked, and the moonlit paintings are waiting.",
+    "sessionResumed": "Your escape room session was resumed."
+  },
+  "artworks": [
+    {
+      "id": "seduction-scene-on-a-terrace-by-moonlight",
+      "title": "Seduction Scene on a Terrace by Moonlight",
+      "artist": "Mughal",
+      "year": "Eighteenth century",
+      "medium": "Opaque watercolor with gold on paper",
+      "size": "Image: sixteen point eight by twenty-three point five centimeters",
+      "curatorNote": "Lean close. A moon hangs over this terrace in a small miniature painting. The museum catalogues it as Mughal, from India, possibly made in Murshidabad, in West Bengal. The word is possibly: the record is not certain, and it keeps the painter's name to itself, so we do too.",
+      "lesson": "The museum places this miniature in Murshidabad only as a possibility. Good looking includes knowing what a record does not say. It dates the work to the eighteenth century, and names its medium as opaque watercolor with gold on paper.",
+      "colors": ["#aabbcc", "#bbaadd"],
+      "alt": "A small miniature painting of a terrace by moonlight, made in opaque watercolor with gold on paper.",
+      "puzzle": {
+        "type": "riddle",
+        "prompt": "The record says this moonlit miniature was possibly made in one city in West Bengal. Name the city.",
+        "answers": ["murshidabad", "possibly murshidabad", "the city of murshidabad"],
+        "hint": "The curator note names the city right after the word possibly. It begins with the letter M.",
+        "nudge": "Not quite. Return to the curator note and find the place the museum only suggests.",
+        "explanation": "The museum record suggests Murshidabad, in West Bengal, as the likely place of origin."
+      },
+      "image": "assets/images/art/seduction-scene-on-a-terrace-by-moonlight.jpg",
+      "credit": "Mughal, Seduction Scene on a Terrace by Moonlight, eighteenth century. Everett and Ann McNear Collection. Art Institute of Chicago, CC0 public domain."
+    },
+    {
+      "id": "the-girl-by-the-window",
+      "title": "The Girl by the Window",
+      "artist": "Edvard Munch",
+      "year": "Eighteen ninety-three",
+      "medium": "Oil on canvas",
+      "size": "ninety-six and a half by sixty-five and four-tenths centimeters",
+      "curatorNote": "A girl in her nightgown stands in a darkened room and gazes out a window into a brighter night. Moonlight lays glowing rectangles across the sharply tilted floor. Her face stays hidden from us. Remember who painted her: Edvard Munch, in the very year he made his most famous image, The Scream.",
+      "lesson": "Edvard Munch painted this oil on canvas in eighteen ninety-three, the same year as The Scream. Loosely applied browns, blues and greens fill the shadows, while light blues and pink whites pick out the girl and the window.",
+      "colors": ["#aabbcc", "#ccaabb"],
+      "alt": "A brown-haired girl in a nightgown stands in a dark room, gazing out a window into a brighter night.",
+      "puzzle": {
+        "type": "choice",
+        "prompt": "Munch painted this girl in the same year as which of his most famous works?",
+        "options": ["The Scream", "The Starry Night", "The Night Watch", "Moonlight over the Sea"],
+        "correctIndex": 0,
+        "hint": "The curator note and the lesson both name it. Think of a figure on a bridge, not a starry sky.",
+        "nudge": "Not that one. Reread the lesson: it names the famous Munch image made in the same year.",
+        "explanation": "The plaque says Munch painted The Girl by the Window in the same year as The Scream."
+      },
+      "image": "assets/images/art/the-girl-by-the-window.jpg",
+      "credit": "Edvard Munch, The Girl by the Window, eighteen ninety-three. Searle Family Trust and Goldabelle McComb Finn endowments; Charles H. and Mary F. S. Worcester Collection. Art Institute of Chicago, CC0 public domain."
+    },
+    {
+      "id": "approaching-storm",
+      "title": "Approaching Storm",
+      "artist": "Eugène Louis Boudin",
+      "year": "Eighteen sixty-four",
+      "medium": "Oil on cradled panel",
+      "size": "thirty-six point three by fifty-seven point nine centimeters",
+      "curatorNote": "Not a moonlit night, but a sky darkening toward one. A storm creeps toward the shore, and holidaymakers wait beside huts on wheels. The painter, Eugène Louis Boudin of Normandy, was the teacher of a far more famous artist: Claude Monet.",
+      "lesson": "Boudin painted this in oil on a cradled panel. He worked in the open air, a practice his student Claude Monet followed and one that mattered greatly to the painters later called the Impressionists.",
+      "colors": ["#aabbcc", "#bbccdd"],
+      "alt": "A beach as a storm approaches. Women in dresses and children gather beside bathing huts on wheels.",
+      "puzzle": {
+        "type": "riddle",
+        "prompt": "Boudin taught a student who became far more famous and also painted in the open air. Who?",
+        "answers": ["monet", "claude monet", "oscar-claude monet"],
+        "hint": "The curator note and the lesson both name him. He is linked to the Impressionists.",
+        "nudge": "Not him. Reread who the plaque says learned from Boudin.",
+        "explanation": "The plaque names Claude Monet as Boudin's student, who followed him in painting outdoors."
+      },
+      "image": "assets/images/art/approaching-storm.jpg",
+      "credit": "Eugène Louis Boudin, Approaching Storm, eighteen sixty-four. Mr. and Mrs. Lewis Larned Coburn Memorial Collection. Art Institute of Chicago, CC0 public domain."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Hexhibit</title>
+<link rel="icon" href="assets/images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://use.typekit.net/xwz5atb.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/teacher.css">
+</head>
+<body class="teacher">
+<header class="top">
+  <a class="brand" href="./" aria-label="Hexhibit home">
+    <img class="mark" src="assets/images/favicon.png" alt="">
+    <img class="wordmark" src="assets/images/hexhibit-logo.png" alt="Hexhibit">
+  </a>
+</header>
+<main class="t-main">
+  <section class="t-card">
+    <h1 id="t-title"></h1>
+    <p class="t-intro" id="t-intro"></p>
+    <form id="t-form" novalidate autocomplete="off">
+      <div class="t-field">
+        <label for="t-prompt" id="t-prompt-label"></label>
+        <p class="t-hint" id="t-prompt-hint"></p>
+        <textarea id="t-prompt" name="themePrompt" rows="5" aria-describedby="t-prompt-hint t-counter"></textarea>
+        <p class="t-counter" id="t-counter"></p>
+        <details class="t-collection" id="t-collection" hidden><summary></summary></details>
+      </div>
+      <div class="t-field">
+        <label for="t-passphrase" id="t-passphrase-label"></label>
+        <p class="t-hint" id="t-passphrase-hint"></p>
+        <input id="t-passphrase" name="passphrase" type="password" autocomplete="off" aria-describedby="t-passphrase-hint">
+      </div>
+      <button class="btn t-submit" id="t-submit" type="submit"></button>
+    </form>
+    <p class="t-status" id="t-status" role="status" aria-live="polite"></p>
+    <div class="t-progress" id="t-progress" hidden>
+      <div class="t-bar" id="t-bar" aria-hidden="true"><span></span></div>
+      <p class="t-progress-text" id="t-progress-text"></p>
+    </div>
+    <div class="t-result" id="t-result"></div>
+  </section>
+</main>
+<script type="module" src="assets/js/teacher.js"></script>
+</body>
+</html>

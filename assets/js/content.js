@@ -195,6 +195,7 @@ export function resolveExhibitionPath(search, baseHref) {
     const value = params.get("exhibition");
     if (value === "") return { ok: false, reason: "empty value" };
     if (UNSAFE_CHARS.test(value)) return { ok: false, reason: "control character or whitespace" };
+    if (value.startsWith("/")) return { ok: false, reason: "absolute path" };
     if (value.startsWith("//")) return { ok: false, reason: "protocol-relative URL" };
     if (value.includes("\\")) return { ok: false, reason: "backslash" };
     if (value.includes("%")) return { ok: false, reason: "percent-encoding" };

@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Fetch public-domain paintings from the Art Institute of Chicago Open Access API.
 // Zero dependencies (Node 18+). Usage:
-//   node scripts/fetch-artworks.mjs [term ...]
+//   node scripts/fetch-artworks.mjs [term ...] [--count N]   search by theme words
+//   node scripts/fetch-artworks.mjs --id 27764 --id 4796     fetch specific artworks
 // Downloads 6 paintings into assets/images/art/ (the only folder the schema allows)
 // and prints verified metadata as JSON, ready to merge into content/default-exhibition.json.
 // Curator fields (curatorNote, lesson, puzzle) and gradient colors are placeholders
@@ -87,14 +88,50 @@ function toEntry(a, fileName) {
   };
 }
 
+/** Splits argv into search terms, explicit AIC artwork ids (--id N) and a target count (--count N). */
+function parseArgs(argv) {
+  const terms = [];
+  const ids = [];
+  let count = WANTED;
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === "--id") ids.push(Number(argv[++i]));
+    else if (argv[i] === "--count") count = Number(argv[++i]);
+    else terms.push(argv[i]);
+  }
+  if (ids.some((n) => !Number.isInteger(n) || n <= 0)) throw new Error("--id needs a positive integer");
+  if (!Number.isInteger(count) || count < 1 || count > 20) throw new Error("--count needs an integer from 1 to 20");
+  return { terms: terms.length ? terms : DEFAULT_TERMS, ids, count };
+}
+
 async function main() {
-  const terms = process.argv.length > 2 ? process.argv.slice(2) : DEFAULT_TERMS;
+  const { terms, ids, count } = parseArgs(process.argv.slice(2));
   await mkdir(OUT_DIR, { recursive: true });
   const picked = new Map(); // artwork id -> entry
   const usedSlugs = new Set();
 
+  // Explicit ids skip the search: the curator names the works, the script verifies and downloads them.
+  for (const aicId of ids) {
+    try {
+      const verified = await verify({ id: aicId });
+      if (!verified) {
+        log(`  skipped ${aicId}: not a public-domain painting with an image`);
+        continue;
+      }
+      const id = slug(verified.title);
+      const fileName = `${id}.jpg`;
+      const bytes = (await exists(OUT_DIR + fileName)) ? 0 : await download(verified.image_id, OUT_DIR + fileName);
+      log(`  saved ${fileName} (${bytes ? `${bytes} bytes` : "already present"})`);
+      usedSlugs.add(id);
+      picked.set(aicId, toEntry(verified, fileName));
+    } catch (e) {
+      log(`  skipped ${aicId}: ${e.message}`);
+    }
+  }
+  const wanted = ids.length ? ids.length : count;
+  if (ids.length) terms.length = 0;
+
   for (const term of terms) {
-    if (picked.size >= WANTED) break;
+    if (picked.size >= wanted) break;
     log(`Searching "${term}"...`);
     let results;
     try {
@@ -122,8 +159,8 @@ async function main() {
     }
   }
 
-  if (picked.size < WANTED) {
-    log(`Only found ${picked.size} of ${WANTED}. Pass more search terms as arguments.`);
+  if (picked.size < wanted) {
+    log(`Only found ${picked.size} of ${wanted}.${ids.length ? "" : " Pass more search terms as arguments."}`);
     process.exitCode = 1;
   }
   console.log(JSON.stringify([...picked.values()], null, 2));
