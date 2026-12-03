@@ -98,6 +98,17 @@
     --gap: .06
 }
 
+#nl-badge,
+button#nl-badge {
+    display: none;
+}
+
+p#fb {
+    font-size: 1rem;
+    margin: 20px auto;
+}
+
+
 /* ---- Floor, ceiling ------------------------------------------------------
    Each plane is centred on its own origin, so rotateX(90deg) lays it flat at its vertical
    centre. translateZ (applied after the rotation) slides it along the depth axis so it runs from

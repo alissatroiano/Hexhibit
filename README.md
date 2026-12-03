@@ -1,8 +1,8 @@
 # Hexhibit
 Hexhibit is a haunted art-history mystery that builds visual literacy. It was built for Kiroween 2026 (Costume Contest category). It is made for art-history learners (AP Art History, intro college) and curious museum visitors.
 People give a masterpiece about 20 seconds. Smith & Smith (2001) measured a mean of 27.2 seconds and a median of 17 seconds at the Met. Smith, Smith & Tinio (2017) measured a median of 21 seconds at the Art Institute of Chicago.
-Hexhibit slows that down. By day (Daylight mode) the player walks a 3D gallery corridor, inspects artworks and reads the plaques at their own pace. After dark (After-Hours mode) the same room is sealed, and each painting opens a puzzle built from the details on its plaque. Each solved puzzle reveals one digit of the door code, and the code is new for every game. Enter the code to escape, then optionally return to the gallery. In Daylight mode the exit door stays closed, and its message (the `exitClosed` key under `messages`) tells the player to study the paintings first.
-Everything runs in the browser from static files. There are no accounts, no backend, no tracking and no build step. The corridor uses CSS 3D transforms.
+Hexhibit slows that down. By day (Daylight mode) the player explores an isometric gallery, inspects artworks and reads the plaques at their own pace. After dark (After-Hours mode) the same room is sealed, and each painting opens a puzzle built from the details on its plaque. Each solved puzzle reveals one digit of the door code, and the code is new for every game. Enter the code to escape, then optionally return to the gallery. In Daylight mode the exit door stays closed, and its message (the `exitClosed` key under `messages`) tells the player to study the paintings first.
+Everything runs in the browser from static files. There are no accounts, no backend, no tracking and no build step. The gallery and the corridor both use CSS 3D transforms.
 
 ## Two visual architectures
 
@@ -52,7 +52,7 @@ npm install
 node --test
 ```
 
-`npm test` runs the same command. The tests cover the pure logic modules (exhibition validation, riddle answer normalization, state transitions and the door code generator) and run in Node without a browser.
+`npm test` runs the same command. The tests cover the pure logic modules (exhibition validation, exhibition files, riddle answer normalization, state transitions, the door code generator and the haunt treatments) and run in Node without a browser.
 
 `fast-check` is a dev-only dependency used by the property-based tests. The browser app never loads it, and `node_modules` is not needed to run the app.
 
@@ -63,6 +63,7 @@ index.html                    # landing page (intro video, "Enter Hexhibit")
 play.html                     # the game page
 assets/
   css/style.css               # game design tokens and styles
+  css/gallery.css             # Daylight Gallery styles
   css/landing.css             # landing page styles
   images/hexhibit-logo.png    # wordmark
   images/favicon.png          # skull icon
@@ -72,21 +73,26 @@ assets/
     main.js                   # game boot and wiring
     state.js                  # game state and transitions
     random.js                 # door code generator
-    corridor.js               # 3D corridor, camera, stops
+    corridor.js               # After-Hours 3D corridor, camera, stops
+    gallery.js                # Daylight Gallery: isometric corner gallery
+    flashlight.js             # pointer-tracked flashlight beam
+    haunt.js                  # runtime haunted treatments for paintings
+    session.js                # sessionStorage lock-in
+    image.js                  # image-then-gradient rule and path checks
+    help.js                   # header and Help wiring, Abandon escape
+    back-guard.js             # browser Back button guard
     modal.js                  # dialogs
     content.js                # exhibition loading and validation
     puzzles/
       index.js                # puzzle registry
       riddle.js               # riddle puzzle
       choice.js               # multiple choice puzzle
-advanced/landing.html         # separate advanced landing page
 content/
   default-exhibition.json     # the built-in lesson
+  pop-exhibition.json         # second sample exhibition
   exhibition.schema.json      # documented exhibition schema
 test/
-  smoke.test.js               # smoke tests
-  random.test.js              # door code generator tests
-  state.test.js               # game state tests
+  *.test.js                   # content, exhibition files, haunt, hygiene, properties, random, smoke, state
   helpers/                    # shared test sources and generators
 package.json                  # test script and dev dependency
 scripts/fetch-artworks.mjs    # downloads public-domain paintings and prints their metadata
@@ -231,7 +237,7 @@ Ideas from earlier plans that are not current scope: classroom use (for example 
 
 - The `museum-curator` custom agent, the exhibition validation hook and the fetch MCP server turn exhibition writing into a checked workflow. See [Curate with the museum-curator agent](#curate-with-the-museum-curator-agent).
 - Steering files in `.kiro/steering/` set the product goals, the tech rules (plain HTML, CSS and ES modules, no framework or build step), the repository structure and the design system. Every change followed them.
-- Specs in `.kiro/specs/` hold the requirements, design and task list for the playable loop. Work proceeded task by task from the spec, and the tests check the pure logic against its acceptance criteria.
+- Specs in `.kiro/specs/` hold the requirements, design and task list for the playable loop (`mvp-playable-loop`), the per-game door code (`per-game-door-code`), the two visual architectures (`dual-mode-visual-architecture`) and the landing-page video mute (`landing-page-video-mute`), plus a bugfix spec for a flashlight property-test failure. Work proceeded task by task from the spec, and the tests check the pure logic against its acceptance criteria.
 - The `dual-mode-visual-architecture` spec (`.kiro/specs/dual-mode-visual-architecture/`) drove the split into the Daylight gallery and the After-Hours corridor, the flashlight and its keyboard alternative, the `sessionStorage` lock-in, the optional artwork image fields with the credit rule, and the `?mode=afterhours` judge link. Its requirements, design and tasks were implemented task by task, with property-based tests for the pure logic.
 
 ## License

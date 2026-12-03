@@ -151,7 +151,10 @@ function render() {
     P.forEach((p, i) => { const d = revealedDigit(S, i), e = document.createElement("span"); e.className = "slot" + (d !== null ? " on" : ""); e.textContent = d ?? "•"; s.append(e) });
     s.style.display = dk ? "" : "none";
     $("prog").textContent = dk ? `${S.solved.size}/${n} solved` : `${S.viewed.size}/${n} artworks viewed`;
-    const open = ph === "escaped"; corridor.setLockLabel(open ? EX.ui.unlockedLabel : EX.ui.lockedLabel); corridor.setDoorOpenable(open)
+    const open = ph === "escaped";
+    // Once escaped, the static "Locked in" label gives way to a way back to the gallery (the dialog's "Stay a moment" can dismiss the offer).
+        const back = open && !busy; $("locked-in").hidden = back; $("return-gallery").hidden = !back;
+    corridor.setLockLabel(open ? EX.ui.unlockedLabel : EX.ui.lockedLabel); corridor.setDoorOpenable(open)
 }
 // ---- Back-button guard and bfcache restore: After-Hours is one-way until the player escapes ----
 const inAfterHours = () => !!S && (S.phase === "escape" || S.phase === "solved");
@@ -216,6 +219,7 @@ function confirmEscape() {
 }
 // Instant walk back: the world is re-rendered in the light theme, so easing across the corridor would show a lit, empty hall mid-flight.
 function home() { closeDialog(); clearSavedGame(); returnToGallery(S); makeGallery(); corridor.reset(); corridor.goToEntrance(); render() }
+$("return-gallery").addEventListener("click", () => { if (S && S.phase === "escaped") home() });
 // Escaped dialog, shared by the escape sequence and the unlocked door. "Stay a moment" leaves the phase escaped.
 function showEscaped(text) {
     mode = "escaped"; show("You escaped!", "Hexhibit — Escape complete", text, "Return to the gallery, or stay a moment in the corridor.", null, null, [{ label: "Return to the gallery", onClick: home }, { label: "Stay a moment", ghost: true, onClick: closeDialog }])

@@ -1,4 +1,4 @@
-import fc from "fast-check";
+﻿import fc from "fast-check";
 
 // Code length: the number of artworks.
 export const n = fc.integer({ min: 3, max: 6 });
@@ -202,3 +202,4 @@ export const uiSubsetArb = fc
   .chain((keys) =>
     fc.record(Object.fromEntries(keys.map((k) => [k, text])))
   );
+

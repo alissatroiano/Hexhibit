@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -7,10 +7,11 @@
   <link rel="icon" href="assets/images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://use.typekit.net/xwz5atb.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
   <link rel="stylesheet" href="assets/css/landing.css">
-  <!-- <link rel="stylesheet" href="style.css"> -->
   <title>Hexhibit</title>
   <script>
     // An active After-Hours session must not be abandoned by Back: send the player straight back to play.html.
@@ -42,30 +43,10 @@
 </head>
 
 <body>
-
-
   <header class="nav">
-    <a class="logo" href="#">Hex<strong>hibit</strong></a>
+    <p class="logo">Hexhibit</p>
     <nav class="links">
     </nav>
-    <div class="nav-r">
-      <a class="instructions" href="#"><label for="modal-toggle" class="open-btn">How to Play </label></a>
-
-      <input type="checkbox" id="modal-toggle" class="modal-toggle" hidden>
-
-      <div class="modal-backdrop">
-        <div class="modal-box">
-          <label for="modal-toggle" class="close-btn" aria-label="Close modal">&times;</label>
-          <h2>Hexhibit</h2>
-          <p>Hexhibit is an interactive, zero-dependency 3D web application designed for educators, students, and team
-            facilitators. By day (Light Mode), it is a bright, peaceful art museum where visitors walk the corridor and
-            study curated artworks. Flip the After-Hours (Dark Mode) switch, and the entire 3D gallery puts on a haunted
-            costume—transforming into a locked Escape Room where every painting hides an interactive puzzle needed to
-            shatter the chains sealing the exit door.
-          </p>
-        </div>
-      </div>
-    </div>
   </header>
 
   <section class="jumbotron">
@@ -73,14 +54,40 @@
       <h1 class="headline">
         <span class="line">
           <span class="hex">
-            Hex</span>
-          <em>hibit</em>
-        </span>
+            <em>HEX</em></span>
+          <span class="hexhibit-text">hibit
+          </span>
       </h1>
       <h2 class="subtitle">Art Gallery Escape Room</h2>
     </div>
     <div class="row">
-      <a href="play.html" class="cta-btn">Enter Hexhibit ></a>
+      <a href="play.html" class="cta-btn">Enter <i class="fas fa-chevron-right"></i></a>
+      
+      <a class="instructions">
+        <label for="modal-toggle" class="open-btn" tabindex="0">About
+      <i class="fa-solid fa-circle-info"></i>
+      </label></a>
+
+      <input type="checkbox" id="modal-toggle" class="modal-toggle" hidden>
+
+      <div class="modal-backdrop">
+        <div class="modal-box">
+          <label for="modal-toggle" class="close-btn" tabindex="0"><span aria-hidden="true">&times;</span><span
+              class="visually-hidden">Close modal</span></label>
+          <h2 class="modal-title">Hexhibit</h2>
+          <div class="modal-body-text">
+          <p>Hexhibit is an interactive, zero-dependency 3D web application designed for educators, students, and team
+            facilitators. By day (Light Mode), it is a bright, peaceful art museum where visitors walk the corridor and
+            study curated artworks. Flip the After-Hours (Dark Mode) switch, and the entire 3D gallery puts on a haunted
+            costumeâ€”transforming into a locked Escape Room where every painting hides an interactive puzzle needed to
+            shatter the chains sealing the exit door.
+          </p>
+          </div>
+        </div>
+      </div>
+
+
+      </a>
     </div>
   </section>
 
@@ -97,4 +104,5 @@
   <script type="module" src="assets/js/landing.js"></script>
 
 </body>
+
 </html>
