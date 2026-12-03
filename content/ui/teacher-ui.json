@@ -33,7 +33,7 @@
     "categories": {
       "timedOut": "The room took too long to build. Please try again, or open the default room.",
       "cancelled": "The room request was cancelled. You can start a new request at any time.",
-      "generationFailed": "The room could not be built from that theme. Try rewording the theme and create the room again."
+      "generationFailed": "The room could not be created. Please try again, or open the default room."
     }
   },
   "links": {

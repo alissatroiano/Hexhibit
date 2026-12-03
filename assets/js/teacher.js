@@ -188,7 +188,7 @@ export const FALLBACK_STRINGS = Object.freeze({
     categories: {
       timedOut: "The room took too long to build. Please try again.",
       cancelled: "The room request was cancelled.",
-      generationFailed: "The room could not be built from that theme. Try rewording it.",
+      generationFailed: "The room could not be created. Please try again, or open the default room.",
     },
   },
   links: { openRoom: "Open your room", openDefaultRoom: "Open the default room" },

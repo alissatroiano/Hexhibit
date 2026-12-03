@@ -71,42 +71,6 @@
       "needsDetails": false
     },
     {
-      "id": "juanlegua",
-      "title": "Juan Legua",
-      "artist": "Juan Gris",
-      "year": "1911",
-      "medium": "Oil on canvas",
-      "holding": null,
-      "credit": "Juan Gris, Juan Legua, 1911. Public domain. Image: The Metropolitan Museum of Art, CC0, via Wikimedia Commons.",
-      "image": "assets/images/art/juanlegua-day.jpg",
-      "hauntedImage": null,
-      "tags": [
-        "cubism",
-        "spanish",
-        "portrait",
-        "pipe"
-      ],
-      "notes": "A male sitter smoking a pipe; one of Gris's earliest works.",
-      "needsDetails": false
-    },
-    {
-      "id": "monalisa",
-      "title": "Mona Lisa (La Gioconda)",
-      "artist": "Leonardo da Vinci",
-      "year": "c. 1503-1519",
-      "medium": "Oil on poplar panel",
-      "holding": "Musée du Louvre, Paris",
-      "credit": "Leonardo da Vinci, Mona Lisa (La Gioconda), c. 1503-1519. Musée du Louvre, Paris. Public domain. Image: Wikimedia Commons (C2RMF), public domain.",
-      "image": "assets/images/art/monalisa-day.jpg",
-      "hauntedImage": null,
-      "tags": [
-        "renaissance",
-        "italian",
-        "portrait"
-      ],
-      "needsDetails": false
-    },
-    {
       "id": "moonrise",
       "title": "Moonrise",
       "artist": null,
@@ -140,43 +104,6 @@
         "candles"
       ],
       "needsDetails": false
-    },
-    {
-      "id": "portraitofgirl",
-      "title": "Girl in White",
-      "artist": "Vincent van Gogh",
-      "year": "1890",
-      "medium": null,
-      "holding": null,
-      "credit": "Vincent van Gogh, Girl in White, 1890. Public domain. Image: National Gallery of Art, Washington, CC0, via Wikimedia Commons.",
-      "image": "assets/images/art/portraitofgirl-day.jpg",
-      "hauntedImage": null,
-      "tags": [
-        "post-impressionism",
-        "portrait",
-        "dutch"
-      ],
-      "notes": "Shown from the knees up, a pale-skinned woman wearing a floppy hat.",
-      "needsDetails": true
-    },
-    {
-      "id": "portraitofpostman",
-      "title": "Portrait of the Postman Joseph Roulin",
-      "artist": "Vincent van Gogh",
-      "year": "1888-1889",
-      "medium": null,
-      "holding": null,
-      "credit": "Vincent van Gogh, Portrait of the Postman Joseph Roulin, 1888-1889. Public domain. Image: Museum of Fine Arts, Boston, via Wikimedia Commons, public domain.",
-      "image": "assets/images/art/portraitofpostman-day.jpg",
-      "hauntedImage": null,
-      "tags": [
-        "post-impressionism",
-        "portrait",
-        "dutch",
-        "arles"
-      ],
-      "notes": "One of Van Gogh's portraits of Joseph Roulin (1841-1903), a postal worker in Arles and one of his closest friends. Exact version not yet recorded.",
-      "needsDetails": true
     },
     {
       "id": "seduction-scene-on-a-terrace-by-moonlight",
@@ -215,27 +142,6 @@
       "needsDetails": false
     },
     {
-      "id": "starrynight",
-      "title": "The Starry Night",
-      "artist": "Vincent van Gogh",
-      "year": "June 1889",
-      "medium": "Oil on canvas",
-      "holding": "Museum of Modern Art, New York",
-      "credit": "Vincent van Gogh, The Starry Night, June 1889. Museum of Modern Art, New York. Public domain. Image: Google Art Project via Wikimedia Commons, public domain.",
-      "image": "assets/images/art/starrynight-day.jpg",
-      "hauntedImage": null,
-      "tags": [
-        "nineteenth-century",
-        "post-impressionism",
-        "night",
-        "sky",
-        "stars",
-        "landscape",
-        "dutch"
-      ],
-      "needsDetails": false
-    },
-    {
       "id": "the-girl-by-the-window",
       "title": "The Girl by the Window",
       "artist": "Edvard Munch",
@@ -252,25 +158,6 @@
         "interior",
         "window"
       ],
-      "needsDetails": false
-    },
-    {
-      "id": "vangoghselfportrait",
-      "title": "Self-Portrait",
-      "artist": "Vincent van Gogh",
-      "year": "September 1889",
-      "medium": "Oil on canvas",
-      "holding": "Musée d'Orsay, Paris",
-      "credit": "Vincent van Gogh, Self-Portrait, September 1889. Musée d'Orsay, Paris. Public domain. Image: Google Art Project via Wikimedia Commons, public domain.",
-      "image": "assets/images/art/vangoghselfportrait-day.jpg",
-      "hauntedImage": null,
-      "tags": [
-        "post-impressionism",
-        "portrait",
-        "self-portrait",
-        "dutch"
-      ],
-      "notes": "Possibly his last self-portrait, painted shortly before he left Saint-Rémy-de-Provence.",
       "needsDetails": false
     },
     {
