@@ -54,6 +54,7 @@
     --void-ink: #ff5a5f
 }
 
+#nl-badge,
 button#nl-badge {
     display: none;
 }
