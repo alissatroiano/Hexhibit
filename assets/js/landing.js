@@ -70,3 +70,18 @@ export function initLandingIntro(doc = document) {
 if (typeof document !== "undefined") {
   initLandingIntro();
 }
+
+// The modal triggers are <label>s for a hidden checkbox, so Enter and Space must activate them by keyboard.
+export function initModalKeys(doc = document) {
+  for (const label of doc.querySelectorAll('label[tabindex][for]')) {
+    label.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        label.click();
+      }
+    });
+  }
+}
+if (typeof document !== "undefined") {
+  initModalKeys();
+}

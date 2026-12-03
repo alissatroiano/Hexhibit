@@ -50,13 +50,13 @@
     <nav class="links">
     </nav>
     <div class="nav-r">
-      <a class="instructions" href="#"><label for="modal-toggle" class="open-btn">How to Play </label></a>
+      <span class="instructions"><label for="modal-toggle" class="open-btn" tabindex="0">How to Play </label></span>
 
       <input type="checkbox" id="modal-toggle" class="modal-toggle" hidden>
 
       <div class="modal-backdrop">
         <div class="modal-box">
-          <label for="modal-toggle" class="close-btn" aria-label="Close modal">&times;</label>
+          <label for="modal-toggle" class="close-btn" tabindex="0"><span aria-hidden="true">&times;</span><span class="visually-hidden">Close modal</span></label>
           <h2>Hexhibit</h2>
           <p>Hexhibit is an interactive, zero-dependency 3D web application designed for educators, students, and team
             facilitators. By day (Light Mode), it is a bright, peaceful art museum where visitors walk the corridor and

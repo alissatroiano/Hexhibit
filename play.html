@@ -29,7 +29,7 @@
     <button class="navbtn" id="help-light" type="button" data-open="welcome">Help</button>
     <button class="navbtn" id="help-dark" type="button" popovertarget="guide-help">Help</button>
   </nav>
-  <div class="status"><span id="prog"></span><div class="slots" id="slots" aria-label="Door code"></div></div>
+  <div class="status"><span id="prog"></span><div class="slots" id="slots" role="group" aria-label="Door code"></div></div>
 </header>
 <section id="daylight-gallery" aria-label="Daylight gallery">
   <div id="gallery-scene-mount"></div>
@@ -71,7 +71,7 @@
 </dialog>
 
 <!-- After-Hours "How it works" panel. Native popover: Esc and click-outside close it. Abandon is wired in help.js. -->
-<div class="guide" id="guide-help" popover aria-labelledby="guide-help-title">
+<div class="guide" id="guide-help" popover role="dialog" aria-labelledby="guide-help-title">
   <button class="x" type="button" popovertarget="guide-help" popovertargetaction="hide" aria-label="Close help" autofocus>&times;</button>
   <h2 id="guide-help-title">How it works</h2>
   <ul class="guide-list">
