@@ -1561,6 +1561,11 @@ body:has(#daylight-gallery:not([hidden])) .bar {
     display: none
 }
 
+#locked-in[hidden],
+#return-gallery[hidden] {
+    display: none
+}
+
 .navbtn#help-light,
 .navbtn#help-dark {
     border-color: var(--ink)

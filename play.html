@@ -26,6 +26,8 @@
   <nav class="topnav" aria-label="Game help">
     <!-- Daylight: Help reopens the welcome dialog (help.js). After-Hours: a static label, then Help opens the "How it works" panel. -->
     <span class="navstatic" id="locked-in">Locked in</span>
+    <!-- Shown instead of "Locked in" once the player has escaped, so "Stay a moment" never strands them in the corridor. -->
+    <button class="navbtn" id="return-gallery" type="button" hidden>Return to gallery</button>
     <button class="navbtn" id="help-light" type="button" data-open="welcome">Help</button>
     <button class="navbtn" id="help-dark" type="button" popovertarget="guide-help">Help</button>
   </nav>
