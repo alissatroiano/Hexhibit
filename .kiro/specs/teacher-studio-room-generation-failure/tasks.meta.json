@@ -1,5 +1,11 @@
 {
-  "pbtResults": {},
+  "pbtResults": {
+    "1. Write bug condition exploration test": {
+      "status": "failed",
+      "failingExample": "Catalog subset [vangoghselfportrait, apples]: missing assets/images/art/vangoghselfportrait-day.jpg; mx512cyu-1lroi6zcgpc50.json failed shared checks; flashlight property counterexample [{\"toString\":\"\"},1] -> TypeError: Cannot convert object to primitive value",
+      "lastRunTimestamp": 1796274592397
+    }
+  },
   "executionHistory": {
     "1. Write bug condition exploration test": [
       {
@@ -11,6 +17,11 @@
         "executionId": "c9b4a007-f151-4fc1-8549-1aff863ad1a0",
         "chatSessionId": "sess_3964198a-a158-4d01-b9c2-3f6be21c6c88",
         "timestamp": 1796274500988
+      },
+      {
+        "executionId": "c9b4a007-f151-4fc1-8549-1aff863ad1a0",
+        "chatSessionId": "sess_3964198a-a158-4d01-b9c2-3f6be21c6c88",
+        "timestamp": 1796274600360
       }
     ],
     "2. Write preservation property tests (BEFORE implementing fix)": [
@@ -18,6 +29,11 @@
         "executionId": "c9b4a007-f151-4fc1-8549-1aff863ad1a0",
         "chatSessionId": "sess_3964198a-a158-4d01-b9c2-3f6be21c6c88",
         "timestamp": 1796274497250
+      },
+      {
+        "executionId": "c9b4a007-f151-4fc1-8549-1aff863ad1a0",
+        "chatSessionId": "sess_3964198a-a158-4d01-b9c2-3f6be21c6c88",
+        "timestamp": 1796274602145
       }
     ],
     "3.1 Remove stale catalog entries": [

@@ -1,6 +1,6 @@
 # Implementation Plan
 
-- [-] 1. Write bug condition exploration test
+- [x] 1. Write bug condition exploration test
   - **Property 1: Bug Condition** - Repository suite blocks room publishing
   - **CRITICAL**: This test MUST FAIL on unfixed code - failure confirms the bug exists
   - **DO NOT attempt to fix the test or the code when it fails**
@@ -15,7 +15,7 @@
   - Document counterexamples: `missing assets/images/art/juanlegua-day.jpg` (and `monalisa`, `portraitofgirl`, `portraitofpostman`, `starrynight`, `vangoghselfportrait`), `content/generated/mx512cyu-1lroi6zcgpc50.json` referencing missing images, and `[{"toString":""},1]` throwing `TypeError: Cannot convert object to primitive value` at `test/properties.test.js` line 444
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5_
 
-- [~] 2. Write preservation property tests (BEFORE implementing fix)
+- [-] 2. Write preservation property tests (BEFORE implementing fix)
   - **Property 2: Preservation** - Behavior outside the bug condition is unchanged
   - **IMPORTANT**: Follow observation-first methodology
   - Observe on UNFIXED code: `failureCategoryFor("timed_out")` returns `timed-out`, `failureCategoryFor("cancelled")` returns `cancelled`, and every other conclusion returns one of the three known categories
