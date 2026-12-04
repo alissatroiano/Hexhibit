@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-﻿// Property-based tests for pure modules that had no property coverage:
-=======
 // Property-based tests for pure modules that had no property coverage:
->>>>>>> 3488efc4b5df9ba21b5a0289dc7aeed18517e9f2
 // image paths, exhibition paths, saved games, puzzles, content validation,
 // gateway helpers and the haunt lighting math.
 import { test } from "node:test";
@@ -20,8 +16,6 @@ import * as riddle from "../assets/js/puzzles/riddle.js";
 import * as choice from "../assets/js/puzzles/choice.js";
 import { registry, getHandler, hasType } from "../assets/js/puzzles/index.js";
 import { beamLight, parseBeamCoord, treatmentFor, TREATMENTS, LIT_INNER, LIT_OUTER } from "../assets/js/haunt.js";
-<<<<<<< HEAD
-=======
 import { generateJobId, decodeJobIdTime, resolveMissingRun, QUEUED_WINDOW_MS, CLOCK_SKEW_MS, MIN_JOB_TIME_MS, MAX_JOB_TIME_MS } from "../netlify/functions/lib/jobid.js";
 import { validateThemePrompt, validateJobId, resolveHourlyCap, THEME_PROMPT_MAX } from "../netlify/functions/lib/validate.js";
 import { buildInstructionTemplate, extractThemePrompt } from "../netlify/functions/lib/template.js";
@@ -29,7 +23,6 @@ import { mapRunToJobStatus, buildPublicUrl, resolvePublicBaseUrl, failureCategor
 import { generatedExhibitionPath } from "../netlify/functions/lib/paths.js";
 import { passphrasesMatch } from "../netlify/functions/lib/auth.js";
 import { isAllowedOrigin, readGithubConfig } from "../netlify/functions/lib/config.js";
->>>>>>> 3488efc4b5df9ba21b5a0289dc7aeed18517e9f2
 
 const RUNS = { numRuns: 400 };
 const BASE = "https://hexhibit.test/play.html";
@@ -483,8 +476,6 @@ test("treatmentFor always returns a known treatment and cycles with period TREAT
   assert.ok(LIT_INNER < LIT_OUTER);
 });
 
-<<<<<<< HEAD
-=======
 // ---------------------------------------------------------- gateway helpers
 const bytes = fc.uint8Array({ minLength: 0, maxLength: 16 });
 const goodTime = fc.integer({ min: MIN_JOB_TIME_MS, max: MAX_JOB_TIME_MS });
@@ -682,4 +673,3 @@ test("readGithubConfig needs token, owner and repo and trims them", () => {
     RUNS
   );
 });
->>>>>>> 3488efc4b5df9ba21b5a0289dc7aeed18517e9f2

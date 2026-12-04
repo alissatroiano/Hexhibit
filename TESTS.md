@@ -2,7 +2,7 @@
 
 Run everything with `npm install` then `npm test` (this is `node --test`). Property-based tests use [fast-check](https://github.com/dubzzz/fast-check), a dev-only dependency that the browser app never loads. All tests run in Node with no browser and no network.
 
-**Latest full run: 138 tests, 138 passed, 0 failed, about 17 seconds.**
+**Latest full run: 152 tests, 152 passed, 0 failed, about 16 seconds.**
 
 This file lists the suite as it exists in `test/`. The run history in the last section covers only what was recorded in the Kiro session that added the property tests. It is not a log of every earlier run.
 

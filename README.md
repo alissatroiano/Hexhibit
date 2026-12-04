@@ -2,11 +2,14 @@
 
 ![Alt text](assets/images/favicon.png) ![Alt text](assets/images/hexhibit-logo.png)
 
+Live: [GitHub Pages](https://alissatroiano.github.io/Hexhibit/) | Judge demo: [After-Hours directly](https://alissatroiano.github.io/Hexhibit/play.html?mode=afterhours)
+
+
 Hexhibit is a haunted art-history mystery that builds visual literacy. It was built for Kiroween 2026 (Costume Contest category). It is made for art-history learners (AP Art History, intro college) and curious museum visitors.
 People give a masterpiece about 20 seconds. Smith & Smith (2001) measured a mean of 27.2 seconds and a median of 17 seconds at the Met, and [Smith, Smith, & Tinio (2017)](https://doi.org/10.1037/aca0000049) measured a median of 21 seconds at the Art Institute of Chicago. Hexhibit slows that down.
 
 By day (Daylight mode) the player explores an isometric gallery, inspects artworks and reads the plaques at their own pace. After dark (After-Hours mode) the same room is sealed, and each painting opens a puzzle built from the details on its plaque. Each solved puzzle reveals one digit of the door code, and the code is new for every game. Enter the code to escape, then optionally return to the gallery. In Daylight mode the exit door stays closed, and its message (the `exitClosed` key under `messages`) tells the player to study the paintings first.
-Everything runs in the browser from static files. There are no accounts, no backend, no tracking and no build step. The gallery and the corridor both use CSS 3D transforms.
+Everything runs in the browser from static files. There are no accounts, no tracking and no build step, and students never touch a backend. The gallery and the corridor both use CSS 3D transforms.
 
 ## Two visual architectures
 
@@ -345,7 +348,7 @@ The Teacher Room Generator is built (see above). Possible follow-ups: finer-grai
 - The `teacher-room-generator` spec (`.kiro/specs/teacher-room-generator/`) drove the generator. The GitHub workflow runs the `museum-curator-generate` agent through `kiro-cli chat --no-interactive`, so a room is written with no one at the keyboard. That agent can write only `content/generated/`, and the workflow checks that exactly one file changed and that the tests pass before publishing.
 
 ## Credits and outside sources
-Hexhibit has no backend and loads no third-party scripts. These are the outside works and services it uses. Per-artwork credit lines are also stored in the exhibition JSON files and shown on each plaque.
+Students never touch a backend, and Hexhibit loads no third-party scripts. The only outside requests are font stylesheets from Google Fonts (Antonio) and fonts.cdnfonts.com (Phenomena). These are the outside works and services it uses. Per-artwork credit lines are also stored in the exhibition JSON files and shown on each plaque.
 
 ### Logo & Branded Assets
 - Created by Alissa Troiano, the Developer, using [Canva]()

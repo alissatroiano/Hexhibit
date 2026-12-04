@@ -1,4 +1,4 @@
-﻿import fc from "fast-check";
+import fc from "fast-check";
 
 // Code length: the number of artworks.
 export const n = fc.integer({ min: 3, max: 6 });
@@ -203,8 +203,6 @@ export const uiSubsetArb = fc
     fc.record(Object.fromEntries(keys.map((k) => [k, text])))
   );
 
-<<<<<<< HEAD
-=======
 // ---- teacher-room-generator arbitraries ----
 
 // Job_Ids as generateJobId produces them: base36 time, hyphen, base36 random part.
@@ -274,4 +272,3 @@ export const candidateExhibitionArb = validExhibition.chain((ex) =>
       }))
     )
 );
->>>>>>> 3488efc4b5df9ba21b5a0289dc7aeed18517e9f2

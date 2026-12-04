@@ -24,7 +24,7 @@
     --glow: rgba(14, 14, 16, .28);
     --bad: #c4222d;
     --void-ink: #ff5a5f;
-    --font: Futura-PT, system-ui, sans-serif;
+    --font: Phenomena, system-ui, sans-serif;
     --display: Antonio, "Bebas Neue", Impact, "Arial Narrow", sans-serif;
     /* Top-bar offset for full-height layers under the header (Daylight Gallery). Matches the rendered header height (one row; two rows on phones), so the gallery starts right under it. */
     --topbar-h: 3.6rem
@@ -1349,11 +1349,7 @@ body:has(#daylight-gallery:not([hidden])) .bar {
 }
 
 .navbtn:hover {
-<<<<<<< HEAD
     border-color: var(--accent);
-=======
-    border-color: var(--ink)
->>>>>>> 3488efc4b5df9ba21b5a0289dc7aeed18517e9f2
 }
 
 /* The browser sets aria-expanded on popover buttons, so the open panel's button stays filled (text and shape, not color alone). */
@@ -1764,18 +1760,14 @@ body:has(#daylight-gallery:not([hidden])) .bar {
 
 .navbtn#help-light,
 .navbtn#help-dark {
-<<<<<<< HEAD
     border-color: var(--ink);
-    color: rgba(253, 32, 32, 0.902);
+    color: var(--bad);
 }
 
 .navbtn#help-dark:hover {
     background-color: var(--bad);
     border-color: var(--bad);
     color: var(--ceil);
-=======
-    border-color: var(--ink)
->>>>>>> 3488efc4b5df9ba21b5a0289dc7aeed18517e9f2
 }
 
 .guide .btn {
