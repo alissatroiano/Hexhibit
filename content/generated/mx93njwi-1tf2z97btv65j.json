@@ -1,0 +1,119 @@
+{
+  "title": "Night and moonlight scenes",
+  "messages": {
+    "enterEscape": "Closing time, dear guest. The lights go out and the doors seal behind you. A confession from your curator: only three works in our collection truly belong to the night and the moon, so this hall is small, and I have chosen no others to pad it. You start at the entrance, and reloading will not reset you. Shall we begin?",
+    "doorLocked": "The old lock waits, cold and patient. Each moonlit painting keeps one digit of the code. Solve their puzzles and they will give them up.",
+    "doorUnlocked": "Listen. The bolt has slipped free and the door stands open. The corridor remembers you fondly.",
+    "exitClosed": "Not yet, dear guest. The exit stays closed while the gallery is open. Linger with the moonlit paintings. What they teach you now, you will need after dark.",
+    "escaped": "The door swings wide and the cool night air greets you. You looked closely, and the moon was pleased. The corridor will remember you.",
+    "doorNudge": "The lock does not stir. Look again at each digit and the order you placed them in.",
+    "digitsFound": "The night has surrendered {found} of its {total} digits."
+  },
+  "ui": {
+    "escapeCta": "Enter After-Hours Escape →",
+    "afterHoursHint": "The lantern is yours. Move your pointer to steer its beam, or use Tab and the arrow keys to drift between paintings. Press Enter or Space to look closer.",
+    "solvedMarker": "SOLVED",
+    "viewedMarker": "VIEWED",
+    "lockedLabel": "LOCKED",
+    "unlockedLabel": "UNLOCKED",
+    "modeAnnouncement": "After-Hours has begun. The doors are locked, and the moonlit paintings are waiting.",
+    "sessionResumed": "Your escape room session was resumed."
+  },
+  "artworks": [
+    {
+      "id": "moonrise",
+      "title": "Moonrise",
+      "artist": "Not recorded in our catalog",
+      "year": "Not recorded",
+      "medium": "Not recorded",
+      "size": "Not recorded",
+      "curatorNote": "The corridor keeps no name for this painter, and I will not invent one. Look at what the canvas itself shows. A round, orange moon hangs low in a hazy sky, glowing through the mist. A great dark tree rises at the left edge, and a small pale figure walks across the dim field below.",
+      "lesson": "When a plaque is silent, the picture still speaks. Here the artist, date, medium and size are not recorded, so we read only what we can see: an orange moon, a dark tree and a pale walking figure, all softened by mist. The single warm color of the moon is the brightest note in a muted, brown and gray scene.",
+      "colors": [
+        "#7a4a1e",
+        "#0f0a06"
+      ],
+      "alt": "A hazy twilight landscape. A round orange moon hangs low in the sky beside a large dark tree, and a small pale figure walks across a dim field.",
+      "puzzle": {
+        "type": "riddle",
+        "prompt": "What color is the moon that glows through the mist in this painting?",
+        "answers": [
+          "orange",
+          "an orange moon",
+          "orange moon",
+          "the moon is orange",
+          "burnt orange",
+          "amber"
+        ],
+        "hint": "The curator note describes the moon in two words: its shape and its color.",
+        "nudge": "Not quite. Look again at the painting and reread the curator note's first description of the moon.",
+        "explanation": "The moon is a round orange glow, the one warm color in an otherwise muted, misty scene."
+      },
+      "image": "assets/images/art/moonrise.jpg",
+      "credit": "Moonrise. Artist, date, medium and the full credit line are not recorded in the Hexhibit catalog, and the holding museum is not recorded either. Image reused from assets/images/art/moonrise.jpg."
+    },
+    {
+      "id": "seduction-scene-on-a-terrace-by-moonlight",
+      "title": "Seduction Scene on a Terrace by Moonlight",
+      "artist": "Mughal",
+      "year": "18th century",
+      "medium": "Opaque watercolor with gold on paper",
+      "size": "Image: 16.8 × 23.5 cm (6 5/8 × 9 1/4 in.)",
+      "curatorNote": "Lean close. This moonlit terrace is a miniature painting, its image only 16.8 by 23.5 centimeters. The museum catalogues it as Mughal, from India, possibly Murshidabad in West Bengal. The record keeps the painter's name to itself, and so must we.",
+      "lesson": "The plaque names the medium: opaque watercolor with gold on paper. Opaque paint covers the paper beneath it instead of letting it show through, and gold joins the watercolor on the page. The museum dates the work only to the 18th century.",
+      "colors": [
+        "#1f2438",
+        "#0a0b12"
+      ],
+      "alt": "A miniature painting of a terrace at night. Several figures gather around a canopied platform beneath a full moon, framed by a speckled border.",
+      "puzzle": {
+        "type": "choice",
+        "prompt": "Which medium did the painter use for this moonlit terrace?",
+        "options": [
+          "Oil on canvas",
+          "Opaque watercolor with gold on paper",
+          "Charcoal on paper",
+          "Oil on cradled panel"
+        ],
+        "correctIndex": 1,
+        "hint": "The plaque has a medium line, and the lesson opens by naming it.",
+        "nudge": "Not that one. Read the plaque's medium line again, word by word, and compare it with each option.",
+        "explanation": "The museum record lists opaque watercolor with gold on paper for this miniature painting."
+      },
+      "image": "assets/images/art/seduction-scene-on-a-terrace-by-moonlight.jpg",
+      "credit": "Mughal, Seduction Scene on a Terrace by Moonlight, 18th century. Everett and Ann McNear Collection. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/120669"
+    },
+    {
+      "id": "the-girl-by-the-window",
+      "title": "The Girl by the Window",
+      "artist": "Edvard Munch",
+      "year": "1893",
+      "medium": "Oil on canvas",
+      "size": "96.5 × 65.4 cm (38 × 25 3/4 in.)",
+      "curatorNote": "A girl in her nightgown stands before a window in the dead of night and gazes out at the street from her darkened room. Her face stays hidden from us. She draws back a curtain. Look down as well: moonlight lays glowing rectangles across the sharply tilted floor.",
+      "lesson": "Edvard Munch painted this in 1893, the same year as The Scream. Around that time he wrote a manifesto declaring that artists should depict \"living people who breathe and feel, suffer and love.\" Loosely applied brown, blue and violet tones deepen the melancholy of the room.",
+      "colors": [
+        "#3b4a5c",
+        "#121618"
+      ],
+      "alt": "A brown-haired girl in a nightgown stands in a dark room, gazing out a window into a brighter night. Her face is unseen and her hand draws back a pale curtain.",
+      "puzzle": {
+        "type": "riddle",
+        "prompt": "Around the time he painted her, Munch wrote a manifesto. What kind of people did he say artists should depict?",
+        "answers": [
+          "living",
+          "living people",
+          "the living",
+          "living people who breathe and feel",
+          "living people who breathe and feel, suffer and love",
+          "living people who breathe and feel suffer and love"
+        ],
+        "hint": "The lesson quotes him. These people breathe and feel, suffer and love.",
+        "nudge": "Close, but the plaque used Munch's own word. Recall the quotation in the lesson and the one word that describes these people.",
+        "explanation": "Munch's manifesto called for \"living people who breathe and feel, suffer and love\", and this girl at the window is one of them."
+      },
+      "image": "assets/images/art/the-girl-by-the-window.jpg",
+      "credit": "Edvard Munch, The Girl by the Window, 1893. Searle Family Trust and Goldabelle McComb Finn endowments; Charles H. and Mary F. S. Worcester Collection. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/154235"
+    }
+  ]
+}
