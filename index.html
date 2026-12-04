@@ -9,8 +9,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="https://use.typekit.net/xwz5atb.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
   <link rel="stylesheet" href="assets/css/landing.css">
   <title>Hexhibit</title>
   <script>
@@ -47,6 +45,11 @@
     <p class="logo">Hexhibit</p>
     <nav class="links">
     </nav>
+    <div class="nav-r">
+      <a href="teacher.html" class="cta-btn" data-tooltip="Educator Studio (password required)" aria-label="Educator Studio (password required)">
+        <svg class="icon-board" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 4h18v12H3zM12 16v4M8 20h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+      </a>
+    </div>
   </header>
 
   <section class="jumbotron">
@@ -61,11 +64,10 @@
       <h2 class="subtitle">Art Gallery Escape Room</h2>
     </div>
     <div class="row">
-      <a href="play.html" class="cta-btn">Enter <i class="fas fa-chevron-right"></i></a>
+      <a href="play.html" class="cta-btn">Enter &rarr;</a>
       
       <a class="instructions">
         <label for="modal-toggle" class="open-btn" tabindex="0">About
-      <i class="fa-solid fa-circle-info"></i>
       </label></a>
 
       <input type="checkbox" id="modal-toggle" class="modal-toggle" hidden>
@@ -76,7 +78,11 @@
               class="visually-hidden">Close modal</span></label>
           <h2 class="modal-title">Hexhibit</h2>
           <div class="modal-body-text">
-          <p>Hexhibit is a haunted art-history mystery for students, teachers and curious museum visitors. By day, explore a bright gallery and read about each painting at your own pace. When you are ready, enter After-Hours. The gallery goes dark, and you search the corridor with a flashlight. Each painting hides a puzzle based on what you just read. Solve them all to uncover the code that unlocks the exit door. It runs in your browser, with no sign-up.
+          <p>Hexhibit is an interactive, zero-dependency 3D web application designed for educators, students, and team
+            facilitators. By day (Light Mode), it is a bright, peaceful art museum where visitors walk the corridor and
+            study curated artworks. Choose &ldquo;Enter After-Hours Escape&rdquo; and confirm (entry is one-way), and the entire 3D gallery puts on a haunted
+            costume—transforming into a locked Escape Room where every painting hides an interactive puzzle needed to
+            shatter the chains sealing the exit door.
           </p>
           </div>
         </div>

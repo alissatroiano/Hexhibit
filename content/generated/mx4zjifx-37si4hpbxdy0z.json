@@ -1,0 +1,136 @@
+{
+  "title": "Before Pop: Crowds, Commerce and the Everyday",
+  "messages": {
+    "enterEscape": "The gallery lights are fading, dear guest. Pop art loved the ordinary: shoppers, sellers, holiday crowds, a face at a window. These older paintings noticed the same things first, and they remember what you read on their plaques. Shall we step into the dark?",
+    "doorLocked": "The lock waits, patient as a shop sign after closing. Each painting guards one digit of the code. Answer their questions and they will hand them over.",
+    "doorUnlocked": "Hear that? The bolt has slid back. The corridor remembers you, and it is smiling.",
+    "exitClosed": "Not yet, dear guest. The exit stays closed while the gallery is open. Read the plaques slowly. What they tell you now, you will need after dark.",
+    "escaped": "The door swings open onto the evening street, bright with ordinary life. You looked closely, and the paintings let you go. The corridor will remember you.",
+    "doorNudge": "The lock stays still. Check each digit again, and the order you placed them in.",
+    "digitsFound": "The corridor has surrendered {found} of its {total} digits."
+  },
+  "ui": {
+    "solvedMarker": "SOLVED",
+    "viewedMarker": "VIEWED",
+    "lockedLabel": "LOCKED",
+    "unlockedLabel": "UNLOCKED"
+  },
+  "artworks": [
+    {
+      "id": "fishing-boats-with-hucksters-bargaining-for-fish",
+      "title": "Fishing Boats with Hucksters Bargaining for Fish",
+      "artist": "Joseph Mallord William Turner",
+      "year": "eighteen thirty-seven to eighteen thirty-eight",
+      "medium": "Oil on canvas",
+      "size": "One hundred seventy-four point five by two hundred twenty-four point nine centimeters",
+      "curatorNote": "A word before we begin: none of the paintings in this corridor is pop art. Pop art came long after them. But pop art loved buying and selling, and so does this scene. A crowded fishing boat rides rough waves while a smaller boat of hucksters, or peddlers, draws near to bargain for fish to sell back at port. Behind them a steamship chugs along, a sign of the new industrial age.",
+      "lesson": "The English painter J. M. W. Turner made this large canvas in eighteen thirty-seven to eighteen thirty-eight, when he was more and more drawn to atmospheric drama and the effects of light. The sunlit water in front is dotted with thick impasto, paint laid on heavily for depth and texture. He signed it on the white flag high on the fishing boat's mast.",
+      "colors": ["#aabbcc", "#ccddee"],
+      "alt": "A large marine landscape of boats on rough waves beneath storm clouds.",
+      "image": "assets/images/art/fishing-boats-with-hucksters-bargaining-for-fish.jpg",
+      "credit": "Joseph Mallord William Turner, Fishing Boats with Hucksters Bargaining for Fish, eighteen thirty-seven to eighteen thirty-eight. Mr. and Mrs. W. W. Kimball Collection. Art Institute of Chicago, Creative Commons Zero public domain.",
+      "puzzle": {
+        "type": "riddle",
+        "prompt": "The title calls the sellers in the smaller boat hucksters. What plainer word does the plaque give for them?",
+        "answers": [
+          "peddlers",
+          "peddler",
+          "pedlars",
+          "pedlar",
+          "peddlars",
+          "peddlar",
+          "the peddlers",
+          "fish peddlers"
+        ],
+        "hint": "It is an everyday word for someone who travels about selling goods, and it begins with the letter P.",
+        "nudge": "Not quite. The curator note says the hucksters buy fish to sell back at port, and it gives them a second name.",
+        "explanation": "Hucksters are peddlers: they row out to buy the catch and sell it again at port."
+      }
+    },
+    {
+      "id": "approaching-storm",
+      "title": "Approaching Storm",
+      "artist": "Eugène Louis Boudin",
+      "year": "eighteen sixty-four",
+      "medium": "Oil on cradled panel",
+      "size": "Thirty-six point three by fifty-seven point nine centimeters",
+      "curatorNote": "Pop art adored crowds at leisure, and here is a holiday crowd a century early. A storm creeps toward the shore. The holidaymakers wear the same clothes they would wear in the city, and they wait beside huts on wheels. Those huts were portable changing rooms, pulled into the water so bathers could change without fear of being seen.",
+      "lesson": "Eugène Louis Boudin, a painter from Normandy and Claude Monet's teacher, painted this in eighteen sixty-four in oil on a cradled panel. He painted in the open air, a practice Monet followed. Boudin painted many beach scenes at the fashionable resorts of Trouville and Deauville.",
+      "colors": ["#bbccdd", "#eeddbb"],
+      "alt": "A beach as a storm approaches. Women in dresses and children gather beside bathing huts on wheels.",
+      "image": "assets/images/art/approaching-storm.jpg",
+      "credit": "Eugène Louis Boudin, Approaching Storm, eighteen sixty-four. Mr. and Mrs. Lewis Larned Coburn Memorial Collection. Art Institute of Chicago, Creative Commons Zero public domain.",
+      "puzzle": {
+        "type": "choice",
+        "prompt": "Beside what do the holidaymakers gather as the storm approaches?",
+        "options": [
+          "Striped market stalls",
+          "Wooden bathing huts on wheels",
+          "Horse carriages",
+          "Fishing nets hung to dry"
+        ],
+        "correctIndex": 1,
+        "hint": "The plaque explains how bathers on this beach kept their modesty.",
+        "nudge": "Not those. Look for the thing the plaque says was pulled into the water.",
+        "explanation": "The huts on wheels were portable changing rooms, pulled into the water so bathers could change unseen."
+      }
+    },
+    {
+      "id": "the-girl-by-the-window",
+      "title": "The Girl by the Window",
+      "artist": "Edvard Munch",
+      "year": "eighteen ninety-three",
+      "medium": "Oil on canvas",
+      "size": "Ninety-six point five by sixty-five point four centimeters",
+      "curatorNote": "Pop art turned ordinary people into subjects. Munch wanted that too, in his own way. A girl in her nightgown stands in a darkened room and gazes out a window into a brighter night. Her face stays hidden from us. Moonlight lays glowing rectangles across the sharply tilted floor.",
+      "lesson": "Edvard Munch painted this in eighteen ninety-three, the same year as The Scream. Around that time he wrote a manifesto declaring that artists should depict \"living people who breathe and feel, suffer and love.\" Loose browns, blues and greens fill the shadows, while light blues and pink whites pick out the girl and the window.",
+      "colors": ["#aabbdd", "#ddccee"],
+      "alt": "A brown-haired girl in a nightgown stands in a dark room, gazing out a window into a brighter night. Her face is unseen and her hand draws back a pale curtain.",
+      "image": "assets/images/art/the-girl-by-the-window.jpg",
+      "credit": "Edvard Munch, The Girl by the Window, eighteen ninety-three. Searle Family Trust and Goldabelle McComb Finn endowments; Charles H. and Mary F. S. Worcester Collection. Art Institute of Chicago, Creative Commons Zero public domain.",
+      "puzzle": {
+        "type": "riddle",
+        "prompt": "In his manifesto, what kind of people did Munch say artists should depict?",
+        "answers": [
+          "living",
+          "living people",
+          "the living",
+          "living people who breathe and feel",
+          "living people who breathe and feel, suffer and love",
+          "living people who breathe and feel suffer and love"
+        ],
+        "hint": "The lesson quotes him. These people breathe and feel, suffer and love.",
+        "nudge": "Close, but the plaque used Munch's own word. Recall the quotation in the lesson and the one word that describes these people.",
+        "explanation": "Munch's manifesto called for \"living people who breathe and feel, suffer and love\", and this girl at the window is one of them."
+      }
+    },
+    {
+      "id": "seduction-scene-on-a-terrace-by-moonlight",
+      "title": "Seduction Scene on a Terrace by Moonlight",
+      "artist": "Mughal",
+      "year": "Eighteenth century",
+      "medium": "Opaque watercolor with gold on paper",
+      "size": "Image: sixteen point eight by twenty-three point five centimeters",
+      "curatorNote": "Pop art loved flat, bright color that covers the surface. Lean close: this miniature painting did that long before. The museum catalogues it as Mughal, from India, possibly Murshidabad in West Bengal. The record keeps the painter's name to itself, and so must we.",
+      "lesson": "The plaque names the medium: opaque watercolor with gold on paper. Opaque paint covers the paper beneath it instead of letting it show through, and gold joins the watercolor on the page. The museum dates the work only to the eighteenth century.",
+      "colors": ["#ddccaa", "#eeeecc"],
+      "alt": "A small miniature painting of a terrace by moonlight, made in opaque watercolor with gold on paper.",
+      "image": "assets/images/art/seduction-scene-on-a-terrace-by-moonlight.jpg",
+      "credit": "Mughal, Seduction Scene on a Terrace by Moonlight, eighteenth century. Everett and Ann McNear Collection. Art Institute of Chicago, Creative Commons Zero public domain.",
+      "puzzle": {
+        "type": "choice",
+        "prompt": "Which precious material joins the opaque watercolor on this moonlit terrace?",
+        "options": [
+          "Silver leaf",
+          "Crushed pearl",
+          "Gold",
+          "Copper foil"
+        ],
+        "correctIndex": 2,
+        "hint": "Read the medium line on the plaque, word by word, after the word watercolor.",
+        "nudge": "Not that one. Return to the plaque's medium line and look for the metal it names.",
+        "explanation": "The museum record lists opaque watercolor with gold on paper for this miniature."
+      }
+    }
+  ]
+}

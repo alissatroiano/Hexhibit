@@ -1,0 +1,119 @@
+{
+  "title": "Crowds and everyday life",
+  "messages": {
+    "enterEscape": "Closing time, dear guest. The lights go out and the doors seal behind you. Four paintings of gathered crowds keep the keys tonight, and you start at the entrance. Reloading will not reset you: your progress is kept in this tab. You can leave only by escaping, so trust what you studied. Shall we begin?",
+    "doorLocked": "The old lock waits, cold and patient. Each painting in this crowded corridor keeps one digit of the code. Solve their puzzles and they will give them up.",
+    "doorUnlocked": "Listen. The bolt has slipped free and the door stands open. The crowd hushes and lets you pass.",
+    "exitClosed": "Not yet, dear guest. The exit stays closed while the gallery is open. Linger among the crowds on the walls. What they teach you now, you will need after dark.",
+    "escaped": "The door swings wide and the cool evening air greets you. You looked closely at the beach, the village, the park and the sea, and the paintings rewarded you. The corridor will remember you.",
+    "doorNudge": "The lock does not stir. Look again at each digit and the order you placed them in.",
+    "digitsFound": "The corridor has surrendered {found} of its {total} digits."
+  },
+  "ui": {
+    "escapeCta": "Enter After-Hours Escape →",
+    "afterHoursHint": "The lantern is yours. Move your pointer to steer its beam, or use Tab and the arrow keys to drift between paintings. Press Enter or Space to look closer.",
+    "solvedMarker": "SOLVED",
+    "viewedMarker": "VIEWED",
+    "lockedLabel": "LOCKED",
+    "unlockedLabel": "UNLOCKED",
+    "modeAnnouncement": "After-Hours has begun. The doors are locked, and the crowds are waiting.",
+    "sessionResumed": "Your escape room session was resumed."
+  },
+  "artworks": [
+    {
+      "id": "a-sunday-on-la-grande-jatte-1884",
+      "title": "A Sunday on La Grande Jatte",
+      "artist": "Georges Seurat",
+      "year": "c. eighteen eighty-four to eighteen eighty-six",
+      "medium": "Oil on canvas",
+      "size": "Not recorded in the museum catalog",
+      "curatorNote": "Hush. A whole crowd has come out to spend a Sunday in a park beside a river. The catalog tags this scene with park, river and crowd, and with pointillism, the practice of building a picture from small touches of color. Our records leave out the size, the holding and the full credit, so we will not guess at them.",
+      "lesson": "Georges Seurat painted this crowd in oil on canvas, dated from about eighteen eighty-four to eighteen eighty-six. The catalog tags it Post-Impressionism and Neo-Impressionism. Remember the setting: a park beside a river, where everyday people gather on a day of rest.",
+      "colors": ["#6f8a5a", "#1b2a22"],
+      "alt": "A crowd of figures relaxing in a sunlit park beside a river.",
+      "puzzle": {
+        "type": "choice",
+        "prompt": "Where has the crowd gathered to spend its Sunday?",
+        "options": [
+          "In a park beside a river",
+          "On a beach beside huts on wheels",
+          "In a candlelit village procession",
+          "On a fishing boat at sea"
+        ],
+        "correctIndex": 0,
+        "hint": "The curator note names the place in its second sentence, and the lesson repeats it as the setting to remember.",
+        "nudge": "Not that one. Reread the curator note and the lesson for the place this Sunday crowd gathers.",
+        "explanation": "The catalog tags the scene with park and river, and the plaque places the Sunday crowd in a park beside a river."
+      },
+      "image": "assets/images/art/a-sunday-on-la-grande-jatte-1884.jpg",
+      "credit": "Georges Seurat, A Sunday on La Grande Jatte, c. eighteen eighty-four to eighteen eighty-six. The rest of the credit line is not recorded in the catalog."
+    },
+    {
+      "id": "approaching-storm",
+      "title": "Approaching Storm",
+      "artist": "Eugène Louis Boudin",
+      "year": "eighteen sixty-four",
+      "medium": "Oil on cradled panel",
+      "size": "Thirty-six point three by fifty-seven point nine centimeters",
+      "curatorNote": "A storm gathers over the beach, yet the holidaymakers stay. They wear the same clothes they would wear in the city, and they wait beside huts on wheels. Those huts were portable changing machines, pulled into the water so bathers could change without fear of exposure.",
+      "lesson": "Eugène Louis Boudin, a painter from Normandy and Claude Monet's teacher, painted this in eighteen sixty-four in oil on a cradled panel. He painted in the open air, a practice Monet followed. Boudin painted many beach scenes at the fashionable resorts of Trouville and Deauville.",
+      "colors": ["#4a5a68", "#14181c"],
+      "alt": "A beach under a darkening sky as a storm approaches. Women in long dresses and children sit and stand on the sand.",
+      "puzzle": {
+        "type": "choice",
+        "prompt": "What do the holidaymakers wait beside as the storm approaches?",
+        "options": ["Striped tents", "Huts on wheels", "Rowing boats", "Sandcastles"],
+        "correctIndex": 1,
+        "hint": "The curator note names it in the sentence that mentions their city clothes.",
+        "nudge": "Not that one. Reread the curator note's sentence about where the holidaymakers wait.",
+        "explanation": "The curator note says the holidaymakers wait beside huts on wheels, which were portable changing machines."
+      },
+      "image": "assets/images/art/approaching-storm.jpg",
+      "credit": "Eugène Louis Boudin, Approaching Storm, eighteen sixty-four. Mr. and Mrs. Lewis Larned Coburn Memorial Collection. Art Institute of Chicago, public domain (CC0)."
+    },
+    {
+      "id": "pardon-in-brittany",
+      "title": "Pardon in Brittany",
+      "artist": "Gaston La Touche",
+      "year": "eighteen ninety-six",
+      "medium": "Oil on canvas",
+      "size": "One hundred point five by one hundred ten point five centimeters",
+      "curatorNote": "The title carries us to Brittany. The museum's catalogue names who and what gathers here: women and men, headdresses, a horse, and candles with a candleholder. The French painter Gaston La Touche signed the lower left corner: G. La Touche.",
+      "lesson": "La Touche painted this festival crowd in oil on canvas in eighteen ninety-six. Among the women and men in headdresses, one animal stands with the crowd: a horse. The museum record tells no more of the story. Where the archive falls silent, let your eyes do the reading.",
+      "colors": ["#8a6a80", "#1c1a2e"],
+      "alt": "A gathering of women and men in headdresses in Brittany, with a horse and candles among them.",
+      "puzzle": {
+        "type": "riddle",
+        "prompt": "Among the women and men in headdresses stands one animal. Which animal joins this crowd?",
+        "answers": ["horse", "a horse", "the horse"],
+        "hint": "The curator note lists who and what gathers, and the lesson names the one animal.",
+        "nudge": "Not that animal. Reread the list of who and what gathers in the curator note.",
+        "explanation": "The museum catalogue lists a horse among the women, men, headdresses and candles of this Breton gathering."
+      },
+      "image": "assets/images/art/pardon-in-brittany.jpg",
+      "credit": "Gaston La Touche, Pardon in Brittany, eighteen ninety-six. Mr. and Mrs. Martin A. Ryerson Collection. Art Institute of Chicago, public domain (CC0)."
+    },
+    {
+      "id": "fishing-boats-with-hucksters-bargaining-for-fish",
+      "title": "Fishing Boats with Hucksters Bargaining for Fish",
+      "artist": "Joseph Mallord William Turner",
+      "year": "eighteen thirty-seven to thirty-eight",
+      "medium": "Oil on canvas",
+      "size": "One hundred seventy-four point five by two hundred twenty-four point nine centimeters",
+      "curatorNote": "J. M. W. Turner was fascinated by the sea. A crowded fishing boat rides rolling, tumultuous waves while a smaller boat of hucksters, or peddlers, draws near to bargain for fish to sell back at port. Behind them a steamship chugs along, a sign of the new industrial age.",
+      "lesson": "The English painter Joseph Mallord William Turner made this large canvas in eighteen thirty-seven to thirty-eight. Everyday work fills it: fishers haul the catch and peddlers bargain for it. A storm brews behind, and the sunlit water in front is dotted with thick impasto, paint laid on heavily for depth and texture.",
+      "colors": ["#56666e", "#14191b"],
+      "alt": "A large marine landscape of boats on rough waves beneath storm clouds.",
+      "puzzle": {
+        "type": "riddle",
+        "prompt": "The title calls the people in the smaller boat hucksters. What plainer word does the plaque give for them?",
+        "answers": ["peddlers", "peddler", "pedlars", "pedlar", "peddlars", "peddlar", "the peddlers", "fish peddlers"],
+        "hint": "Find the smaller boat in the curator note. The title's word is followed by a second name.",
+        "nudge": "Not quite. In the curator note, the second name sits right beside the word hucksters.",
+        "explanation": "Hucksters are peddlers: they come out to buy the catch and sell it back at port."
+      },
+      "image": "assets/images/art/fishing-boats-with-hucksters-bargaining-for-fish.jpg",
+      "credit": "Joseph Mallord William Turner, Fishing Boats with Hucksters Bargaining for Fish, eighteen thirty-seven to thirty-eight. Mr. and Mrs. W. W. Kimball Collection. Art Institute of Chicago, public domain (CC0)."
+    }
+  ]
+}

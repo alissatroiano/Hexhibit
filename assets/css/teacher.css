@@ -1,0 +1,327 @@
+/* Teacher page. Uses the tokens from style.css (data-theme light|dark). */
+
+/* style.css locks the document to the viewport for the game; this page scrolls. */
+html,
+body.teacher {
+    height: auto;
+    min-height: 100%;
+    overflow: auto
+}
+
+.teacher .top {
+    position: sticky
+}
+
+.t-main {
+    display: flex;
+    justify-content: center;
+    padding: 2rem 1rem 3rem
+}
+
+button#nl-badge {
+    display: none;
+}
+
+.t-card {
+    width: 100%;
+    max-width: 40rem;
+    padding: 1.75rem 1.5rem;
+    background: var(--panel);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    box-shadow: 0 18px 40px var(--shadow)
+}
+
+.t-card h1 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 2.2rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-bottom: .75rem
+}
+
+.t-intro {
+    line-height: 1.6;
+    margin-bottom: 1.5rem
+}
+
+.t-field {
+    margin-bottom: 1.25rem
+}
+
+.t-field label {
+    display: block;
+    font-family: var(--display);
+    font-size: .95rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    margin-bottom: .35rem
+}
+
+.t-hint,
+.t-counter {
+    color: var(--muted);
+    font-size: .9rem;
+    line-height: 1.5;
+    margin-bottom: .5rem
+}
+
+.t-counter {
+    margin: .35rem 0 0;
+    text-align: right
+}
+
+.t-counter.over {
+    color: var(--bad);
+    font-weight: 600
+}
+
+.t-field textarea,
+.t-field input {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: .7rem .8rem;
+    font: inherit;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--mat);
+    border: 1px solid var(--line);
+    border-radius: 2px
+}
+
+.t-field textarea {
+    resize: vertical;
+    min-height: 8rem
+}
+
+.t-field [aria-invalid=true] {
+    border-color: var(--bad);
+    border-width: 2px
+}
+
+.t-submit {
+    min-height: 44px;
+    min-width: 44px;
+    padding: .7rem 1.6rem;
+    font-family: var(--display);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    border: 1px solid var(--accent);
+    border-radius: 2px
+}
+
+.t-submit:disabled {
+    opacity: .55;
+    cursor: not-allowed
+}
+
+/* Validation text carries its own words, so color is never the only cue. */
+.t-status {
+    min-height: 1.5rem;
+    margin-top: 1.25rem;
+    line-height: 1.6
+}
+
+.t-status.error {
+    color: var(--bad);
+    font-weight: 500
+}
+
+.t-progress {
+    margin-top: .75rem
+}
+
+.t-bar {
+    height: 4px;
+    overflow: hidden;
+    background: var(--line);
+    border-radius: 2px
+}
+
+.t-bar span {
+    display: block;
+    height: 100%;
+    width: 35%;
+    background: var(--accent);
+    animation: t-slide 1.8s ease-in-out infinite
+}
+
+@keyframes t-slide {
+    0% {
+        transform: translateX(-100%)
+    }
+
+    100% {
+        transform: translateX(300%)
+    }
+}
+
+.t-progress-text {
+    margin-top: .6rem;
+    line-height: 1.6
+}
+
+.t-result {
+    margin-top: 1rem
+}
+
+.t-result p {
+    line-height: 1.6;
+    margin-bottom: .75rem
+}
+
+.t-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+    padding: .6rem 1.2rem;
+    font-family: var(--display);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink);
+    background: var(--panel);
+    border: 1px solid var(--ink);
+    border-radius: 2px
+}
+
+.t-link.primary {
+    color: var(--mat);
+    background: var(--accent)
+}
+
+.t-link:hover {
+    opacity: .85
+}
+
+[data-theme=dark] .t-card {
+    box-shadow: 0 18px 40px var(--shadow), 0 0 22px var(--glow)
+}
+
+/* 390px class: tighter padding, full-width controls. */
+@media(max-width:640px) {
+    .t-main {
+        padding: 1rem .75rem 2rem
+    }
+
+    .t-card {
+        padding: 1.25rem 1rem
+    }
+
+    .t-card h1 {
+        font-size: 1.8rem
+    }
+
+    .t-submit,
+    .t-link {
+        width: 100%;
+        justify-content: center
+    }
+}
+
+/* 1440px class: more breathing room above the card. */
+@media(min-width:1025px) {
+    .t-main {
+        padding-top: 3.5rem
+    }
+
+    .t-card {
+        padding: 2.25rem 2.5rem
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .t-bar span {
+        animation: none !important
+    }
+
+    .t-card,
+    .t-link {
+        transition: none !important
+    }
+}
+
+/* Collection disclosure: closed by default so the form stays short on phones. */
+.t-collection {
+    margin-top: 1rem;
+    background: var(--mat);
+    border: 1px solid var(--line);
+    border-radius: 2px
+}
+.t-collection[hidden] {
+    display: none
+}
+.t-collection summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: .6rem .8rem;
+    cursor: pointer;
+    font-family: var(--display);
+    font-size: .95rem;
+    letter-spacing: .16em;
+    text-transform: uppercase
+}
+.t-collection summary:focus-visible,
+.t-theme:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px
+}
+.t-collection-body {
+    padding: 0 .8rem .9rem;
+    line-height: 1.6
+}
+.t-collection-h {
+    margin: 1rem 0 .4rem;
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: .85rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--muted)
+}
+.t-themes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem
+}
+.t-theme {
+    min-height: 44px;
+    min-width: 44px;
+    padding: .55rem 1rem;
+    font: inherit;
+    font-size: .95rem;
+    color: var(--ink);
+    background: var(--panel);
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+    cursor: pointer
+}
+.t-theme:hover {
+    background: var(--line)
+}
+.t-collection-note {
+    margin-top: .9rem;
+    padding-left: .75rem;
+    border-left: 2px solid var(--ink)
+}
+.t-works {
+    list-style: none;
+    padding: 0
+}
+.t-works li {
+    padding: .4rem 0;
+    border-top: 1px solid var(--line)
+}
+.t-work-title {
+    font-weight: 600
+}
+.t-work-meta {
+    color: var(--muted)
+}

@@ -1,0 +1,150 @@
+# Generation_Workflow: generates one exhibition with the museum-curator-generate Kiro CLI
+# agent and publishes content/generated/<job_id>.json.
+#
+# Configuration (all optional unless noted)
+#
+# Publish_Target (repository variables: Settings > Secrets and variables > Actions > Variables)
+#   PUBLISH_TARGET_MODE    "branch" (default) commits the file straight to the target branch.
+#                          "pull_request" opens a pull request with that one file instead.
+#                          Any other value fails the publish step and nothing is published.
+#   PUBLISH_TARGET_BRANCH  Branch to commit to (branch mode) or to open the pull request
+#                          against (pull_request mode). Defaults to the repository default branch.
+#
+# Kiro_Credential_Secret (repository secret)
+#   The secret holding the Kiro API key is named KIRO_API_KEY by default. To use another name,
+#   change the single reference `secrets.KIRO_API_KEY` in the "Run museum-curator-generate"
+#   step. It is exposed to that step only and is never echoed or written to a file.
+#
+# Safety rules kept in this file
+#   - theme_prompt and job_id reach scripts only through `env:`, never through a `run:` line.
+#   - The agent runs with --trust-tools=fs_read,fs_write, never --trust-all-tools. Its write
+#     boundary is the agent definition plus the post-run check-diff step.
+#   - The flag list in the agent step must match .github/scripts/kiro-run-flags.mjs.
+
+name: generate-room
+run-name: "generate-room ${{ inputs.job_id }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      job_id:
+        description: "Job id created by the Generation_Gateway"
+        required: true
+        type: string
+      theme_prompt:
+        description: "Teacher theme prompt (treated as data only)"
+        required: true
+        type: string
+
+# A second run waits instead of overlapping the first, and nothing is cancelled.
+concurrency:
+  group: generate-room
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Kiro CLI
+        run: |
+          curl -fsSL https://cli.kiro.dev/install | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Check Kiro CLI version
+        run: |
+          node --input-type=module -e "
+          import { execFileSync } from 'node:child_process';
+          import { meetsMinVersion } from './.github/scripts/verify-headless.mjs';
+          import { MIN_KIRO_CLI_VERSION } from './.github/scripts/kiro-run-flags.mjs';
+          const v = execFileSync('kiro-cli', ['--version'], { encoding: 'utf8' }).trim();
+          console.log('kiro-cli version: ' + v);
+          if (!meetsMinVersion(v, MIN_KIRO_CLI_VERSION)) {
+            console.error('kiro-cli is below ' + MIN_KIRO_CLI_VERSION);
+            process.exit(1);
+          }
+          "
+
+      # No KIRO_API_KEY in this step's env, so no credit is spent if a check fails.
+      - name: Verify headless flags
+        run: |
+          node .github/scripts/verify-headless.mjs
+          node .github/scripts/verify-agent.mjs
+
+      - name: Build instruction file
+        env:
+          JOB_ID: ${{ inputs.job_id }}
+          THEME_PROMPT: ${{ inputs.theme_prompt }}
+        run: node .github/scripts/build-instruction.mjs
+
+      - name: Run museum-curator-generate
+        timeout-minutes: 12
+        env:
+          KIRO_API_KEY: ${{ secrets.KIRO_API_KEY }}
+        run: |
+          kiro-cli chat --v3 --no-interactive --agent museum-curator-generate --trust-tools=fs_read,fs_write < "$RUNNER_TEMP/instruction.txt"
+
+      - name: Check changed files
+        env:
+          JOB_ID: ${{ inputs.job_id }}
+        run: |
+          git status --porcelain --untracked-files=all
+          if ! node .github/scripts/check-diff.mjs; then
+            # Throwaway CI checkout: discard everything the agent wrote.
+            git checkout -- .
+            git clean -fd
+            echo "Unexpected file changes were discarded." >&2
+            exit 1
+          fi
+
+      - name: Run tests
+        run: node --test
+
+      - name: Publish exhibition
+        env:
+          JOB_ID: ${{ inputs.job_id }}
+          GH_TOKEN: ${{ github.token }}
+          TARGET_MODE: ${{ vars.PUBLISH_TARGET_MODE || 'branch' }}
+          TARGET_BRANCH: ${{ vars.PUBLISH_TARGET_BRANCH || github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          FILE="content/generated/${JOB_ID}.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          case "$TARGET_MODE" in
+            branch)
+              git add -- "$FILE"
+              git commit -m "Add generated exhibition ${JOB_ID}"
+              git push origin "HEAD:refs/heads/${TARGET_BRANCH}"
+              ;;
+            pull_request)
+              PR_BRANCH="generate-room/${JOB_ID}"
+              git checkout -b "$PR_BRANCH"
+              git add -- "$FILE"
+              git commit -m "Add generated exhibition ${JOB_ID}"
+              git push origin "$PR_BRANCH"
+              gh pr create --base "$TARGET_BRANCH" --head "$PR_BRANCH" \
+                --title "Add generated exhibition ${JOB_ID}" \
+                --body "Generated by the generate-room workflow. Only ${FILE} changed."
+              ;;
+            *)
+              echo "PUBLISH_TARGET_MODE must be branch or pull_request." >&2
+              exit 1
+              ;;
+          esac
