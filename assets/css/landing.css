@@ -369,14 +369,14 @@ span.hex {
 /* Intro video stage. It stays a fixed overlay so the intro covers the page
    until it ends or is skipped. 100dvh tracks the mobile browser toolbar, with
    100vh as the fallback for browsers without dynamic viewport units. */
-.video-intro-wrapper {
+    div#videoIntroWrapper,
+   .video-intro-wrapper {
     position: fixed;
     inset: 0;
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
+    max-width: 100%;
+    height: auto;
     overflow: hidden;
-    background-size: contain;
+    background-size: cover;
     z-index: 9999;
     background: #000;
     transition: opacity 0.8s ease, visibility 0.8s ease;

@@ -95,6 +95,188 @@ button {
     background: radial-gradient(circle at center, transparent 40%, var(--vig) 100%)
 }
 
+.guide-lead {
+    margin: 10px auto;
+}
+
+.guide-lead strong {
+    animation: fadeIn 10s ease-out forwards;
+}
+
+
+.ghost-text {
+  animation: ghostSmoke 5s ease-in-out;
+}
+
+
+.rise-blur {
+  font-size: 3rem;
+  color: #f8fafc;
+  opacity: 0;
+  animation: riseBlurIn 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+
+@keyframes riseBlurIn {
+  0% {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+
+@keyframes ghostSmoke {
+  0%, 100% {
+    opacity: 0;
+    filter: blur(16px);
+    letter-spacing: 0.4em;
+    transform: translateY(15px);
+  }
+  40%, 60% {
+    opacity: 0.9;
+    filter: blur(0px);
+    letter-spacing: 0.15em;
+    transform: translateY(0);
+    text-shadow: 0 0 20px rgba(200, 230, 255, 0.5);
+  }
+}
+
+.drip-text {
+  background-color: #b91c1c;
+  letter-spacing: 0.08em;
+  animation: oozeDrip 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes oozeDrip {
+  0% {
+    text-shadow: 
+      0 2px 0 #7f1d1d,
+      0 4px 2px #450a0a;
+  }
+  100% {
+    text-shadow: 
+      0 6px 0 #991b1b,
+      0 14px 2px #7f1d1d,
+      0 24px 6px rgba(127, 29, 29, 0.8),
+      0 35px 12px rgba(69, 10, 10, 0.4);
+  }
+}
+
+#possessed-text {
+  font-weight: bold;
+  color: #dc2626;
+  font-family: 'Antonio', sans-serif;
+  animation: 
+    tremble 0.15s infinite,
+    bloodGlow 3s ease-in-out infinite alternate;
+}
+
+.possessed-text {
+  font-size: 4rem;
+  font-weight: bold;
+  color: #dc2626;
+  font-family: serif;
+  animation: 
+    tremble 0.15s infinite,
+    bloodGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes tremble {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(-2px, 1px) rotate(-0.5deg); }
+  50% { transform: translate(2px, -1px) rotate(0.5deg); }
+  75% { transform: translate(-1px, -2px) rotate(-0.5deg); }
+  100% { transform: translate(1px, 2px) rotate(0deg); }
+}
+
+@keyframes bloodGlow {
+  from { text-shadow: 0 0 5px #7f1d1d; }
+  to { text-shadow: 0 0 25px #ef4444, 0 0 45px #991b1b; }
+}
+
+
+@keyframes tremble {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(-2px, 1px) rotate(-0.5deg); }
+  50% { transform: translate(2px, -1px) rotate(0.5deg); }
+  75% { transform: translate(-1px, -2px) rotate(-0.5deg); }
+  100% { transform: translate(1px, 2px) rotate(0deg); }
+}
+
+@keyframes bloodGlow {
+  from { text-shadow: 0 0 5px #7f1d1d; }
+  to { text-shadow: 0 0 25px #ef4444, 0 0 45px #991b1b; }
+}
+
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  animation: fadeIn 1s ease-out forwards;
+}
+
+
+
+.glitch-text {
+  position: relative;
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: #fff;
+  font-family: 'Courier New', monospace;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #0b0b0d; /* Match your page background */
+}
+
+.glitch-text::before {
+  left: 3px;
+  text-shadow: -2px 0 #ff003c;
+  animation: glitchSlice1 2.5s infinite linear alternate-reverse;
+}
+
+.glitch-text::after {
+  left: -3px;
+  text-shadow: 2px 0 #00f0ff;
+  animation: glitchSlice2 3s infinite linear alternate-reverse;
+}
+
+@keyframes glitchSlice1 {
+  0%, 80% { clip-path: inset(0 0 0 0); transform: translate(0); }
+  85% { clip-path: inset(15% 0 60% 0); transform: translate(-5px, 2px); }
+  90% { clip-path: inset(70% 0 10% 0); transform: translate(5px, -2px); }
+  95% { clip-path: inset(40% 0 40% 0); transform: translate(-3px, 0); }
+  100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+}
+
+@keyframes glitchSlice2 {
+  0%, 75% { clip-path: inset(0 0 0 0); transform: translate(0); }
+  82% { clip-path: inset(60% 0 15% 0); transform: translate(6px, -1px); }
+  88% { clip-path: inset(10% 0 75% 0); transform: translate(-6px, 2px); }
+  96% { clip-path: inset(30% 0 50% 0); transform: translate(4px, 0); }
+  100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+}
+
 [data-theme=dark] .vig {
   background: radial-gradient(
         circle 380px at var(--mx, 50%) var(--my, 50%),
@@ -1167,7 +1349,7 @@ body:has(#daylight-gallery:not([hidden])) .bar {
 }
 
 .navbtn:hover {
-    border-color: var(--ink)
+    border-color: var(--accent);
 }
 
 /* The browser sets aria-expanded on popover buttons, so the open panel's button stays filled (text and shape, not color alone). */
@@ -1218,7 +1400,7 @@ body:has(#daylight-gallery:not([hidden])) .bar {
     letter-spacing: .16em;
     text-transform: uppercase;
     color: var(--muted);
-    margin-bottom: .4rem
+    margin-bottom: 15px;
 }
 
 .guide-lead,
@@ -1578,7 +1760,14 @@ body:has(#daylight-gallery:not([hidden])) .bar {
 
 .navbtn#help-light,
 .navbtn#help-dark {
-    border-color: var(--ink)
+    border-color: var(--ink);
+    color: rgba(253, 32, 32, 0.902);
+}
+
+.navbtn#help-dark:hover {
+    background-color: var(--bad);
+    border-color: var(--bad);
+    color: var(--ceil);
 }
 
 .guide .btn {
