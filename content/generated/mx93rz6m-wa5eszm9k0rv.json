@@ -1,0 +1,114 @@
+{
+  "title": "Van Gogh's portraits",
+  "messages": {
+    "enterEscape": "Closing time, dear guest. A confession from your curator: our collection holds no portrait by Van Gogh. We have only one of his works, The Bedroom, and it is an interior, not a portrait. Beside it hang a self-portrait by Walter Shirlaw and a figure scene by Toulouse-Lautrec, the closest companions we could find. The lights go out and the doors seal behind you. You start at the entrance, and reloading will not reset you. Shall we begin?",
+    "doorLocked": "The old lock waits, cold and patient. Each painting keeps one part of the code. Solve their puzzles and they will give it up.",
+    "doorUnlocked": "Listen. The bolt has slipped free and the door stands open. The corridor remembers you fondly.",
+    "exitClosed": "Not yet, dear guest. The exit stays closed while the gallery is open. Linger with the paintings. What they teach you now, you will need after dark.",
+    "escaped": "The door swings wide and the cool evening air greets you. You looked closely, and the paintings rewarded you. The corridor will remember you.",
+    "doorNudge": "The lock does not stir. Look again at each part of the code and the order you placed them in.",
+    "digitsFound": "The corridor has surrendered {found} of its {total} parts."
+  },
+  "ui": {
+    "escapeCta": "Enter After-Hours Escape →",
+    "afterHoursHint": "The lantern is yours. Move your pointer to steer its beam, or use Tab and the arrow keys to drift between paintings. Press Enter or Space to look closer.",
+    "solvedMarker": "SOLVED",
+    "viewedMarker": "VIEWED",
+    "lockedLabel": "LOCKED",
+    "unlockedLabel": "UNLOCKED",
+    "modeAnnouncement": "After-Hours has begun. The doors are locked, and the paintings are waiting.",
+    "sessionResumed": "Your escape room session was resumed."
+  },
+  "artworks": [
+    {
+      "id": "the-bedroom",
+      "title": "The Bedroom",
+      "artist": "Vincent van Gogh",
+      "year": "1889",
+      "medium": "Oil on canvas",
+      "size": "Size not recorded in the catalog",
+      "curatorNote": "Step softly into the only room by Van Gogh that we keep. It is an interior, a bedroom, and not a portrait, though it holds a person's presence all the same. The museum dates it to 1889 and files it in the Helen Birch Bartlett Memorial Collection. The catalog tags it Post-Impressionist, with bold color.",
+      "lesson": "Van Gogh painted The Bedroom in 1889, in oil on canvas. A room can portray its owner through the things he keeps and the colors he chooses. Here the colors are bold, which is why the catalog tags it Post-Impressionist. The museum record gives no further story, and we will not invent one.",
+      "colors": [
+        "#8a7a4a",
+        "#1a1d2e"
+      ],
+      "alt": "Van Gogh's painting of a bedroom interior in bold color.",
+      "puzzle": {
+        "type": "riddle",
+        "prompt": "In which year did Van Gogh paint The Bedroom?",
+        "answers": [
+          "1889",
+          "in 1889",
+          "the year 1889"
+        ],
+        "hint": "The curator note and the lesson both give the year, and the note ties it to the museum's dating.",
+        "nudge": "Not that year. Reread the first lines of the lesson, where the painting's year is named beside the medium.",
+        "explanation": "The museum dates The Bedroom to 1889, and the lesson names that year."
+      },
+      "image": "assets/images/art/the-bedroom.jpg",
+      "credit": "Vincent van Gogh, The Bedroom, 1889. Helen Birch Bartlett Memorial Collection. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/28560"
+    },
+    {
+      "id": "self-portrait",
+      "title": "Self-Portrait",
+      "artist": "Walter Shirlaw",
+      "year": "1878",
+      "medium": "Oil on canvas",
+      "size": "70.2 × 53.4 cm (27 5/8 × 21 in.)",
+      "curatorNote": "Here is a true portrait, though not by Van Gogh. The American painter Walter Shirlaw turned his brush on himself and signed the lower right of the canvas: W. Shirlaw, 1878. The museum records no story of the sitting, so the portrait keeps its own counsel.",
+      "lesson": "In a self-portrait the artist and the sitter are the same person. Shirlaw, who lived from 1838 to 1909, painted this one in oil on canvas in 1878. It came to the museum as a gift of Joseph M. Rogers.",
+      "colors": [
+        "#5a2a24",
+        "#150a09"
+      ],
+      "alt": "A self-portrait of the painter Walter Shirlaw, signed at the lower right.",
+      "puzzle": {
+        "type": "choice",
+        "prompt": "Who gave this self-portrait to the museum?",
+        "options": [
+          "Helen Birch Bartlett",
+          "Joseph M. Rogers",
+          "Mr. and Mrs. Martin A. Ryerson",
+          "Walter Shirlaw himself"
+        ],
+        "correctIndex": 1,
+        "hint": "The last sentence of the lesson names the giver.",
+        "nudge": "Not that one. Reread the end of the lesson, where it says how the painting came to the museum.",
+        "explanation": "The lesson records that the portrait came to the museum as a gift of Joseph M. Rogers."
+      },
+      "image": "assets/images/art/self-portrait.jpg",
+      "credit": "Walter Shirlaw, Self-Portrait, 1878. Gift of Joseph M. Rogers. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/11"
+    },
+    {
+      "id": "at-the-circus-the-bareback-rider-au-cirque-ecuyere",
+      "title": "At the Circus: The Bareback Rider (Au Cirque: Écuyère)",
+      "artist": "Henri de Toulouse-Lautrec",
+      "year": "1888",
+      "medium": "Oil on vellum",
+      "size": "Size not recorded in the catalog",
+      "curatorNote": "A ring, a performer and a crowd of watchers. Henri de Toulouse-Lautrec made this in 1888, a near neighbor in time to Van Gogh's Bedroom, and the catalog tags it Post-Impressionist like that work. The museum records no story beyond its title, so we add none.",
+      "lesson": "Toulouse-Lautrec painted this scene in oil on vellum, a smooth animal-skin surface, not the canvas most painters used. Many of the works in our corridor are oil on canvas, so the support is the detail to remember here.",
+      "colors": [
+        "#a0603a",
+        "#1b1520"
+      ],
+      "alt": "A circus scene by Toulouse-Lautrec showing a bareback rider.",
+      "puzzle": {
+        "type": "riddle",
+        "prompt": "Toulouse-Lautrec painted this circus scene in oil, but not on canvas. On what surface?",
+        "answers": [
+          "vellum",
+          "oil on vellum",
+          "on vellum",
+          "the vellum"
+        ],
+        "hint": "The lesson names a smooth animal-skin surface.",
+        "nudge": "Not quite. Reread the lesson's first sentence for the surface used instead of canvas.",
+        "explanation": "The medium line reads oil on vellum, so the surface is vellum."
+      },
+      "image": "assets/images/art/at-the-circus-the-bareback-rider-au-cirque-ecuyere.jpg",
+      "credit": "Henri de Toulouse-Lautrec, At the Circus: The Bareback Rider (Au Cirque: Écuyère), 1888. Patterson/Taylor Acquisition Fund; Mr. and Mrs. Donald W. Patterson Endowment Fund. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/204686"
+    }
+  ]
+}
