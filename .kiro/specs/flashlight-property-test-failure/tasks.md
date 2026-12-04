@@ -1,6 +1,6 @@
-# Implementation Plan
+﻿# Implementation Plan
 
-- [ ] 1. Write bug condition exploration test
+- [x] 1. Write bug condition exploration test
   - **Property 1: Bug Condition** - Message construction never throws
   - **CRITICAL**: This test MUST FAIL on unfixed code. Failure confirms the bug exists.
   - **DO NOT attempt to fix the test or the code when it fails**
@@ -17,7 +17,7 @@
   - Mark task complete when the test is written, run, and the failure is documented
   - _Requirements: 1.1, 1.2, 1.3_
 
-- [ ] 2. Write preservation property tests (BEFORE implementing fix)
+- [x] 2. Write preservation property tests (BEFORE implementing fix)
   - **Property 2: Preservation** - Real defects still fail and other behavior is unchanged
   - **IMPORTANT**: Follow observation-first methodology
   - Observe on UNFIXED code: string inputs (`"123px"`, `"50%"`, unparsable strings), numbers and plain objects with a callable `toString` pass the second `fc.assert`
@@ -29,9 +29,9 @@
   - Mark task complete when tests are written, run, and passing on unfixed code
   - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6_
 
-- [ ] 3. Fix for the eager `String(v)` message in the parseBeamCoord totality property
+- [x] 3. Fix for the eager `String(v)` message in the parseBeamCoord totality property
 
-  - [ ] 3.1 Implement the fix
+  - [x] 3.1 Implement the fix
     - In `test/properties.test.js`, add `import { inspect } from "node:util";` if it is not already imported
     - Add a `describeValue(v)` helper near the top of the file that returns `inspect(v, { depth: 2, breakLength: Infinity })` inside a `try/catch`, falling back to `Object.prototype.toString.call(v)` inside its own `try/catch`, and then to the constant `"<unprintable>"`. It must always return a string and never throw.
     - Replace `` `non-finite for ${String(v)}` `` in the second `fc.assert` of "beamLight and parseBeamCoord are total over arbitrary input" with `` `non-finite for ${describeValue(v)}` ``
@@ -45,31 +45,32 @@
     - _Preservation: real defects (non-number result, or non-finite result for non-string v) still fail; beamLight, initFlashlight, other tests and production files unchanged_
     - _Requirements: 2.1, 2.2, 2.3, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6_
 
-  - [ ] 3.2 Verify bug condition exploration test now passes
+  - [x] 3.2 Verify bug condition exploration test now passes
     - **Property 1: Expected Behavior** - Message construction never throws
     - **IMPORTANT**: Re-run the SAME test from task 1. Do NOT write a new test.
     - Re-run the seed `-919800028` with path `6:1:0:0:77:77`, the pinned examples and the direct check
     - **EXPECTED OUTCOME**: Test PASSES (confirms the bug is fixed)
     - _Requirements: 2.1, 2.2, 2.3_
 
-  - [ ] 3.3 Verify preservation tests still pass
+  - [x] 3.3 Verify preservation tests still pass
     - **Property 2: Preservation** - Real defects still fail and other behavior is unchanged
     - **IMPORTANT**: Re-run the SAME tests from task 2. Do NOT write new tests.
     - Run the preservation property tests from task 2
     - **EXPECTED OUTCOME**: Tests PASS (confirms no regressions)
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6_
 
-  - [ ] 3.4 Verify the property still fails on a real defect
+  - [x] 3.4 Verify the property still fails on a real defect
     - Temporarily change `parseBeamCoord` in `assets/js/haunt.js` to return `NaN` for a number input, run `node --test test/properties.test.js`, and confirm the property fails with a readable message from `describeValue` and not a TypeError
     - Also confirm a non-number result (for example a string) fails `assert.equal(typeof n, "number")`
     - Revert the temporary change and confirm `git diff` shows no change to `assets/js/haunt.js`
     - _Requirements: 2.3, 3.3_
 
-  - [ ] 3.5 Run the suite repeatedly to confirm the flake is gone
+  - [x] 3.5 Run the suite repeatedly to confirm the flake is gone
     - Run `node --test` at least 20 times in a row (for example in PowerShell: `1..20 | ForEach-Object { node --test; if ($LASTEXITCODE -ne 0) { "FAIL on run $_"; break } }`). The original flake rate was about 1 in 3, so 20 passes is strong evidence.
     - Run the full suite once with and without `content/pop-art-exhibition.json` (move the file aside temporarily, then restore it) and confirm the same result
     - Confirm `git diff` touches only `test/properties.test.js`
     - _Requirements: 2.1, 2.2, 3.5, 3.6_
 
-- [ ] 4. Checkpoint - Ensure all tests pass
+- [x] 4. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
+

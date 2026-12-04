@@ -1,4 +1,4 @@
-# Implementation Plan: per-game-door-code
+﻿# Implementation Plan: per-game-door-code
 
 ## Overview
 
@@ -57,7 +57,7 @@ Ground rules for every task:
   - [x] 2.1 Change `state.js`, its callers in `main.js`, and remove `CODE` in one pass
     - Do all of the following in this one task, because the signature changes break the game if done separately.
     - In `assets/js/state.js`: import `generateDoorCode` from `./random.js`; add `doorCode: null` to `createState`; change `enterEscape(state, source)` so it returns `false` without calling the source when the phase is not `gallery`, otherwise generates first and only then sets `doorCode` and `phase`; change `submitCode(state, input)` to compare `String(input).trim()` with `state.doorCode` and drop the third parameter; make `returnToGallery` set `doorCode` to `null`; export `revealedDigit(state, index)` (the character only when the artwork at `index` is solved, otherwise `null`).
-    - In `assets/js/main.js`: delete `CODE` from the `let` line and delete `CODE = out.res.doorCode`; add `byteSource` (one byte from `window.crypto.getRandomValues(new Uint8Array(1))`, no fallback) and `LOCK_FAILED_TEXT = "The lock would not set. Please try again."`; render slots with `revealedDigit(S, i)` (`"•"` when `null`); replace both `pz.digit` uses with `revealedDigit(S, i)` and `revealedDigit(S, cur)` (the second after `markSolved`); call `submitCode(S, input)`; change the "Step inside" handler to `try { enterEscape(S, byteSource) } catch { setStatus(LOCK_FAILED_TEXT, "info"); return } closeDialog(); render()` with a parameterless `catch` that logs nothing.
+    - In `assets/js/main.js`: delete `CODE` from the `let` line and delete `CODE = out.res.doorCode`; add `byteSource` (one byte from `window.crypto.getRandomValues(new Uint8Array(1))`, no fallback) and `LOCK_FAILED_TEXT = "The lock would not set. Please try again."`; render slots with `revealedDigit(S, i)` (`"â€¢"` when `null`); replace both `pz.digit` uses with `revealedDigit(S, i)` and `revealedDigit(S, cur)` (the second after `markSolved`); call `submitCode(S, input)`; change the "Step inside" handler to `try { enterEscape(S, byteSource) } catch { setStatus(LOCK_FAILED_TEXT, "info"); return } closeDialog(); render()` with a parameterless `catch` that logs nothing.
     - `main.js` must contain no `.digit`, no `doorCode`, no `CODE` and no `console.`. `content.js` and the default exhibition stay untouched in this task (they still carry `digit`, which is now unused).
     - Browser check: 1. Serve the repo, open `http://localhost:8080/`, click the theme button and "Step inside". 2. Solve the three puzzles and read the three slot digits (they are random, not the old fixed digits). 3. Open the door, type the three digits and confirm the door opens. 4. Reload, step inside again and confirm the console stays empty.
     - _Requirements: 1.6, 1.10, 1.11, 2.1, 2.2, 2.3, 2.4, 2.10, 3.1, 3.2, 3.3, 3.4, 3.5, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6_
@@ -114,26 +114,26 @@ Ground rules for every task:
     - Browser check: 1. Reload `http://localhost:8080/`. 2. Confirm the gallery loads and the console is empty. 3. Run `node --test` and confirm it is green.
     - _Requirements: 7.5, 7.6_
 
-- [ ] 5. Add the hygiene test, the riddle property test and the static docs check (partly done: 5.1 done, 5.2 deferred)
+- [x] 5. Add the hygiene test, the riddle property test and the static docs check
   - [x] 5.1 Write `test/hygiene.test.js` for source text and leak rules
     - Read sources with a crude comment stripper. Assert: `random.js` has no `Math.random`, `crypto`, `window` or `document`; `random.js` and `state.js` import in Node; `main.js` has no `.digit`, no `doorCode`, no `CODE`, no `console.`, no `localStorage`, no `sessionStorage`, no `location.hash`, no `% 10`, and contains one `getRandomValues` call only inside `byteSource`; `content.js` has no `computeDoorCode` and no `DIGIT`; the default exhibition and the loader result contain no `doorCode`; `modal.js` keeps `info: ""` in `STATUS_PREFIX`, and `main.js` calls `setStatus(LOCK_FAILED_TEXT, "info")` and never `"bad"` for that text.
     - `main.js` already uses `setAttribute` and `root.dataset.theme`, so those calls are NOT forbidden. Instead, add a sink-allowlist scan of `main.js` (comments stripped, split into statements):
       1. Collect the tainted names: `S`, `doorCode`, `revealedDigit`, and every variable assigned from a `revealedDigit(...)` call (for example `d`).
       2. For every statement that mentions a tainted name, assert it contains none of these sinks: `setAttribute(`, `setAttributeNS(`, `.dataset`, `.title`, `.ariaLabel`, `aria-`, `.id =`, `.name =`, `.value =`, `.href`, `.src`, `.innerHTML`, `.outerHTML`, `insertAdjacentHTML`, `.style`, `classList`, `location`, `history.`, `localStorage`, `sessionStorage`, `console.`.
-      3. The only allowed exceptions, listed explicitly in the test: the statement `root.dataset.theme = themeFor(S.phase)` (it passes the phase, never the code), and the allowed text sinks. The allowed text sinks are the slot element write (`e.textContent = d ?? "•"`) and the dialog status and text writes (calls to `setStatus(...)` and the dialog body or text helpers that receive the text). Any other statement that assigns `textContent` from a tainted name fails the test.
+      3. The only allowed exceptions, listed explicitly in the test: the statement `root.dataset.theme = themeFor(S.phase)` (it passes the phase, never the code), and the allowed text sinks. The allowed text sinks are the slot element write (`e.textContent = d ?? "â€¢"`) and the dialog status and text writes (calls to `setStatus(...)` and the dialog body or text helpers that receive the text). Any other statement that assigns `textContent` from a tainted name fails the test.
     - Add a Node check that for every solved subset of N artworks, only solved indices have a non-null `revealedDigit`, so the unsolved digit never reaches a DOM-writing call site (the slot and dialog code receive only that return value).
     - Browser check: 1. Run `node --test` and confirm it is green. 2. Reload and step inside. 3. In the console run `typeof window.S` and confirm it prints `"undefined"`.
     - _Requirements: 1.2, 1.4, 1.6, 2.8, 3.4, 3.5, 5.6, 8.13_
 
-  - [ ] 5.2 Write the riddle property test and the static docs check (DEFERRED, see Deferred tasks)
-    - Create `test/riddle.test.js` with **Property 10: Riddle answers ignore case and surrounding whitespace** (ASCII-only, per-character casing and surrounding whitespace, plus the empty-normalization case) tagged `// Feature: per-game-door-code, Property 10: Riddle answers ignore case and surrounding whitespace`, and an example recording the Unicode limit (`ß`). Implements spec 1 criterion 9.7.
+  - [x] 5.2 Write the riddle property test and the static docs check (done later in `test/riddle.test.js` and `test/docs.test.js`)
+    - Create `test/riddle.test.js` with **Property 10: Riddle answers ignore case and surrounding whitespace** (ASCII-only, per-character casing and surrounding whitespace, plus the empty-normalization case) tagged `// Feature: per-game-door-code, Property 10: Riddle answers ignore case and surrounding whitespace`, and an example recording the Unicode limit (`ÃŸ`). Implements spec 1 criterion 9.7.
     - Create `test/docs.test.js` with a static check that no doc or data file treats `digit` as required. Scan only `README.md`, `content/exhibition.schema.json` and `content/default-exhibition.json`. Assert the README has no `"digit":` JSON line and every README line that mentions `digit` also says it is optional or ignored; the schema `required` lists have no `digit`; the default exhibition has no `digit`. Do NOT scan `test/**` and do not scan `.kiro/specs/**`, because a false failure would block deploys.
     - **Validates: Requirements 3.5, 5.1, 7.1, 7.2, 8.4, 8.11**
     - Check: run `node --test` and confirm it is green.
     - _Requirements: 3.5, 5.1, 7.1, 7.2, 8.4, 8.11_
 
-- [ ] 6. Write the verification checklist and finish (DEFERRED, see Deferred tasks)
-  - [ ] 6.1 Create `.kiro/specs/per-game-door-code/verification.md` (DEFERRED, see Deferred tasks)
+- [-] 6. Write the verification checklist and finish (DEFERRED, see Deferred tasks)
+  - [-] 6.1 Create `.kiro/specs/per-game-door-code/verification.md` (DEFERRED, see Deferred tasks)
     - The task writes the file; the user fills it in afterwards (about 60 to 90 minutes total). Start it with the setup (serve the repo, Chrome DevTools, window sizes 390x844, 768x1024 and 1440x900, themes: light is the gallery and dark is after "Step inside"), the answer key read from `content/default-exhibition.json` (the riddles and which option is correct for each choice), a time estimate per check that adds up to about 60 to 90 minutes, and a legend: each cell holds PASS, FAIL, or a short finding, and an `n/a` cell is pre-filled where the combination does not apply.
     - Include one table with rows V1 to V9 (V8 split into V8a and V8b) and columns `390 light`, `390 dark`, `768 light`, `768 dark`, `1440 light`, `1440 dark`, plus a "Finding" column. Under the table, give the exact numbered steps for each row.
     - Size rules the written file must contain (Requirements 6.7 and 6.8): rows V8a (paintings and slots) and V9 (corridor surfaces) require full checks at 390 and 1440 in both themes. At 768 the only required checks are horizontal scroll and clipped controls, in row V8b. The 768 columns keep only the V8b scroll and clipping cells; the 768 light and 768 dark cells for V8a and V9 are pre-filled `n/a`. State this rule in the legend so the user does not fill the `n/a` cells.
@@ -142,7 +142,7 @@ Ground rules for every task:
       - V2 Wrong code (dark): 1. Solve all six. 2. Open the door and type six digits that differ from the real code. 3. Confirm the status starts with "Not quite." and the dialog shakes unless reduced motion. 4. Confirm the door stays locked.
       - V3 Unsolved-first message (dark): 1. Step inside. 2. Solve only one puzzle. 3. Open the door and type any digits. 4. Confirm the status reads "Not quite. Solve every puzzle first." followed by the digits-found text. 5. Type the true first digit repeated and confirm the same message.
       - V4 Step-inside failure path (light columns): 1. Reload in the gallery. 2. In the DevTools console run `delete window.crypto` and then `window.crypto`; if it is not `undefined`, run `Object.defineProperty(window, "crypto", { value: undefined, configurable: true })`. 3. Click the theme button and "Step inside". 4. Confirm the dialog stays open, the status reads "The lock would not set. Please try again." with no "Not quite." prefix, and the page stays in the light theme. 5. Confirm the console shows no new error. 6. Click "Stay in the gallery", reload, and confirm "Step inside" works again.
-      - V5 Slots and status digits (dark): 1. Step inside and confirm six bullets. 2. Solve puzzle 1 and confirm slot 1 shows the digit that the status gave and slots 2 to 6 show bullets. 3. Reopen painting 1 and confirm the status shows the same digit. 4. In Elements, select `#slots` and confirm unsolved spans have text `•` only. 5. Repeat after solving puzzle 4 to check the slot index matches the artwork index.
+      - V5 Slots and status digits (dark): 1. Step inside and confirm six bullets. 2. Solve puzzle 1 and confirm slot 1 shows the digit that the status gave and slots 2 to 6 show bullets. 3. Reopen painting 1 and confirm the status shows the same digit. 4. In Elements, select `#slots` and confirm unsolved spans have text `â€¢` only. 5. Repeat after solving puzzle 4 to check the slot index matches the artwork index.
       - V6 Return then step inside again (dark, 1440 and 390): 1. Escape. 2. Click "Return to the gallery". 3. Confirm the light theme, slots hidden and the progress counter at 0 viewed. 4. Step inside again and confirm six bullets and `0/6 solved`. 5. Type the previous game's code at the door after solving all six; record whether it is rejected (a match is possible by chance, only note it).
       - V7 No code leaks (1440 dark, once): 1. Solve all six and note the code. 2. Check the address bar: no code in the hash or query. 3. Application tab: Local Storage and Session Storage have no entry containing the code. 4. Console tab: no output during the whole game. 5. Elements tab, Ctrl+F the code string: no match in any attribute. 6. In the console run `JSON.stringify([...document.querySelectorAll("*")].flatMap(e => [...e.attributes].map(a => a.value)).filter(v => v.includes("<code>")))` with the real code and confirm `[]`.
       - V8a Six paintings and six slots (390 and 1440, both themes; 768 cells pre-filled `n/a`): 1. Set the window size. 2. Walk with Next and confirm six paintings are reachable. 3. In dark, confirm six slots visible.
@@ -153,7 +153,7 @@ Ground rules for every task:
     - Browser check: 1. Open `.kiro/specs/per-game-door-code/verification.md` in the editor preview and confirm the table renders. 2. Reload `http://localhost:8080/`. 3. Confirm the gallery loads and the console is empty.
     - _Requirements: 6.7, 6.8, 6.9, 2.7, 2.8, 3.4, 8.14_
 
-  - [ ] 6.2 Final checkpoint - Ensure all tests pass and the loop works (DEFERRED, see Deferred tasks)
+  - [-] 6.2 Final checkpoint - Ensure all tests pass and the loop works (DEFERRED, see Deferred tasks)
     - Run `node --test` and ensure all tests pass, ask the user if questions arise. Confirm no application file other than the ones named in tasks 1 to 4 changed (`git status`).
     - Browser check: 1. Serve the repo and run one full playthrough at 1440px (six puzzles, six-digit code, escape, return). 2. Repeat the first two steps at 390px. 3. Confirm the console is empty. 4. Open `verification.md` and fill in the table; report every FAIL to the user.
     - _Requirements: 8.12, 8.13, 8.14_
@@ -242,3 +242,4 @@ Tasks 3.1, 3.2 and 3.3 each depend on the previous one and run in separate waves
   ]
 }
 ```
+
