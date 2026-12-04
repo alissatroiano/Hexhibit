@@ -1,0 +1,259 @@
+{
+  "note": "Single source of truth for assets/images/art/. A null field is unverified and must not be guessed. holding is the museum or collection that owns the work (null when not recorded). notes, when present, are owner-supplied verified facts a plaque may use. needsDetails is true when any of artist, year, medium or credit is null.",
+  "exampleThemes": [
+    "Post-Impressionism",
+    "Van Gogh's portraits",
+    "From Renaissance to Cubism: the portrait",
+    "Night and moonlight scenes",
+    "Skies, storms and the sea",
+    "Crowds and everyday life"
+  ],
+  "works": [
+    {
+      "id": "a-sunday-on-la-grande-jatte-1884",
+      "title": "A Sunday on La Grande Jatte",
+      "artist": "Georges Seurat",
+      "year": "1884-1886",
+      "medium": "Oil on canvas",
+      "holding": null,
+      "credit": null,
+      "image": "assets/images/art/a-sunday-on-la-grande-jatte-1884.jpg",
+      "hauntedImage": null,
+      "tags": [
+        "nineteenth-century",
+        "post-impressionism",
+        "pointillism",
+        "crowd",
+        "park",
+        "river",
+        "neo-impressionism"
+      ],
+      "needsDetails": true
+    },
+    {
+      "id": "approaching-storm",
+      "title": "Approaching Storm",
+      "artist": "Eugène Louis Boudin",
+      "year": "1864",
+      "medium": "Oil on cradled panel",
+      "holding": null,
+      "credit": "Eugène Louis Boudin, Approaching Storm, 1864. Mr. and Mrs. Lewis Larned Coburn Memorial Collection. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/27764",
+      "image": "assets/images/art/approaching-storm.jpg",
+      "hauntedImage": null,
+      "tags": [
+        "nineteenth-century",
+        "sea",
+        "beach",
+        "storm",
+        "crowd",
+        "open-air"
+      ],
+      "needsDetails": false
+    },
+    {
+      "id": "fishing-boats-with-hucksters-bargaining-for-fish",
+      "title": "Fishing Boats with Hucksters Bargaining for Fish",
+      "artist": "Joseph Mallord William Turner",
+      "year": "1837–38",
+      "medium": "Oil on canvas",
+      "holding": null,
+      "credit": "Joseph Mallord William Turner, Fishing Boats with Hucksters Bargaining for Fish, 1837–38. Mr. and Mrs. W. W. Kimball Collection. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/4796",
+      "image": "assets/images/art/fishing-boats-with-hucksters-bargaining-for-fish.jpg",
+      "hauntedImage": null,
+      "tags": [
+        "nineteenth-century",
+        "sea",
+        "boats",
+        "storm",
+        "crowd",
+        "romanticism"
+      ],
+      "needsDetails": false
+    },
+    {
+      "id": "moonrise",
+      "title": "Moonrise",
+      "artist": null,
+      "year": null,
+      "medium": null,
+      "holding": null,
+      "credit": null,
+      "image": "assets/images/art/moonrise.jpg",
+      "hauntedImage": null,
+      "tags": [
+        "night",
+        "moonlight",
+        "sky"
+      ],
+      "needsDetails": true
+    },
+    {
+      "id": "pardon-in-brittany",
+      "title": "Pardon in Brittany",
+      "artist": "Gaston La Touche",
+      "year": "1896",
+      "medium": "Oil on canvas",
+      "holding": null,
+      "credit": "Gaston La Touche, Pardon in Brittany, 1896. Mr. and Mrs. Martin A. Ryerson Collection. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/111656",
+      "image": "assets/images/art/pardon-in-brittany.jpg",
+      "hauntedImage": null,
+      "tags": [
+        "nineteenth-century",
+        "crowd",
+        "festival",
+        "candles"
+      ],
+      "needsDetails": false
+    },
+    {
+      "id": "seduction-scene-on-a-terrace-by-moonlight",
+      "title": "Seduction Scene on a Terrace by Moonlight",
+      "artist": "Mughal",
+      "year": "18th century",
+      "medium": "Opaque watercolor with gold on paper",
+      "holding": null,
+      "credit": "Mughal, Seduction Scene on a Terrace by Moonlight, 18th century. Everett and Ann McNear Collection. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/120669",
+      "image": "assets/images/art/seduction-scene-on-a-terrace-by-moonlight.jpg",
+      "hauntedImage": null,
+      "tags": [
+        "eighteenth-century",
+        "night",
+        "moonlight",
+        "miniature",
+        "mughal"
+      ],
+      "needsDetails": false
+    },
+    {
+      "id": "self-portrait",
+      "title": "Self-Portrait",
+      "artist": "Walter Shirlaw",
+      "year": "1878",
+      "medium": "Oil on canvas",
+      "holding": null,
+      "credit": "Walter Shirlaw, Self-Portrait, 1878. Gift of Joseph M. Rogers. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/11",
+      "image": "assets/images/art/self-portrait.jpg",
+      "hauntedImage": null,
+      "tags": [
+        "nineteenth-century",
+        "portrait",
+        "self-portrait"
+      ],
+      "needsDetails": false
+    },
+    {
+      "id": "the-girl-by-the-window",
+      "title": "The Girl by the Window",
+      "artist": "Edvard Munch",
+      "year": "1893",
+      "medium": "Oil on canvas",
+      "holding": null,
+      "credit": "Edvard Munch, The Girl by the Window, 1893. Searle Family Trust and Goldabelle McComb Finn endowments; Charles H. and Mary F. S. Worcester Collection. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/154235",
+      "image": "assets/images/art/the-girl-by-the-window.jpg",
+      "hauntedImage": null,
+      "tags": [
+        "nineteenth-century",
+        "night",
+        "moonlight",
+        "interior",
+        "window"
+      ],
+      "needsDetails": false
+    },
+    {
+      "id": "the-bedroom",
+      "title": "The Bedroom",
+      "artist": "Vincent van Gogh",
+      "year": "1889",
+      "medium": "Oil on canvas",
+      "holding": null,
+      "credit": "Vincent van Gogh, The Bedroom, 1889. Helen Birch Bartlett Memorial Collection. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/28560",
+      "image": "assets/images/art/the-bedroom.jpg",
+      "hauntedImage": null,
+      "tags": [
+        "nineteenth-century",
+        "post-impressionism",
+        "interior",
+        "bold-color",
+        "still-life-objects"
+      ],
+      "needsDetails": false
+    },
+    {
+      "id": "at-the-circus-the-bareback-rider-au-cirque-ecuyere",
+      "title": "At the Circus: The Bareback Rider (Au Cirque: Écuyère)",
+      "artist": "Henri de Toulouse-Lautrec",
+      "year": "1888",
+      "medium": "Oil on vellum",
+      "holding": null,
+      "credit": "Henri de Toulouse-Lautrec, At the Circus: The Bareback Rider (Au Cirque: Écuyère), 1888. Patterson/Taylor Acquisition Fund; Mr. and Mrs. Donald W. Patterson Endowment Fund. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/204686",
+      "image": "assets/images/art/at-the-circus-the-bareback-rider-au-cirque-ecuyere.jpg",
+      "hauntedImage": null,
+      "tags": [
+        "nineteenth-century",
+        "post-impressionism",
+        "circus",
+        "performance",
+        "everyday-objects"
+      ],
+      "needsDetails": false
+    },
+    {
+      "id": "apples",
+      "title": "Apples",
+      "artist": "Henri Matisse",
+      "year": "1916",
+      "medium": "Oil on canvas",
+      "holding": null,
+      "credit": "Henri Matisse, Apples, 1916. Gift of Florene May Schoenborn and Samuel A. Marx. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/64001",
+      "image": "assets/images/art/apples.jpg",
+      "hauntedImage": null,
+      "tags": [
+        "twentieth-century",
+        "still-life",
+        "fruit",
+        "bold-color",
+        "flat-shapes"
+      ],
+      "needsDetails": false
+    },
+    {
+      "id": "the-basket-of-apples",
+      "title": "The Basket of Apples",
+      "artist": "Paul Cezanne",
+      "year": "c. 1893",
+      "medium": "Oil on canvas",
+      "holding": null,
+      "credit": "Paul Cezanne, The Basket of Apples, c. 1893. Helen Birch Bartlett Memorial Collection. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/111436",
+      "image": "assets/images/art/the-basket-of-apples.jpg",
+      "hauntedImage": null,
+      "tags": [
+        "nineteenth-century",
+        "post-impressionism",
+        "still-life",
+        "fruit",
+        "everyday-objects"
+      ],
+      "needsDetails": false
+    },
+    {
+      "id": "trompe-l-oeil-still-life-with-a-flower-garland-and-a-curtain",
+      "title": "Trompe-l'Oeil Still Life with a Flower Garland and a Curtain",
+      "artist": "Adriaen van der Spelt",
+      "year": "1658",
+      "medium": "Oil on panel",
+      "holding": null,
+      "credit": "Adriaen van der Spelt, Trompe-l'Oeil Still Life with a Flower Garland and a Curtain, 1658. Wirt D. Walker Fund. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/66042",
+      "image": "assets/images/art/trompe-l-oeil-still-life-with-a-flower-garland-and-a-curtain.jpg",
+      "hauntedImage": null,
+      "tags": [
+        "seventeenth-century",
+        "still-life",
+        "flowers",
+        "trompe-l-oeil",
+        "curtain"
+      ],
+      "needsDetails": false
+    }
+  ]
+}

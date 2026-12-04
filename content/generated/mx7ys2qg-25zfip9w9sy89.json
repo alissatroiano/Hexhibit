@@ -1,0 +1,138 @@
+{
+  "title": "From Renaissance to Cubism: the portrait",
+  "messages": {
+    "enterEscape": "Closing time, dear guest. A confession from your curator: this collection holds no Renaissance panels and no Cubist canvases, and only one true portrait, a self-portrait. The other three works are the closest company I can offer: figures and faces from the nineteenth century, studied as people rather than as portraits. The lights go out, the doors seal behind you, and you start at the entrance. Your progress is kept in this tab. Trust what you studied. Shall we begin?",
+    "doorLocked": "The old lock waits, cold and patient. Each painting keeps one digit of the code. Solve their puzzles and they will give them up.",
+    "doorUnlocked": "Listen. The bolt has slipped free and the door stands open. The faces on these walls watch you go, fondly.",
+    "exitClosed": "Not yet, dear guest. The exit stays closed while the gallery is open. Linger with these faces. What they teach you now, you will need after dark.",
+    "escaped": "The door swings wide and the cool evening air greets you. You looked closely at the faces, and they rewarded you. The corridor will remember you.",
+    "doorNudge": "The lock does not stir. Look again at each digit and the order you placed them in.",
+    "digitsFound": "The corridor has surrendered {found} of its {total} digits."
+  },
+  "ui": {
+    "escapeCta": "Enter After-Hours Escape →",
+    "afterHoursHint": "The lantern is yours. Move your pointer to steer its beam, or use Tab and the arrow keys to drift between paintings. Press Enter or Space to look closer.",
+    "solvedMarker": "SOLVED",
+    "viewedMarker": "VIEWED",
+    "lockedLabel": "LOCKED",
+    "unlockedLabel": "UNLOCKED",
+    "modeAnnouncement": "After-Hours has begun. The doors are locked, and the faces are waiting.",
+    "sessionResumed": "Your escape room session was resumed."
+  },
+  "artworks": [
+    {
+      "id": "self-portrait",
+      "title": "Self-Portrait",
+      "artist": "Walter Shirlaw",
+      "year": "1878",
+      "medium": "Oil on canvas",
+      "size": "70.2 × 53.4 cm (27 5/8 × 21 in.)",
+      "curatorNote": "The American painter Walter Shirlaw turned his brush on himself. He signed his name and a year at the lower right of the canvas: W. Shirlaw, 1878. The museum records no story of the sitting, so the portrait keeps its own counsel.",
+      "lesson": "In a self-portrait the artist and the sitter are the same person. Shirlaw, who lived from 1838 to 1909, painted this one in oil on canvas. He signed it at the lower right, beside the year. It came to the museum as a gift of Joseph M. Rogers.",
+      "colors": ["#5a2a24", "#150a09"],
+      "alt": "A self-portrait of the painter Walter Shirlaw, signed at the lower right.",
+      "puzzle": {
+        "type": "choice",
+        "prompt": "Walter Shirlaw signed this self-portrait with his name and a year. In which part of the canvas?",
+        "options": [
+          "Upper left",
+          "Lower left",
+          "Lower right",
+          "Upper right"
+        ],
+        "correctIndex": 2,
+        "hint": "Both the curator note and the lesson say where he signed.",
+        "nudge": "Not that corner. Reread the curator note's sentence about the signature and find the corner it names.",
+        "explanation": "Shirlaw signed \"W. Shirlaw\" and the year at the lower right of the canvas."
+      },
+      "image": "assets/images/art/self-portrait.jpg",
+      "credit": "Walter Shirlaw, Self-Portrait, 1878. Gift of Joseph M. Rogers. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/11"
+    },
+    {
+      "id": "the-girl-by-the-window",
+      "title": "The Girl by the Window",
+      "artist": "Edvard Munch",
+      "year": "1893",
+      "medium": "Oil on canvas",
+      "size": "96.5 × 65.4 cm (38 × 25 3/4 in.)",
+      "curatorNote": "A girl in her nightgown stands before a window in the dead of night and gazes out at the street from her darkened room. Her face stays hidden from us, which makes this a figure study rather than a portrait of a known sitter. She draws back a curtain. Look down as well: moonlight lays glowing rectangles across the sharply tilted floor.",
+      "lesson": "Edvard Munch painted this in oil on canvas, in the same year as The Scream. Around that time he wrote a manifesto declaring that artists should depict \"living people who breathe and feel, suffer and love.\" The girl is one of those people, caught in a quiet moment. Her hand holds back a pale curtain.",
+      "colors": ["#3b4a5c", "#121618"],
+      "alt": "A brown-haired girl in a nightgown stands in a dark room, gazing out a window into a brighter night. Her face is unseen and her hand draws back a pale curtain.",
+      "puzzle": {
+        "type": "riddle",
+        "prompt": "The girl keeps her face from us. What does her hand draw back as she gazes out at the street?",
+        "answers": [
+          "curtain",
+          "a curtain",
+          "the curtain",
+          "pale curtain",
+          "a pale curtain",
+          "the pale curtain"
+        ],
+        "hint": "Look for the one-word object in the curator note that she draws back from the window.",
+        "nudge": "Close. Reread the curator note's sentence that begins with her. It names the thing her hand moves.",
+        "explanation": "Munch shows the girl drawing back a pale curtain, the one gesture that tells us how she watches the night."
+      },
+      "image": "assets/images/art/the-girl-by-the-window.jpg",
+      "credit": "Edvard Munch, The Girl by the Window, 1893. Searle Family Trust and Goldabelle McComb Finn endowments; Charles H. and Mary F. S. Worcester Collection. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/154235"
+    },
+    {
+      "id": "at-the-circus-the-bareback-rider-au-cirque-ecuyere",
+      "title": "At the Circus: The Bareback Rider (Au Cirque: Écuyère)",
+      "artist": "Henri de Toulouse-Lautrec",
+      "year": "1888",
+      "medium": "Oil on vellum",
+      "size": "Not recorded in this exhibition's source catalog",
+      "curatorNote": "Step into the ring with Henri de Toulouse-Lautrec. The title names a bareback rider, a performer who rides a horse without a saddle. Our catalog records the medium as oil on vellum, and it does not record the painting's size, so I will not guess at it.",
+      "lesson": "Vellum is a fine surface made from animal skin, and Toulouse-Lautrec painted this scene on it in oil. Our catalog tags it as a circus and performance subject, a figure caught at work rather than a formal portrait. Beyond that, the catalog tells no more of its story.",
+      "colors": ["#7a4a2e", "#1a100c"],
+      "alt": "A circus scene by Henri de Toulouse-Lautrec with a bareback rider.",
+      "puzzle": {
+        "type": "choice",
+        "prompt": "On what surface did Toulouse-Lautrec paint this bareback rider?",
+        "options": [
+          "Oil on canvas",
+          "Oil on vellum",
+          "Watercolor on paper",
+          "Oil on cradled panel"
+        ],
+        "correctIndex": 1,
+        "hint": "The curator note and the lesson both name a fine surface made from animal skin.",
+        "nudge": "Not that one. Reread the curator note's medium line and match its words to an option.",
+        "explanation": "The catalog records this work as oil on vellum, a surface made from animal skin."
+      },
+      "image": "assets/images/art/at-the-circus-the-bareback-rider-au-cirque-ecuyere.jpg",
+      "credit": "Henri de Toulouse-Lautrec, At the Circus: The Bareback Rider (Au Cirque: Écuyère), 1888. Patterson/Taylor Acquisition Fund; Mr. and Mrs. Donald W. Patterson Endowment Fund. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/204686"
+    },
+    {
+      "id": "pardon-in-brittany",
+      "title": "Pardon in Brittany",
+      "artist": "Gaston La Touche",
+      "year": "1896",
+      "medium": "Oil on canvas",
+      "size": "100.5 × 110.5 cm (39 9/16 × 43 1/2 in.)",
+      "curatorNote": "The title carries us to Brittany. The museum's catalogue names who and what gathers here: women and men, headdresses, a horse, and candles with a candleholder. This is a crowd of faces, not a single portrait. The French painter Gaston La Touche signed the lower left corner: G. La Touche.",
+      "lesson": "La Touche, who lived from 1854 to 1913, painted this in oil on canvas. The museum record lists it in the 1934 exhibition A Century of Progress: Exhibition of Paintings and Sculpture, held at the Art Institute of Chicago. It tells no more of its story. Where the archive falls silent, let your eyes do the reading. Look for the signature at the lower left.",
+      "colors": ["#8a6a80", "#1c1a2e"],
+      "alt": "A gathering of women and men in headdresses in Brittany, with a horse and candles among them.",
+      "puzzle": {
+        "type": "riddle",
+        "prompt": "A name is signed in the lower left corner of this crowd scene. Whose name is it?",
+        "answers": [
+          "la touche",
+          "g. la touche",
+          "g la touche",
+          "gaston la touche",
+          "latouche",
+          "gaston latouche"
+        ],
+        "hint": "The curator note quotes the signature exactly as it appears at the lower left.",
+        "nudge": "Not quite. Find the corner named in the curator note, then read the signature quoted right after it.",
+        "explanation": "La Touche signed the lower left corner of the canvas with the words G. La Touche."
+      },
+      "image": "assets/images/art/pardon-in-brittany.jpg",
+      "credit": "Gaston La Touche, Pardon in Brittany, 1896. Mr. and Mrs. Martin A. Ryerson Collection. Art Institute of Chicago, CC0 public domain. https://www.artic.edu/artworks/111656"
+    }
+  ]
+}

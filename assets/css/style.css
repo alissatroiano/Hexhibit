@@ -1349,7 +1349,11 @@ body:has(#daylight-gallery:not([hidden])) .bar {
 }
 
 .navbtn:hover {
+<<<<<<< HEAD
     border-color: var(--accent);
+=======
+    border-color: var(--ink)
+>>>>>>> 3488efc4b5df9ba21b5a0289dc7aeed18517e9f2
 }
 
 /* The browser sets aria-expanded on popover buttons, so the open panel's button stays filled (text and shape, not color alone). */
@@ -1400,7 +1404,7 @@ body:has(#daylight-gallery:not([hidden])) .bar {
     letter-spacing: .16em;
     text-transform: uppercase;
     color: var(--muted);
-    margin-bottom: 15px;
+    margin-bottom: .4rem
 }
 
 .guide-lead,
@@ -1760,6 +1764,7 @@ body:has(#daylight-gallery:not([hidden])) .bar {
 
 .navbtn#help-light,
 .navbtn#help-dark {
+<<<<<<< HEAD
     border-color: var(--ink);
     color: rgba(253, 32, 32, 0.902);
 }
@@ -1768,6 +1773,9 @@ body:has(#daylight-gallery:not([hidden])) .bar {
     background-color: var(--bad);
     border-color: var(--bad);
     color: var(--ceil);
+=======
+    border-color: var(--ink)
+>>>>>>> 3488efc4b5df9ba21b5a0289dc7aeed18517e9f2
 }
 
 .guide .btn {
