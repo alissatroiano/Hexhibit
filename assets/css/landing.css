@@ -33,7 +33,6 @@ body {
 }
 
 a {
-    color: inherit;
     text-decoration: none;
     font-weight: 200;
 }
@@ -61,18 +60,23 @@ section.jumbotron {
 }
 
 .open-btn {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(30px);
+    color: rgba(255, 255, 255, 0.8);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-height: 44px;
     min-width: 44px;
-    padding: 10px 16px;
-    background-color: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(30px);
-    color: rgba(255, 255, 255, 0.8);
-    border-radius: 15px;
-    cursor: pointer;
+    max-width: 100%;
+    padding: 12px 28px;
+    border-radius: 14px;
+    text-transform: uppercase;
+    font-family: "Antonio", sans-serif;
+    text-align: center;
+    transform: translateY(105%);
+    animation: rise 3.15s var(--ease) forwards;
 }
 
 .open-btn:hover {
@@ -93,11 +97,29 @@ section.jumbotron {
 
 .modal-box {
     position: relative;
-    background: #fff;
+    background: #970a0ac1;
     padding: 24px;
     border-radius: 8px;
     max-width: 420px;
+    color: #fafafa;
     width: 90%;
+}
+
+h2.modal-title {
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    font-family: 'Antonio', sans-serif;
+    letter-spacing: 1px;
+    font-size: 2.5rem;
+}
+
+i.fa-solid.fa-person-chalkboard {
+    color: var(--accent);
+}
+
+.modal-body-text {
+    margin: 10px;
+    font-size: 1.25rem;
 }
 
 .close-btn {
@@ -116,7 +138,6 @@ section.jumbotron {
 a.instruction,
 label.modal-toggle {
     background: none;
-    color: red;
 }
 
 .nav {
@@ -134,11 +155,11 @@ label.modal-toggle {
     animation: fade 0.9s 0.9s var(--ease) forwards;
 }
 
-a.logo {
+p.logo {
     font-weight: 300;
     font-family: Antonio, "Bebas Neue", Impact, "Arial Narrow", sans-serif;
     letter-spacing: -0.02em;
-    font-size: 17px;
+    font-size: 20px;
     color: #fafafa;
 }
 
@@ -168,9 +189,13 @@ a.cta-btn {
     text-transform: uppercase;
     font-family: "Antonio", sans-serif;
     text-align: center;
-    margin-top: 20px;
     transform: translateY(105%);
     animation: rise 3.15s var(--ease) forwards;
+    margin: 0px 10px;
+}
+
+i {
+    margin: 0 auto;
 }
 
 a.cta-btn:hover {
@@ -189,6 +214,40 @@ a.cta-btn:hover {
 
 .nav-r a {
     position: relative;
+}
+
+/* Tooltip: right-aligned under the button so it never overflows the viewport */
+.nav-r a[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    white-space: nowrap;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: rgba(14, 14, 16, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 12px;
+    font-family: Phenomena, system-ui, sans-serif;
+    letter-spacing: 0.08em;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    z-index: 10;
+}
+
+.nav-r a[data-tooltip]:hover::after,
+.nav-r a[data-tooltip]:focus-visible::after {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-r a[data-tooltip]::after {
+        transition: none;
+    }
 }
 
 .nav-r {
@@ -310,14 +369,14 @@ span.hex {
 /* Intro video stage. It stays a fixed overlay so the intro covers the page
    until it ends or is skipped. 100dvh tracks the mobile browser toolbar, with
    100vh as the fallback for browsers without dynamic viewport units. */
-.video-intro-wrapper {
+    div#videoIntroWrapper,
+   .video-intro-wrapper {
     position: fixed;
     inset: 0;
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
+    max-width: 100%;
+    height: auto;
     overflow: hidden;
-    background-size: contain;
+    background-size: cover;
     z-index: 9999;
     background: #000;
     transition: opacity 0.8s ease, visibility 0.8s ease;
@@ -327,6 +386,10 @@ span.hex {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
+}
+
+button#nl-badge {
+    display: none;
 }
 
 /* object-fit: cover fills any aspect ratio, so there are no letterbox bars. */

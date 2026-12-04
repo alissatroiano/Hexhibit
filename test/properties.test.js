@@ -429,6 +429,16 @@ test("beamLight stays in [0,1], is 1 inside the rectangle and never grows with d
   );
 });
 
+// String(v) can throw for fc.anything() values (e.g. objects with a null prototype or a throwing
+// toString), which would mask the real assertion. This never throws.
+function safeString(v) {
+  try {
+    return String(v);
+  } catch {
+    return Object.prototype.toString.call(v);
+  }
+}
+
 test("beamLight and parseBeamCoord are total over arbitrary input", () => {
   fc.assert(
     fc.property(fc.anything(), fc.oneof(fc.double(), fc.string(), fc.constant(null)), fc.oneof(fc.double(), fc.string(), fc.constant(undefined)), (rect, x, y) => {
@@ -441,7 +451,7 @@ test("beamLight and parseBeamCoord are total over arbitrary input", () => {
     fc.property(fc.anything(), fc.integer({ min: 1, max: 4000 }), (v, size) => {
       const n = parseBeamCoord(v, size);
       assert.equal(typeof n, "number");
-      assert.ok(Number.isFinite(n) || typeof v === "string", `non-finite for ${String(v)}`);
+      assert.ok(Number.isFinite(n) || typeof v === "string", `non-finite for ${safeString(v)}`);
     }),
     RUNS
   );

@@ -29,7 +29,7 @@
     <!-- Shown instead of "Locked in" once the player has escaped, so "Stay a moment" never strands them in the corridor. -->
     <button class="navbtn" id="return-gallery" type="button" hidden>Return to gallery</button>
     <button class="navbtn" id="help-light" type="button" data-open="welcome">Help</button>
-    <button class="navbtn" id="help-dark" type="button" popovertarget="guide-help">Help</button>
+    <button class="navbtn drip-text" id="help-dark" type="button" popovertarget="guide-help">Help</button>
   </nav>
   <div class="status"><span id="prog"></span><div class="slots" id="slots" role="group" aria-label="Door code"></div></div>
 </header>
@@ -46,7 +46,7 @@
 </div>
 <div class="bar">
   <button class="btn ghost" id="prev" aria-label="Previous stop">Back</button>
-  <span class="pill hint">W/S or scroll to walk · Use your finger or mouse to look around · Click a painting when you're beside it</span>
+  <span class="pill hint">W/S or scroll to walk Â· Use your finger or mouse to look around Â· Click a painting when you're beside it</span>
   <button class="btn" id="next" aria-label="Next stop">Next</button>
 </div>
 <div class="modal" id="modal" aria-hidden="true"><div class="card" role="dialog" aria-modal="true" aria-labelledby="mt">
@@ -59,13 +59,15 @@
 <dialog class="guide" id="welcome" aria-labelledby="welcome-title">
   <form method="dialog">
     <button class="x" aria-label="Close welcome">&times;</button>
-    <p class="guide-kicker">Welcome to Hexhibit</p>
-    <h2 id="welcome-title">Look closely. Then escape.</h2>
-    <p class="guide-lead">People give a masterpiece about twenty seconds. Here, you will need more.</p>
+    <p class="guide-kicker rise-blur">Welcome to Hexhibit</p>
+    <h2 class="welcome-title ghost-text" id="welcome-title">Look closely. Then escape.</h2>
+    <p class="guide-lead">Most people spend twenty seconds looking at a masterpiece... 
+      <br>
+      <strong>Here, you'll need more</strong> </p>
     <ol class="guide-cards">
-      <li><strong>01 Study</strong><span>Walk the gallery by day. Click each painting and read every plaque.</span></li>
-      <li><strong>02 Escape</strong><span>After dark, each painting hides a puzzle built from what you studied.</span></li>
-      <li><strong>03 Exit</strong><span>Solve every puzzle, enter the door code, get out.</span></li>
+      <li><strong class="ghost-text">01 Study</strong><span>Browse the gallery by day. Click each painting and read every plaque.</span></li>
+      <li><strong class="ghost-text">02 Escape</strong><span>After dark, each painting hides a puzzle built from what you studied.</span></li>
+      <li><strong class="ghost-text">03 Exit</strong><span>Solve every puzzle, enter the door code, get out.</span></li>
     </ol>
     <p class="guide-kicker">Once you step inside you are locked in. Progress is saved if you reload.</p>
     <div class="guide-actions"><button class="btn" id="welcome-begin" autofocus>Begin</button></div>

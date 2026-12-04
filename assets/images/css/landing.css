@@ -1,0 +1,472 @@
+/* Phenomena (body font). Declared here against the font files directly: the fonts.cdnfonts.com stylesheet URL sits behind a
+   bot check that can return a 403 page instead of CSS, while the .woff files are served with CORS to any origin. */
+@font-face { font-family: 'Phenomena'; font-style: normal; font-weight: 300; font-display: swap; src: local('Phenomena Light'), url('https://fonts.cdnfonts.com/s/58106/Phenomena-Light.woff') format('woff') }
+@font-face { font-family: 'Phenomena'; font-style: normal; font-weight: 400; font-display: swap; src: local('Phenomena'), url('https://fonts.cdnfonts.com/s/58106/Phenomena-Regular.woff') format('woff') }
+@font-face { font-family: 'Phenomena'; font-style: normal; font-weight: 700; font-display: swap; src: local('Phenomena Bold'), url('https://fonts.cdnfonts.com/s/58106/Phenomena-Bold.woff') format('woff') }
+:root {
+    --bg: #f1efea;
+    --ink: #121211;
+    --mute: #6f6c66;
+    --line: rgba(18, 18, 17, 0.12);
+    --accent: #fc0317;
+    --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+    --pad: clamp(18px, 3vw, 40px);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.5 Phenomena, system-ui, sans-serif;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    font-weight: 200;
+}
+
+section.jumbotron {
+    background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.625)),
+        url("https://images.unsplash.com/photo-1518998053901-5348d3961a04?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    max-width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: auto;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* ---------- nav ---------- */
+.nav {
+    font-family: "Antonio", sans-serif;
+    text-transform: uppercase;
+}
+
+.open-btn {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(30px);
+    color: rgba(255, 255, 255, 0.8);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    max-width: 100%;
+    padding: 12px 28px;
+    border-radius: 14px;
+    text-transform: uppercase;
+    font-family: "Antonio", sans-serif;
+    text-align: center;
+    transform: translateY(105%);
+    animation: rise 3.15s var(--ease) forwards;
+}
+
+.open-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+    z-index: 1000;
+}
+
+.modal-box {
+    position: relative;
+    background: #970a0ac1;
+    padding: 24px;
+    border-radius: 8px;
+    max-width: 420px;
+    color: #fafafa;
+    width: 90%;
+}
+
+h2.modal-title {
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    font-family: 'Antonio', sans-serif;
+    letter-spacing: 1px;
+    font-size: 2.5rem;
+}
+
+i.fa-solid.fa-person-chalkboard {
+    color: var(--accent);
+}
+
+.modal-body-text {
+    margin: 10px;
+    font-size: 1.25rem;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.modal-toggle:checked+.modal-backdrop {
+    opacity: 1;
+    visibility: visible;
+}
+
+a.instruction,
+label.modal-toggle {
+    background: none;
+}
+
+.nav {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 18px var(--pad);
+    font-size: 14px;
+    color: var(--ink);
+    transition: color 0.4s var(--ease), transform 0.6s var(--ease);
+    opacity: 0;
+    animation: fade 0.9s 0.9s var(--ease) forwards;
+}
+
+p.logo {
+    font-weight: 300;
+    font-family: Antonio, "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+    letter-spacing: -0.02em;
+    font-size: 20px;
+    color: #fafafa;
+}
+
+div.row {
+    display: flex;
+    align-content: center;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    padding: 0 var(--pad) 48px;
+    width: 100%;
+}
+
+a.cta-btn {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(30px);
+    color: rgba(255, 255, 255, 0.8);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    max-width: 100%;
+    padding: 12px 28px;
+    border-radius: 14px;
+    text-transform: uppercase;
+    font-family: "Antonio", sans-serif;
+    text-align: center;
+    transform: translateY(105%);
+    animation: rise 3.15s var(--ease) forwards;
+    margin: 0px 10px;
+}
+
+i {
+    margin: 0 auto;
+}
+
+a.cta-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.logo strong {
+    font-weight: 600;
+}
+
+.logo sup {
+    font-size: 9px;
+    font-weight: 400;
+    margin-left: 1px;
+}
+
+.nav-r a {
+    position: relative;
+}
+
+/* Tooltip: right-aligned under the button so it never overflows the viewport */
+.nav-r a[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    white-space: nowrap;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: rgba(14, 14, 16, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 12px;
+    font-family: 'Futura-PT', sans-serif;
+    letter-spacing: 0.08em;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    z-index: 10;
+}
+
+.nav-r a[data-tooltip]:hover::after,
+.nav-r a[data-tooltip]:focus-visible::after {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-r a[data-tooltip]::after {
+        transition: none;
+    }
+}
+
+.nav-r {
+    display: flex;
+    gap: 24px;
+    justify-content: flex-end;
+}
+
+/* ---------- hero copy ---------- */
+.hero {
+    min-height: 66vh;
+    padding: 120px var(--pad) 44px;
+    display: grid;
+    grid-template-columns: 1fr minmax(260px, 360px);
+    align-items: end;
+    gap: 40px;
+    font-family: "Antonio", sans-serif;
+}
+
+.headline {
+    font-weight: 500;
+    letter-spacing: -0.055em;
+    line-height: 0.9;
+    font-size: clamp(52px, 13vw, 176px);
+    text-align: center;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    color: #fafafa;
+    margin: 0px auto;
+}
+
+.headline em {
+    font-family: "Antonio", sans-serif;
+    font-style: italic;
+    font-weight: 400;
+    text-align: center;
+    letter-spacing: -0.02em;
+    padding-right: 0.04em;
+}
+
+.subtitle {
+    color: red;
+    margin: 20px auto;
+    text-align: center;
+    display: inline-block;
+    transform: translateY(105%);
+    animation: rise 1.15s var(--ease) forwards;
+}
+
+
+span.hex {
+    color: #fc0317;
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(0);
+    }
+}
+
+@keyframes fade {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes drop {
+    from {
+        translate: 0 60px;
+        opacity: 0;
+    }
+
+    to {
+        translate: 0 0;
+        opacity: 1;
+    }
+}
+
+@media (max-width: 1024px) {
+    .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding-top: 110px;
+        gap: 16px;
+    }
+}
+
+@media (max-width: 820px) {
+    .links {
+        display: none;
+    }
+
+    .nav {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding-top: 110px;
+    }
+
+    .cols {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01s !important;
+        animation-delay: 0s !important;
+        transition: none !important;
+    }
+}
+
+/* Intro video stage. It stays a fixed overlay so the intro covers the page
+   until it ends or is skipped. 100dvh tracks the mobile browser toolbar, with
+   100vh as the fallback for browsers without dynamic viewport units. */
+    div#videoIntroWrapper,
+   .video-intro-wrapper {
+    position: fixed;
+    inset: 0;
+    max-width: 100%;
+    height: auto;
+    overflow: hidden;
+    background-size: cover;
+    z-index: 9999;
+    background: #000;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.video-intro-wrapper.fade-out {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+button#nl-badge {
+    display: none;
+}
+
+/* object-fit: cover fills any aspect ratio, so there are no letterbox bars. */
+.bg-video {
+    position: absolute;
+    inset: 0;
+    max-width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* Shared control styling. Solid dark plate with near-white text keeps the
+   contrast above 4.5:1 over any video frame. Offsets respect the notch and
+   home-indicator safe areas. */
+.skip-intro-btn,
+.mute-toggle-btn {
+    position: absolute;
+    bottom: max(20px, env(safe-area-inset-bottom));
+    z-index: 10001;
+    min-width: 44px;
+    min-height: 44px;
+    background: rgba(0, 0, 0, 0.72);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    padding: 10px 18px;
+    font-family: "Antonio", sans-serif;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    cursor: pointer;
+}
+
+.skip-intro-btn {
+    right: max(20px, env(safe-area-inset-right));
+}
+
+/* Opposite bottom corner from Skip, so the two never overlap on narrow screens. */
+.mute-toggle-btn {
+    left: max(20px, env(safe-area-inset-left));
+}
+
+.skip-intro-btn:hover,
+.mute-toggle-btn:hover {
+    border-color: #fff;
+    background: rgba(0, 0, 0, 0.9);
+}
+
+/* Keyboard focus rings. These controls sit on dark surfaces (the 0.625-0.75
+   black overlay on the jumbotron and the video), so a solid #fff outline gives
+   well over the 3:1 non-text contrast WCAG AA requires. The thin dark
+   box-shadow keeps the ring visible if the backdrop is ever light. */
+.mute-toggle-btn:focus-visible,
+.skip-intro-btn:focus-visible,
+a.cta-btn:focus-visible,
+.open-btn:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 5px rgba(0, 0, 0, 0.6);
+}
+
+/* .open-btn is a <label> for a hidden checkbox, so focus lands on the label's
+   wrapping link instead. Mirror the ring when that link is focused. */
+a.instructions:focus-visible .open-btn {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 5px rgba(0, 0, 0, 0.6);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}

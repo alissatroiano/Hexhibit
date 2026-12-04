@@ -1,0 +1,1897 @@
+<<<<<<< HEAD
+/* Phenomena (body font). Declared here against the font files directly: the fonts.cdnfonts.com stylesheet URL sits behind a
+   bot check that can return a 403 page instead of CSS, while the .woff files are served with CORS to any origin. */
+=======
+>>>>>>> 16844ab00afed03140448b00a4ffca046050459c
+@font-face { font-family: 'Phenomena'; font-style: normal; font-weight: 300; font-display: swap; src: local('Phenomena Light'), url('https://fonts.cdnfonts.com/s/58106/Phenomena-Light.woff') format('woff') }
+@font-face { font-family: 'Phenomena'; font-style: normal; font-weight: 400; font-display: swap; src: local('Phenomena'), url('https://fonts.cdnfonts.com/s/58106/Phenomena-Regular.woff') format('woff') }
+@font-face { font-family: 'Phenomena'; font-style: normal; font-weight: 700; font-display: swap; src: local('Phenomena Bold'), url('https://fonts.cdnfonts.com/s/58106/Phenomena-Bold.woff') format('woff') }
+/* Hexhibit — tokens: light = metro gallery, dark = escape room */
+
+:root {
+    --bg: #f4f3ef;
+    --wallA: #fafaf8;
+    --wallB: #e6e4de;
+    --floor1: #dcd8d0;
+    --floor2: #cdc8be;
+    --ceil: #fff;
+    --frame: #0e0e10;
+    --mat: #fff;
+    --ink: #0e0e10;
+    --muted: #6d6d74;
+    --accent: #0e0e10;
+    --panel: rgba(250, 250, 248, .86);
+    --line: rgba(14, 14, 16, .16);
+    --shadow: rgba(0, 0, 0, .28);
+    --vig: rgba(0, 0, 0, .06);
+    --door: #1b1b1f;
+    --doorb: #08080a;
+    --glow: rgba(14, 14, 16, .28);
+    --bad: #c4222d;
+    --void-ink: #ff5a5f;
+<<<<<<< HEAD
+    --font: Phenomena, system-ui, sans-serif;
+=======
+    --font: Futura-PT, system-ui, sans-serif;
+>>>>>>> 16844ab00afed03140448b00a4ffca046050459c
+    --display: Antonio, "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+    /* Top-bar offset for full-height layers under the header (Daylight Gallery). Matches the rendered header height (one row; two rows on phones), so the gallery starts right under it. */
+    --topbar-h: 3.6rem
+}
+
+:root[data-theme=dark] {
+    --bg: #0c0b0e;
+    --wallA: #1d1b20;
+    --wallB: #28242a;
+    --floor1: #18161a;
+    --floor2: #100f12;
+    --ceil: #121115;
+    --frame: #36333a;
+    --mat: #121216;
+    --ink: #ece8e0;
+    --muted: #8c8a92;
+    --accent: #ece8e0;
+    --panel: rgba(10, 10, 12, .86);
+    --line: rgba(236, 232, 224, .2);
+    --shadow: rgba(0, 0, 0, .85);
+    --vig: rgba(0, 0, 0, .62);
+    --door: #241a17;
+    --doorb: #120c0a;
+    --glow: rgba(200, 30, 40, .5);
+    --bad: #ff5a5f;
+    --void-ink: #ff5a5f
+}
+
+#nl-badge,
+button#nl-badge {
+    display: none;
+}
+
+/* Visible keyboard focus on every control, both themes. */
+:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+}
+
+html,
+body {
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+    transition: background .4s, color .4s
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer
+}
+
+.vig {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+    background: radial-gradient(circle at center, transparent 40%, var(--vig) 100%)
+}
+
+.guide-lead {
+    margin: 10px auto;
+}
+
+.guide-lead strong {
+    animation: fadeIn 10s ease-out forwards;
+}
+
+
+.ghost-text {
+  animation: ghostSmoke 5s ease-in-out;
+}
+
+
+.rise-blur {
+  font-size: 3rem;
+  color: #f8fafc;
+  opacity: 0;
+  animation: riseBlurIn 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+
+@keyframes riseBlurIn {
+  0% {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+
+@keyframes ghostSmoke {
+  0%, 100% {
+    opacity: 0;
+    filter: blur(16px);
+    letter-spacing: 0.4em;
+    transform: translateY(15px);
+  }
+  40%, 60% {
+    opacity: 0.9;
+    filter: blur(0px);
+    letter-spacing: 0.15em;
+    transform: translateY(0);
+    text-shadow: 0 0 20px rgba(200, 230, 255, 0.5);
+  }
+}
+
+.drip-text {
+  background-color: #b91c1c;
+  letter-spacing: 0.08em;
+  animation: oozeDrip 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes oozeDrip {
+  0% {
+    text-shadow: 
+      0 2px 0 #7f1d1d,
+      0 4px 2px #450a0a;
+  }
+  100% {
+    text-shadow: 
+      0 6px 0 #991b1b,
+      0 14px 2px #7f1d1d,
+      0 24px 6px rgba(127, 29, 29, 0.8),
+      0 35px 12px rgba(69, 10, 10, 0.4);
+  }
+}
+
+#possessed-text {
+  font-weight: bold;
+  color: #dc2626;
+  font-family: 'Antonio', sans-serif;
+  animation: 
+    tremble 0.15s infinite,
+    bloodGlow 3s ease-in-out infinite alternate;
+}
+
+.possessed-text {
+  font-size: 4rem;
+  font-weight: bold;
+  color: #dc2626;
+  font-family: serif;
+  animation: 
+    tremble 0.15s infinite,
+    bloodGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes tremble {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(-2px, 1px) rotate(-0.5deg); }
+  50% { transform: translate(2px, -1px) rotate(0.5deg); }
+  75% { transform: translate(-1px, -2px) rotate(-0.5deg); }
+  100% { transform: translate(1px, 2px) rotate(0deg); }
+}
+
+@keyframes bloodGlow {
+  from { text-shadow: 0 0 5px #7f1d1d; }
+  to { text-shadow: 0 0 25px #ef4444, 0 0 45px #991b1b; }
+}
+
+
+@keyframes tremble {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(-2px, 1px) rotate(-0.5deg); }
+  50% { transform: translate(2px, -1px) rotate(0.5deg); }
+  75% { transform: translate(-1px, -2px) rotate(-0.5deg); }
+  100% { transform: translate(1px, 2px) rotate(0deg); }
+}
+
+@keyframes bloodGlow {
+  from { text-shadow: 0 0 5px #7f1d1d; }
+  to { text-shadow: 0 0 25px #ef4444, 0 0 45px #991b1b; }
+}
+
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  animation: fadeIn 1s ease-out forwards;
+}
+
+
+
+.glitch-text {
+  position: relative;
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: #fff;
+  font-family: 'Courier New', monospace;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #0b0b0d; /* Match your page background */
+}
+
+.glitch-text::before {
+  left: 3px;
+  text-shadow: -2px 0 #ff003c;
+  animation: glitchSlice1 2.5s infinite linear alternate-reverse;
+}
+
+.glitch-text::after {
+  left: -3px;
+  text-shadow: 2px 0 #00f0ff;
+  animation: glitchSlice2 3s infinite linear alternate-reverse;
+}
+
+@keyframes glitchSlice1 {
+  0%, 80% { clip-path: inset(0 0 0 0); transform: translate(0); }
+  85% { clip-path: inset(15% 0 60% 0); transform: translate(-5px, 2px); }
+  90% { clip-path: inset(70% 0 10% 0); transform: translate(5px, -2px); }
+  95% { clip-path: inset(40% 0 40% 0); transform: translate(-3px, 0); }
+  100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+}
+
+@keyframes glitchSlice2 {
+  0%, 75% { clip-path: inset(0 0 0 0); transform: translate(0); }
+  82% { clip-path: inset(60% 0 15% 0); transform: translate(6px, -1px); }
+  88% { clip-path: inset(10% 0 75% 0); transform: translate(-6px, 2px); }
+  96% { clip-path: inset(30% 0 50% 0); transform: translate(4px, 0); }
+  100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+}
+
+[data-theme=dark] .vig {
+  background: radial-gradient(
+        circle 380px at var(--mx, 50%) var(--my, 50%),
+        transparent 0%,
+        rgba(6, 6, 7, .32) 60%,
+        var(--vig) 100%
+    );
+}
+
+[data-theme=dark] .artwork {
+    box-shadow: 0 14px 30px var(--shadow), 0 0 18px rgba(236, 232, 224, .08);
+}
+
+[data-theme=dark] .art {
+    filter: contrast(1.06) brightness(.95);
+}
+
+@keyframes fl {
+
+    0%,
+    100% {
+        opacity: .92
+    }
+
+    45% {
+        opacity: 1
+    }
+
+    50% {
+        opacity: .84
+    }
+
+    55% {
+        opacity: .98
+    }
+}
+
+/* Top navigation */
+.top {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: calc(.6rem + env(safe-area-inset-top, 0px)) 1.25rem .6rem;
+    background: var(--panel);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line)
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    text-decoration: none
+}
+
+.mark {
+    height: 36px;
+    width: 36px
+}
+
+.wordmark {
+    height: 26px;
+    width: auto
+}
+
+.wordmark,
+.mark {
+    transition: filter .3s
+}
+
+.wordmark {
+    filter: invert(1)
+}
+
+[data-theme=dark] .wordmark {
+    filter: none
+}
+
+[data-theme=dark] .mark {
+    filter: invert(1)
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    font: 500 .7rem var(--font);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted)
+}
+
+.slots {
+    display: flex;
+    gap: .3rem
+}
+
+.slot {
+    width: 1.4rem;
+    height: 1.8rem;
+    border: 1px solid var(--line);
+    display: grid;
+    place-items: center;
+    font: 600 1rem var(--display);
+    color: var(--muted)
+}
+
+.slot.on {
+    background: var(--accent);
+    color: var(--mat);
+    border-color: var(--accent)
+}
+
+.tog {
+    border: 1px solid var(--ink);
+    background: transparent;
+    padding: .55rem 1rem;
+    font: 600 .8rem var(--display);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    transition: background .2s, color .2s
+}
+
+.tog:hover:not(:disabled) {
+    background: var(--ink);
+    color: var(--bg)
+}
+
+.tog:disabled {
+    pointer-events: none
+}
+
+/* Walk controls */
+.bar {
+    position: fixed;
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    gap: .5rem;
+    align-items: stretch;
+    max-width: calc(100vw - 1.5rem)
+}
+
+.pill {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: .55rem 1rem;
+    backdrop-filter: blur(8px);
+    font: 500 .7rem var(--font);
+    letter-spacing: .08em;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    min-width: 300px;
+}
+
+.btn {
+    background: var(--accent);
+    color: var(--mat);
+    border: 1px solid var(--accent);
+    padding: .7rem 1.4rem;
+    font: 600 .85rem var(--display);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    transition: opacity .2s
+}
+
+.btn:hover {
+    opacity: .85
+}
+
+.btn.ghost {
+    background: var(--panel);
+    color: var(--ink);
+    border-color: var(--line);
+    min-width: fit-content;
+    height: auto;
+}
+
+/* 3D corridor */
+.viewport {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    perspective: 750px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center
+}
+
+.world {
+    position: relative;
+    width: 0;
+    height: 0;
+    transform-style: preserve-3d;
+    will-change: transform
+}
+
+.floor,
+.ceiling,
+.wall {
+    position: absolute;
+    transform-style: preserve-3d
+}
+
+/* --len (plane length), --zc (plane centre z) and --door-z are set on .world by assets/js/corridor.js.
+   Planes are centred on their own origin, so translating by --zc puts them where the corridor is.
+   Fallbacks are the N=6 values. */
+.floor {
+    width: 500px;
+    height: var(--len, 3600px);
+    left: -250px;
+    top: calc(var(--len, 3600px) / -2);
+    background: linear-gradient(var(--vig), transparent 20%, transparent 80%, var(--vig)), repeating-linear-gradient(90deg, var(--floor1) 0 46px, var(--floor2) 46px 50px);
+    transform: translate3d(0, 180px, var(--zc, -1400px)) rotateX(90deg)
+}
+
+.ceiling {
+    width: 500px;
+    height: var(--len, 3600px);
+    left: -250px;
+    top: calc(var(--len, 3600px) / -2);
+    background: linear-gradient(var(--vig), transparent 18%, transparent 82%, var(--vig)), var(--ceil);
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    backface-visibility: hidden;
+    transform: translate3d(0, -180.5px, var(--zc, -1400px)) rotateX(-90deg)
+}
+
+.wall-left,
+.wall-right {
+    width: var(--len, 3600px);
+    height: 360px;
+    left: calc(var(--len, 3600px) / -2);
+    top: -180px;
+    background: linear-gradient(var(--wallA), var(--wallB))
+}
+
+.wall-left {
+    transform: translate3d(-250px, 0, var(--zc, -1400px)) rotateY(90deg)
+}
+
+.wall-right {
+    transform: translate3d(250px, 0, var(--zc, -1400px)) rotateY(-90deg)
+}
+
+.wall-back {
+    width: 500px;
+    height: 360px;
+    left: -250px;
+    top: -180px;
+    background: radial-gradient(circle at 50% 45%, var(--wallB), var(--wallA) 90%);
+    transform: translateZ(var(--door-z, -3200px));
+    display: flex;
+    justify-content: center;
+    align-items: flex-end
+}
+
+.door-frame {
+    position: relative;
+    width: 140px;
+    height: 255px;
+    background: #050203;
+    border: 10px solid var(--frame);
+    border-bottom: 0;
+    box-shadow: 0 0 45px var(--glow);
+    transform-style: preserve-3d
+}
+
+.door-void {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 1rem;
+    font: 600 .9rem var(--display);
+    letter-spacing: .3em;
+    /* The void is dark in both themes, so use the dark-theme red (5.5:1) in both; light --bad is 2.9:1 here. */
+    color: var(--void-ink);
+    background: radial-gradient(#3b0d11, #050203 85%)
+}
+
+.door {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--door), var(--doorb));
+    border: 2px solid var(--frame);
+    cursor: pointer;
+    transform-origin: left center;
+    transition: transform 1.4s cubic-bezier(.25, .8, .25, 1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 16px
+}
+
+.door.open .lock { visibility: hidden; }
+.door.open {
+    transform: rotateY(-108deg)
+}
+
+.door.near {
+    box-shadow: inset 0 0 22px var(--glow)
+}
+
+.door-panel {
+    height: 44%;
+    border: 1px solid rgba(255, 255, 255, .12);
+    background: rgba(0, 0, 0, .2)
+}
+
+.lock {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 47%;
+    text-align: center;
+    font: 600 .7rem var(--display);
+    letter-spacing: .35em;
+    color: #ece8e0;
+    opacity: .75
+}
+
+.artwork {
+    position: absolute;
+    width: 195px;
+    left: -97px;
+    top: -120px;
+    padding: 10px;
+    background: var(--mat);
+    border: 5px solid var(--frame);
+    box-shadow: 0 14px 30px var(--shadow);
+    transform: translate3d(var(--x), -10px, var(--z)) rotateY(var(--ry));
+    cursor: pointer;
+    transition: box-shadow .25s
+}
+
+.artwork {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation
+}
+
+.artwork::before {
+    content: "";
+    position: absolute;
+    inset: -24px
+}
+
+.artwork.focus::after {
+    content: "CLICK TO INSPECT";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -30px;
+    text-align: center;
+    font: 600 .72rem var(--display);
+    letter-spacing: .25em;
+    color: var(--ink);
+    white-space: nowrap
+}
+
+.artwork.near {
+    box-shadow: 0 0 34px var(--glow)
+}
+
+.art {
+    height: 155px;
+    filter: saturate(.8)
+}
+
+.artwork figcaption {
+    margin-top: 9px;
+    font: 500 .72rem var(--display);
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: center
+}
+
+/* SOLVED marker: a text label (never color or a glyph alone). The text is ui.solvedMarker,
+   added as a span by corridor.markDone; the separator is decoration only. */
+.artwork .solved-marker {
+    color: var(--ink);
+    font-weight: 700
+}
+
+.artwork .solved-marker::before {
+    content: " \00B7  "
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: rgba(4, 3, 5, .65);
+    backdrop-filter: blur(6px);
+    justify-content: center;
+    align-items: center;
+    padding: 1rem
+}
+
+.modal.open {
+    display: flex
+}
+
+.card {
+    position: relative;
+    max-width: 520px;
+    width: 100%;
+    max-height: 100%;
+    overflow: auto;
+    background: var(--wallA);
+    border: 1px solid var(--line);
+    box-shadow: 0 24px 70px var(--shadow);
+    padding: 1.75rem
+}
+
+.x {
+    position: absolute;
+    top: .8rem;
+    right: .8rem;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    font-size: 1.3rem;
+    line-height: 1
+}
+
+.card h2 {
+    font: 600 2rem/1 var(--display);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin-bottom: .4rem
+}
+
+.meta {
+    font: 500 .72rem var(--font);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: .9rem
+}
+
+.lore {
+    font-size: .92rem;
+    line-height: 1.6;
+    color: var(--muted);
+    margin-bottom: 1.1rem
+}
+
+dl.plaque {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: .35rem 1.2rem;
+    font-size: .85rem;
+    margin-bottom: 1.1rem
+}
+
+.plaque dt {
+    font: 500 .68rem var(--font);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    align-self: center
+}
+
+.q {
+    font-size: .98rem;
+    line-height: 1.55;
+    margin-bottom: 1rem;
+    padding: .8rem 1rem;
+    border-left: 2px solid var(--ink);
+    background: var(--panel)
+}
+
+.card input {
+    width: 100%;
+    padding: .75rem .9rem;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    font: 1rem var(--font);
+    margin-bottom: .8rem
+}
+
+.card input:focus {
+    outline: none;
+    border-color: var(--ink)
+}
+
+/* Choice puzzle options. Selection is shown by a thicker border and the native
+   radio dot, never by color alone. */
+.choice {
+    border: 0;
+    margin: 0 0 .8rem;
+    padding: 0
+}
+
+.choice legend {
+    font-size: .98rem;
+    line-height: 1.55;
+    margin-bottom: .8rem;
+    padding: 0
+}
+
+.opt {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    min-height: 44px;
+    padding: .5rem .9rem;
+    margin-bottom: .5rem;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    cursor: pointer;
+    color: var(--ink);
+    font: 1rem var(--font)
+}
+
+.opt input {
+    width: auto;
+    margin: 0;
+    padding: 0;
+    flex: none;
+    accent-color: var(--accent)
+}
+
+.opt:has(input:checked) {
+    border: 2px solid var(--ink);
+    padding: calc(.5rem - 1px) calc(.9rem - 1px)
+}
+
+.opt:has(input:focus-visible) {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px
+}
+
+.row {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap
+}
+
+.fb {
+    min-height: 1.4rem;
+    margin-top: .8rem;
+    font: 500 .85rem var(--font)
+}
+
+.fb.bad {
+    color: var(--bad)
+}
+
+.fb.ok {
+    color: var(--accent)
+}
+
+.fb.hint {
+    color: var(--muted)
+}
+
+/* Dialog image: square corners, taller than the corridor painting. */
+.card .art {
+    height: 170px;
+    margin-bottom: 1rem;
+    border-radius: 0
+}
+
+/* Real artwork image fills its container; the gradient shows through if it fails. */
+.art-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover
+}
+
+.art-credit {
+    margin: -.6rem 0 1rem;
+    font-size: .72rem;
+    line-height: 1.4;
+    color: var(--muted)
+}
+
+/* Leave room so the title never runs under the 44px close button. */
+.card h2 {
+    padding-right: 3rem
+}
+
+.shake {
+    animation: sh .35s
+}
+
+@keyframes sh {
+    25% {
+        transform: translateX(-8px)
+    }
+
+    75% {
+        transform: translateX(8px)
+    }
+}
+
+/* Responsive */
+@media(max-width:640px) {
+    .pill.hint {
+        display: none
+    }
+
+    .top {
+        flex-wrap: wrap;
+        padding: calc(.5rem + env(safe-area-inset-top, 0px)) .8rem .5rem;
+        gap: .4rem .8rem
+    }
+
+    .mark {
+        height: 28px;
+        width: 28px
+    }
+
+    .wordmark {
+        height: 20px
+    }
+
+    .status {
+        order: 3;
+        flex-basis: 100%;
+        justify-content: center
+    }
+
+    .slot {
+        width: 1.2rem;
+        height: 1.55rem;
+        font-size: .9rem
+    }
+
+    .tog {
+        padding: .45rem .8rem;
+        font-size: .72rem
+    }
+
+    .card {
+        padding: 1.25rem
+    }
+
+    .card h2 {
+        font-size: 1.6rem
+    }
+}
+
+/* Tap targets: every control is at least 44px high and wide. */
+.btn,.tog,.x,.banner-x,.card button,.card input:not([type=radio]),.opt {
+    height: auto;
+    margin: 0px auto;
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .door,
+    .shake,
+    .vig,
+    [data-theme=dark] .vig,
+    .world {
+        animation: none !important;
+        transition: none !important
+    }
+}
+/* Boot messages: banner for a rejected custom exhibition, fatal screen if even the default fails. */
+.banner {
+    position: fixed;
+    top: calc(3.8rem + env(safe-area-inset-top, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9;
+    display: flex;
+    align-items: flex-start;
+    gap: .5rem;
+    width: min(640px, calc(100vw - 1.5rem));
+    background: var(--panel);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--line);
+    padding: .6rem .6rem .6rem 1rem
+}
+
+.banner[hidden],
+.fatal[hidden] {
+    display: none
+}
+
+.banner-body {
+    flex: 1;
+    min-width: 0;
+    padding-top: .5rem;
+    font: .85rem/1.5 var(--font)
+}
+
+.banner-text {
+    font: 600 .8rem var(--display);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    margin-bottom: .3rem
+}
+
+.banner-list {
+    margin: 0 0 .3rem 1.1rem;
+    color: var(--muted);
+    overflow-wrap: anywhere
+}
+
+.banner summary {
+    cursor: pointer;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    font: 500 .72rem var(--font);
+    letter-spacing: .16em;
+    text-transform: uppercase
+}
+
+.banner-x {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    background: transparent;
+    font-size: 1.3rem;
+    line-height: 1
+}
+
+.fatal {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: .8rem;
+    padding: 2rem;
+    text-align: center;
+    background: var(--bg)
+}
+
+.fatal[hidden] {
+    display: none
+}
+
+.fatal h2 {
+    font: 600 2rem/1 var(--display);
+    letter-spacing: .06em;
+    text-transform: uppercase
+}
+
+.fatal p {
+    max-width: 520px;
+    line-height: 1.6;
+    color: var(--muted)
+}
+
+.card .prompt {
+    font-size: .98rem;
+    line-height: 1.55;
+    margin-bottom: 1rem
+}
+
+.card label[for] {
+    display: block;
+    font: 500 .68rem var(--font);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: .4rem
+}
+
+@media(max-width:640px) {
+    .banner {
+        top: 6.6rem
+    }
+}
+
+/* ==========================================================================
+   Dual-mode: Stage, flashlight, utilities, responsive layout
+   ========================================================================== */
+
+/* Visually hidden, still announced by screen readers (#mode-status). */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0
+}
+
+/* After-Hours Stage wraps the corridor viewport. Same layer as the gallery; only one is ever shown.
+   hidden + inert (set by main.js) removes it from sight, the tab order and hit testing. */
+#stage {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden
+}
+
+#stage[hidden] {
+    display: none
+}
+
+#stage[inert] {
+    pointer-events: none;
+    visibility: hidden
+}
+
+/* Flashlight beam. --mx/--my are written by flashlight.js; 50% centers it before any pointer input.
+   z-index 5 keeps it above the Stage (1) and below the bar/top (10) and the modal (20), so dialogs are never darkened. */
+.vig {
+    --mx: 50%;
+    --my: 50%;
+    pointer-events: none;
+    z-index: 5
+}
+
+/* Calm, non-flashing ring that holds at least 3:1 on the dark surfaces (ink #ece8e0 on #0c0b0e is about 15:1). */
+[data-theme=dark] :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px var(--bg)
+}
+
+/* LOCKED / UNLOCKED label on the door: text, letterspaced, readable on the dark door face. */
+.lock {
+    text-shadow: 0 1px 2px var(--shadow)
+}
+
+/* Hint bar sits at the bottom, never over the top bar. */
+.bar .pill.hint {
+    /* flex: 1 1 auto; */
+    /* min-width: fit-content; */
+    width: 60vw;
+    margin: 0 auto;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    font-size: 1rem;
+}
+
+/* Phone portrait (390px class): two-row top bar, hint text hidden, Back/Next carry navigation. */
+@media(max-width:640px) {
+    :root {
+        --topbar-h: 4.2rem
+    }
+
+    .top {
+        flex-wrap: wrap;
+        justify-content: space-between
+    }
+
+    .bar {
+        left: .75rem;
+        right: .75rem;
+        transform: none;
+        max-width: none;
+        justify-content: space-between
+    }
+
+    .bar .btn {
+        flex: 1 1 0;
+        min-height: 44px;
+        margin-bottom: 0
+    }
+
+    .bar .pill.hint {
+        display: none
+    }
+}
+
+/* Tablet (768px class). */
+@media(min-width:641px) and (max-width:1024px) {
+    :root {
+        --topbar-h: 3.6rem
+    }
+
+    .bar .pill.hint {
+        min-width: 0;
+        font-size: .66rem
+    }
+
+    .bar {
+        max-width: calc(100vw - 2rem)
+    }
+}
+
+/* Desktop (1440px class). */
+@media(min-width:1025px) {
+    .bar {
+        max-width: min(960px, calc(100vw - 3rem))
+    }
+
+    .top {
+        padding-left: 2rem;
+        padding-right: 2rem
+    }
+}
+
+/* Beam follows the pointer instantly, and nothing eases or flickers. */
+@media(prefers-reduced-motion:reduce) {
+    .vig,
+    [data-theme=dark] .vig,
+    #stage {
+        transition: none !important;
+        animation: none !important
+    }
+}
+
+/* The walk bar (Back / Next / hint) drives the corridor only; in the gallery it would cover the Escape CTA. */
+body:has(#daylight-gallery:not([hidden])) .bar {
+    display: none
+}
+
+/* ---- After-Hours painting treatments (classes set by assets/js/haunt.js) ----
+   Each corridor painting shows its real image under a runtime treatment chosen by its corridor index,
+   so any artwork added to an exhibition is haunted with no edited image file. --lit (0..1) is written
+   by haunt.js from the flashlight beam: unlit paintings sit in shadow, the beam brings them out.
+   Only the image is filtered; the caption and SOLVED label keep their full contrast. */
+[data-theme=dark] .art.haunted {
+    --lit: 0;
+    position: relative;
+    overflow: hidden;
+    filter: none;
+    background-color: var(--bg)
+}
+[data-theme=dark] .art.haunted > .art-img {
+    position: relative
+}
+/* Breathing shadow: a soft vignette whose depth rises and falls. Opacity only, so it stays cheap. */
+[data-theme=dark] .art.haunted::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 45%, transparent 30%, rgba(6, 6, 7, .7) 100%);
+    animation: haunt-breathe 6.5s ease-in-out infinite;
+    animation-delay: var(--breath-delay, 0s)
+}
+/* Darkness that the flashlight lifts. Never fully black, so the painting reads as present but unlit. */
+[data-theme=dark] .art.haunted::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: var(--bg);
+    opacity: calc(.78 * (1 - var(--lit)));
+    transition: opacity .45s ease-out
+}
+/* Spectral inversion: a negative with its hues turned back, so faces glow pale against dark grounds. */
+[data-theme=dark] .haunt-spectral > .art-img {
+    filter: invert(1) hue-rotate(180deg) saturate(.55) contrast(1.15) brightness(.85)
+}
+/* Charcoal: desaturated, hard contrast, like a drawing left in a fire. */
+[data-theme=dark] .haunt-charcoal > .art-img {
+    filter: grayscale(1) contrast(1.65) brightness(.78)
+}
+/* Crimson: a blood-warm wash, plus an offset red copy that fringes the edges like chromatic aberration. */
+[data-theme=dark] .haunt-crimson > .art-img {
+    filter: sepia(.55) saturate(1.7) hue-rotate(-28deg) contrast(1.15) brightness(.78)
+}
+[data-theme=dark] .haunt-crimson > .art-ghost {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    opacity: .4;
+    filter: grayscale(1) sepia(1) saturate(7) hue-rotate(-48deg) brightness(.6);
+    transform: translate(3px, -1px);
+    animation: haunt-drift 7s ease-in-out infinite alternate;
+    animation-delay: var(--breath-delay, 0s)
+}
+/* Umbra: a drowned, cold tint, as if seen through dark water. */
+[data-theme=dark] .haunt-umbra > .art-img {
+    filter: sepia(.5) hue-rotate(150deg) saturate(.7) contrast(1.25) brightness(.72)
+}
+/* A solved painting has given up its secret: it keeps a little light and stops breathing.
+   The SOLVED text label stays the state cue; this is extra, not color alone. */
+[data-theme=dark] .artwork.done .art.haunted::after {
+    opacity: calc(.4 * (1 - var(--lit)))
+}
+[data-theme=dark] .artwork.done .art.haunted::before {
+    animation: none;
+    opacity: .5
+}
+/* Slow, shallow breathing with one soft dip, like a candle catching a draught. No sharp flashes. */
+@keyframes haunt-breathe {
+    0%, 100% { opacity: .55 }
+    45% { opacity: .9 }
+    50% { opacity: .78 }
+    54% { opacity: .9 }
+}
+/* The red fringe wanders a few pixels and back. */
+@keyframes haunt-drift {
+    0% { transform: translate(3px, -1px) }
+    50% { transform: translate(-2px, 1px) }
+    100% { transform: translate(4px, 0) }
+}
+/* Reduced motion: no breathing, no drift, and the beam lights paintings instantly. The fixed shadow stays. */
+@media(prefers-reduced-motion:reduce) {
+    [data-theme=dark] .art.haunted::before,
+    [data-theme=dark] .haunt-crimson > .art-ghost {
+        animation: none !important
+    }
+    [data-theme=dark] .art.haunted::before {
+        opacity: .7
+    }
+    [data-theme=dark] .art.haunted::after {
+        transition: none !important
+    }
+}
+
+/* ==========================================================================
+   Top navigation menu (How to play / Help) and its guide panels
+   ========================================================================== */
+
+/* The nav buttons are 44px tall, so the fixed header and everything that hangs under it grow a little. */
+:root {
+    --topbar-h: 4.1rem
+}
+
+.banner {
+    top: calc(4.2rem + env(safe-area-inset-top, 0px))
+}
+
+.topnav {
+    display: flex;
+    align-items: center;
+    gap: .4rem
+}
+
+.navbtn {
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 1px solid transparent;
+    background: transparent;
+    font: 600 .8rem var(--display);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: background .2s, color .2s, border-color .2s
+}
+
+.navbtn:hover {
+<<<<<<< HEAD
+    border-color: var(--ink)
+=======
+    border-color: var(--accent);
+>>>>>>> 16844ab00afed03140448b00a4ffca046050459c
+}
+
+/* The browser sets aria-expanded on popover buttons, so the open panel's button stays filled (text and shape, not color alone). */
+.navbtn[aria-expanded=true] {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink)
+}
+
+.guide {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(600px, calc(100vw - 2rem));
+    height: fit-content;
+    max-height: calc(100dvh - 2rem);
+    overflow: auto;
+    padding: 2rem;
+    background: var(--wallA);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 0;
+    box-shadow: 0 24px 70px var(--shadow)
+}
+
+.guide::backdrop {
+    background: rgba(4, 3, 5, .65);
+    backdrop-filter: blur(6px)
+}
+
+.guide h2 {
+    font: 600 2rem/1 var(--display);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin-bottom: .8rem;
+    padding-right: 3rem
+}
+
+.guide h3 {
+    font: 600 .8rem var(--display);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    margin: 1.2rem 0 .6rem
+}
+
+.guide-kicker {
+    font: 500 .72rem var(--font);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted);
+<<<<<<< HEAD
+    margin-bottom: .4rem
+=======
+    margin-bottom: 15px;
+>>>>>>> 16844ab00afed03140448b00a4ffca046050459c
+}
+
+.guide-lead,
+.guide-note {
+    line-height: 1.6;
+    margin-bottom: 1rem
+}
+
+.guide-note {
+    margin: 1rem 0 0;
+    padding: .8rem 1rem;
+    border-left: 2px solid var(--ink);
+    background: var(--panel)
+}
+
+.guide-steps,
+.guide-list {
+    padding-left: 1.4rem;
+    line-height: 1.6
+}
+
+.guide-steps li,
+.guide-list li {
+    margin-bottom: .7rem;
+    padding-left: .3rem
+}
+
+.guide-keys {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: .5rem 1.2rem;
+    font-size: .9rem;
+    line-height: 1.5
+}
+
+.guide-keys dt {
+    font: 500 .72rem var(--font);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-top: .15rem
+}
+
+@media(max-width:640px) {
+    :root {
+        --topbar-h: 6.1rem
+    }
+
+    .banner {
+        top: calc(6.3rem + env(safe-area-inset-top, 0px))
+    }
+
+    .topnav {
+        margin-left: auto;
+        gap: 0
+    }
+
+    .navbtn {
+        padding: 0 .6rem;
+        font-size: .72rem;
+        letter-spacing: .12em
+    }
+
+    .guide {
+        padding: 1.25rem
+    }
+
+    .guide h2 {
+        font-size: 1.6rem
+    }
+
+    .guide-keys {
+        grid-template-columns: 1fr;
+        gap: .1rem
+    }
+
+    .guide-keys dd {
+        margin-bottom: .6rem
+    }
+}
+
+@media(min-width:641px) and (max-width:1024px) {
+    :root {
+        --topbar-h: 4.1rem
+    }
+}
+
+/* ==========================================================================
+   Artwork dialog: image first, plaque text revealed on hover or click
+   ========================================================================== */
+
+.card {
+    --card-pad: 1.75rem;
+    max-width: 640px;
+    padding: var(--card-pad)
+}
+
+/* The picture bleeds to the card edges and is tall, so the artwork is the first thing you see. */
+.card .art {
+    height: clamp(220px, 44dvh, 420px);
+    margin: calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad)) 1rem;
+    position: relative;
+    overflow: hidden
+}
+
+.card .art > .art-img {
+    transition: transform .6s ease, filter .6s ease
+}
+
+.card:hover .art > .art-img,
+.card:active .art > .art-img {
+    transform: scale(1.04);
+    filter: brightness(.82)
+}
+
+/* Reveal cue. Only shown when there is plaque text to reveal. Text, so it never relies on color alone. */
+.card:has(.lore, .plaque) .art::after {
+    content: "Hover over the card to read the plaque";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 1.6rem 1rem .6rem;
+    text-align: center;
+    font: 600 .72rem var(--display);
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: #ece8e0;
+    background: linear-gradient(transparent, rgba(6, 6, 7, .78));
+    pointer-events: none;
+    transition: opacity .3s
+}
+
+.card:hover .art::after,
+.card:active .art::after,
+.card:has(:focus-visible) .art::after {
+    opacity: 0
+}
+
+@media(hover:none) {
+    .card:has(.lore, .plaque) .art::after {
+        content: "Tap the card to read the plaque"
+    }
+}
+
+/* Collapsed: a two-line teaser that fades out. Expanded: the full lesson. */
+.card .lore {
+    max-height: 3.2em;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(#000 40%, transparent);
+    mask-image: linear-gradient(#000 40%, transparent);
+    transition: max-height .6s ease
+}
+
+.card dl.plaque {
+    max-height: 0;
+    margin-bottom: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height .6s ease, opacity .5s ease, margin .6s ease
+}
+
+.card:hover .lore,
+.card:active .lore,
+.card:has(:focus-visible) .lore {
+    max-height: 60em;
+    -webkit-mask-image: none;
+    mask-image: none
+}
+
+.card:hover dl.plaque,
+.card:active dl.plaque,
+.card:has(:focus-visible) dl.plaque {
+    max-height: 30rem;
+    margin-bottom: 1.1rem;
+    opacity: 1
+}
+
+@media(max-width:640px) {
+    .card {
+        --card-pad: 1.25rem
+    }
+
+    .card .art {
+        height: clamp(200px, 38dvh, 320px)
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .card .art > .art-img,
+    .card .art::after,
+    .card .lore,
+    .card dl.plaque {
+        transition: none !important
+    }
+}
+
+/* "Stuck? Help" belongs to the escape room only. main.js sets data-theme="dark" for After-Hours and "light" for the gallery, so CSS can key off it with no script change. */
+:root[data-theme=light] .navbtn[popovertarget=guide-help],
+:root[data-theme=light] #guide-help {
+    display: none
+}
+
+/* "How to play" belongs to the gallery (light) only; "Stuck? Help" to the escape room (dark) only. */
+:root[data-theme=dark] .navbtn[popovertarget=guide-how],
+:root[data-theme=dark] #guide-how {
+    display: none
+}
+
+/* ==========================================================================
+   Artwork dialog v2: the whole painting is always visible (never cropped).
+   The image sizes to its own proportions; the title and artist stay as a wall label,
+   and the lesson, plaque details and curator's note open on hover, tap or keyboard focus.
+   ========================================================================== */
+
+/* Fit content: the picture sets the box height, capped so the card never outgrows the screen. */
+.card .art {
+    height: auto;
+    min-height: 140px;
+    background: var(--wallB)
+}
+
+.card .art > .art-img {
+    width: 100%;
+    height: auto;
+    max-height: 58dvh;
+    object-fit: contain;
+    transform: none !important;
+    filter: none !important;
+    transition: max-height .5s ease
+}
+
+/* No image (gradient fallback): the box has no content to size from, so give it a fixed height. */
+.card .art:not(:has(.art-img)) {
+    height: clamp(200px, 40dvh, 360px)
+}
+
+/* While the text is open the picture gets smaller, not cropped, so image and text share the screen. */
+.card:hover .art > .art-img,
+.card:active .art > .art-img,
+.card:has(:focus-visible) .art > .art-img {
+    max-height: 30dvh
+}
+
+/* The cue is a strip under the picture instead of an overlay, so it never covers the art. */
+.card:has(.lore, .plaque) .art::after {
+    position: static;
+    display: block;
+    padding: .55rem 1rem;
+    background: var(--panel);
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    opacity: 1;
+    content: "Hover over the card to read the plaque"
+}
+
+.card:hover .art::after,
+.card:active .art::after,
+.card:has(:focus-visible) .art::after {
+    opacity: 1
+}
+
+@media(hover:hover) {
+    .card:hover .art::after,
+    .card:has(:focus-visible) .art::after {
+        content: "Move away to see the whole painting"
+    }
+}
+
+@media(hover:none) {
+    .card:has(.lore, .plaque) .art::after {
+        content: "Tap the card to read the plaque"
+    }
+}
+
+/* Text is fully collapsed until asked for. The h2 title, artist line, credit and buttons stay visible. */
+.card:has(.art) .lore,
+.card:has(.art) dl.plaque,
+.card:has(.art) .q {
+    max-height: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    overflow: hidden;
+    opacity: 0;
+    border-width: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+    transition: max-height .5s ease, opacity .4s ease, margin .5s ease, padding .5s ease
+}
+
+.card:hover:has(.art) .lore,
+.card:active:has(.art) .lore,
+.card:has(.art):has(:focus-visible) .lore {
+    max-height: 60em;
+    margin-bottom: 1.1rem;
+    opacity: 1
+}
+
+.card:hover:has(.art) dl.plaque,
+.card:active:has(.art) dl.plaque,
+.card:has(.art):has(:focus-visible) dl.plaque {
+    max-height: 30rem;
+    margin-bottom: 1.1rem;
+    opacity: 1
+}
+
+.card:hover:has(.art) .q,
+.card:active:has(.art) .q,
+.card:has(.art):has(:focus-visible) .q {
+    max-height: 30em;
+    margin-bottom: 1rem;
+    padding: .8rem 1rem;
+    border-left-width: 2px;
+    opacity: 1
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .card .art > .art-img,
+    .card:has(.art) .lore,
+    .card:has(.art) dl.plaque,
+    .card:has(.art) .q {
+        transition: none !important
+    }
+}
+
+/* ==========================================================================
+   Instruction dialogs: welcome (Daylight) and "How it works" panel (After-Hours)
+   ========================================================================== */
+
+/* Header: Daylight shows Help (opens the welcome). After-Hours shows a static "Locked in" label, then Help (opens the panel). */
+.navstatic {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 1px solid var(--line);
+    font: 600 .8rem var(--display);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: default;
+    user-select: none
+}
+
+:root[data-theme=light] .navstatic,
+:root[data-theme=light] #help-dark,
+:root[data-theme=dark] #help-light {
+    display: none
+}
+
+#locked-in[hidden],
+#return-gallery[hidden] {
+    display: none
+}
+
+.navbtn#help-light,
+.navbtn#help-dark {
+<<<<<<< HEAD
+    border-color: var(--ink)
+=======
+    border-color: var(--ink);
+    color: rgba(253, 32, 32, 0.902);
+}
+
+.navbtn#help-dark:hover {
+    background-color: var(--bad);
+    border-color: var(--bad);
+    color: var(--ceil);
+>>>>>>> 16844ab00afed03140448b00a4ffca046050459c
+}
+
+.guide .btn {
+    margin-bottom: 0
+}
+
+.guide-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin-top: 1.2rem
+}
+
+.guide-actions [hidden] {
+    display: none
+}
+
+/* Welcome: three numbered cards. */
+.guide-cards {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: .6rem;
+    margin: 1.2rem 0
+}
+
+.guide-cards li {
+    border: 1px solid var(--line);
+    padding: .8rem;
+    margin: 0
+}
+
+.guide-cards strong {
+    display: block;
+    font: 600 1.2rem var(--display);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: .3rem
+}
+
+.guide-cards span {
+    display: block;
+    font-size: .8rem;
+    line-height: 1.5;
+    color: var(--muted)
+}
+
+#welcome::backdrop {
+    background: rgba(4, 3, 5, .65);
+    backdrop-filter: blur(6px)
+}
+
+/* After-Hours panel: docked to the right under the top bar, with the header still reachable. */
+#guide-help {
+    inset: var(--topbar-h) 0 0 auto;
+    margin: 0;
+    width: min(380px, 100vw);
+    height: auto;
+    max-height: none;
+    border-width: 0 0 0 1px
+}
+
+#guide-help::backdrop {
+    background: transparent;
+    backdrop-filter: none
+}
+
+#guide-help h2 {
+    margin-bottom: 1rem
+}
+
+/* Escape hatch: text plus a bordered box, so the warning never relies on color alone. */
+.danger {
+    margin-top: 1.4rem;
+    padding: 1rem;
+    border: 1px solid var(--bad);
+    line-height: 1.5
+}
+
+.danger-btn {
+    background: transparent;
+    color: var(--bad);
+    border-color: var(--bad)
+}
+
+@media(max-width:640px) {
+    .guide-cards {
+        grid-template-columns: 1fr
+    }
+}
+
+/* Phone: measured header heights (light 82px: brand + Help, then progress; dark 92px: adds the taller door-code slots).
+   The gallery and the docked Help panel start exactly under the header. */
+@media(max-width:640px) {
+    :root {
+        --topbar-h: 5.15rem
+    }
+
+    :root[data-theme=dark] {
+        --topbar-h: 5.8rem
+    }
+
+    .banner {
+        top: calc(var(--topbar-h) + .3rem + env(safe-area-inset-top, 0px))
+    }
+}
