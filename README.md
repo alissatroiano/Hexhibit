@@ -1,8 +1,16 @@
 # Hexhibit
+
+![Alt text](assets/images/favicon.png) ![Alt text](assets/images/hexhibit-logo.png)
+
 Hexhibit is a haunted art-history mystery that builds visual literacy. It was built for Kiroween 2026 (Costume Contest category). It is made for art-history learners (AP Art History, intro college) and curious museum visitors.
-People give a masterpiece about 20 seconds. Smith & Smith (2001) measured a mean of 27.2 seconds and a median of 17 seconds at the Met. Smith, Smith & Tinio (2017) measured a median of 21 seconds at the Art Institute of Chicago.
-Hexhibit slows that down. By day (Daylight mode) the player walks a 3D gallery corridor, inspects artworks and reads the plaques at their own pace. After dark (After-Hours mode) the same room is sealed, and each painting opens a puzzle built from the details on its plaque. Each solved puzzle reveals one digit of the door code, and the code is new for every game. Enter the code to escape, then optionally return to the gallery. In Daylight mode the exit door stays closed, and its message (the `exitClosed` key under `messages`) tells the player to study the paintings first.
-Everything the students play runs in the browser from static files. There are no accounts, no tracking and no build step. The corridor uses CSS 3D transforms. The one exception to "no backend" is the teacher-only Teacher Room Generator, described below. Students never call it.
+People give a masterpiece about 20 seconds. Smith & Smith (2001) measured a mean of 27.2 seconds and a median of 17 seconds at the Met, and [Smith, Smith, & Tinio (2017)](https://doi.org/10.1037/aca0000049) measured a median of 21 seconds at the Art Institute of Chicago. Hexhibit slows that down.
+Hexhibit slows that down. 
+
+By day (Daylight mode) the player walks a 3D gallery corridor, inspects artworks and reads the plaques at their own pace. 
+
+After dark (After-Hours mode) the same room is sealed, and each painting opens a puzzle built from the details on its plaque. Each solved puzzle reveals one digit of the door code, and the code is new for every game.
+
+Enter the code to escape, then optionally return to the gallery. 
 
 ## Two visual architectures
 
